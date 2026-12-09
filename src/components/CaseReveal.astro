@@ -1,0 +1,19 @@
+---
+// Fades case sections in as they scroll into view. Content stays visible without JS.
+---
+<script>
+  const root = document.querySelector<HTMLElement>('.case');
+  const items = root ? [...root.querySelectorAll<HTMLElement>('[data-reveal]')] : [];
+  if (root && items.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }),
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    root.classList.add('has-reveal');
+    items.forEach((el) => {
+      // anything already on screen shows at once
+      if (el.getBoundingClientRect().top < innerHeight * 0.9) el.classList.add('is-in');
+      else io.observe(el);
+    });
+  }
+</script>

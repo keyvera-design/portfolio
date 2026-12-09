@@ -99,7 +99,7 @@
     P.state = {
       qi: 0, quiz: {}, occasion: 'Work', liked: { 'pc-jacket': true, 'cap-chick': true }, following: {},
       q: '', searchTab: 'Stylist', searching: false,
-      playing: false, saved: false, folder: null, newName: '', extraCol: null, item: 'jeans', size: 'X-SMALL',
+      playing: true, saved: false, folder: null, newName: '', extraCol: null, item: 'jeans', size: 'X-SMALL',
       cart: [{ id: 'tee', qty: 1 }, { id: 'boots', qty: 1 }], swiped: null,
       cards: CARDS0.map((c) => ({ ...c })), card: 1, address: 0, addresses: ['202 Wayne St,<br>Durand, MI, 48429'], paid: null,
       stylist: 'ava', session: 'capsule', date: 1, time: '9:41 AM', booked: false,

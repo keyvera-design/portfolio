@@ -149,11 +149,13 @@ img{background:#f2f0ec}
 .piece img{width:100%;height:120px;object-fit:cover}
 .piece small{display:block;font-size:12px;margin-top:4px}.piece em{display:block;font-style:normal;font-size:10px;color:var(--faint)}.piece b{font-size:13px;font-weight:600;display:block;margin-bottom:6px}
 .feed{position:relative;flex:1;overflow:hidden;background:#ddd}
-.feed .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.feed .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
 .feed .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 20%,transparent 65%,rgba(0,0,0,.3))}
 .feed .lt{position:absolute;left:16px;top:58px;margin:0;color:#111;font-size:22px;font-weight:500}
-.feed.playing .bg{animation:walk 9s linear infinite alternate}
-@keyframes walk{to{transform:scale(1.1) translateY(-2%)}}
+/* fake footage until a real clip exists: the camera slowly closes in while each step bobs and sways the frame */
+.feed.playing .bg{transform-origin:50% 8%;animation:approach 14s cubic-bezier(.45,0,.55,1) infinite alternate,step 1.1s ease-in-out infinite}
+@keyframes approach{from{scale:1}to{scale:1.08}}
+@keyframes step{0%,100%{translate:0 0;rotate:0deg}25%{translate:.5% -.7%;rotate:.35deg}50%{translate:0 0;rotate:0deg}75%{translate:-.5% -.7%;rotate:-.35deg}}
 .feed .play{position:absolute;left:50%;top:44%;width:74px;height:74px;margin:-37px;border-radius:50%;background:rgba(255,255,255,.35);backdrop-filter:blur(6px);display:grid;place-items:center;transition:opacity .3s}
 .feed.playing .play{opacity:0}
 .feed .tap{position:absolute;inset:0}
