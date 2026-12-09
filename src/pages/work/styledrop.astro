@@ -10,7 +10,7 @@ import phoneBack from '../../assets/work/styledrop/phone-back.png';
 import quiz from '../../assets/work/styledrop/quiz.png';
 import stylist from '../../assets/work/styledrop/stylist.png';
 import closet from '../../assets/work/styledrop/closet.png';
-import lupa from '../../assets/work/lupa.png';
+import loqal from '../../assets/work/loqal.png';
 import '../../styles/case.css';
 
 const facts = [
@@ -143,15 +143,15 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
       </ol>
     </section>
 
-    <a href="/work/lupa" class="next" data-reveal>
+    <a href="/work/loqal" class="next" data-reveal>
       <div class="next__txt">
         <span class="pill">Next case study</span>
-        <h2 class="serif">Lupa</h2>
-        <p>How people turn phone photos into printed books, across the iOS app and the web editor</p>
+        <h2 class="serif">LOQAL</h2>
+        <p>Israel’s first local marketplace. A new checkout and subscription flow to cut drop-off before payment</p>
         <span class="next__btn">Read the case <span aria-hidden="true">→</span></span>
       </div>
       <div class="next__media">
-        <Image src={lupa} alt="" widths={[600, 1000]} sizes="(max-width: 1000px) 100vw, 600px" />
+        <Image src={loqal} alt="" widths={[600, 1000]} sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </a>
   </main>
@@ -185,5 +185,7 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
 </script>
 
 <style>
-  .case { --shot-bg: var(--card-styledrop); }
+  .case { --shot-bg: var(--card-styledrop); --next-x: -28%; }
+  /* the LOQAL card image carries a faint frame at its corners */
+  .case :global(.next__media img) { clip-path: inset(4% 4% 0 4% round 24px); }
 </style>

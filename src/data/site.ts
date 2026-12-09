@@ -55,6 +55,8 @@ export interface Project {
   /** Looped walkthrough recorded from the clickable prototype (in public/). Plays on hover on desktop, autoplays on touch screens. */
   /** Walkthrough video; `dark` is the same take recorded on the dark card colour. */
   video?: { src: string; poster: string; dark?: { src: string; poster: string } };
+  /** Left off the home page until the case can be shared (Lupa: the new app is in beta). */
+  hidden?: boolean;
 }
 
 export const projects: Project[] = [
@@ -66,6 +68,7 @@ export const projects: Project[] = [
     image: lupa,
     imageAlt: 'Three Lupa iOS screens: home, My Books and an online book preview',
     size: 'wide',
+    hidden: true,
   },
   {
     slug: 'loqal',

@@ -12,7 +12,7 @@ import { projects } from '../data/site';
   <main>
     <Intro />
     <section class="work container" aria-label="Selected work">
-      {projects.map((p) => <WorkCard project={p} />)}
+      {projects.filter((p) => !p.hidden).map((p) => <WorkCard project={p} />)}
     </section>
   </main>
   <Footer />
