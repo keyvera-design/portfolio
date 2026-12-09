@@ -148,7 +148,7 @@ const dates = (p: (typeof places)[number]) => (p.start ? (p.start === p.end ? p.
   }
   .pin--life span { background: var(--bg-muted); color: var(--text-primary); }
   .pin--travel span { background: var(--bg-surface); color: var(--text-primary); box-shadow: inset 0 0 0 1.5px var(--text-primary); }
-  .pin--dream span { background: var(--bg-surface); color: rgb(242, 41, 128); outline: 1.5px dashed currentColor; outline-offset: -3px; }
+  .pin--dream span { background: var(--bg-surface); color: rgb(242, 41, 128); }
   .pin.is-hover, .pin:focus-visible { scale: 1.1; box-shadow: 0 0 0 1px var(--bg-inverse), 0 8px 18px rgba(17, 17, 19, 0.28); z-index: 2; }
   .pin[aria-pressed='true'] { outline-color: var(--bg-inverse); z-index: 3; scale: 1.1; }
   :global(.has-selection) .pin:not([aria-pressed='true']), :global(.has-selection) .cluster { opacity: 0.45; }
@@ -183,7 +183,7 @@ const dates = (p: (typeof places)[number]) => (p.start ? (p.start === p.end ? p.
   .mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--bg-inverse); color: var(--text-on-primary); font-size: 14px; font-weight: 500; }
   .mark--life { background: var(--bg-muted); color: var(--text-primary); }
   .mark--travel { background: var(--bg-surface); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-subtle); }
-  .mark--dream { background: var(--bg-surface); color: rgb(242, 41, 128); outline: 1px dashed currentColor; outline-offset: -3px; }
+  .mark--dream { background: var(--bg-surface); color: rgb(242, 41, 128); }
   .row__txt { display: flex; flex-direction: column; min-width: 0; }
   .row__txt b { font-weight: 500; font-size: 14px; }
   .row__txt small { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -200,7 +200,7 @@ const dates = (p: (typeof places)[number]) => (p.start ? (p.start === p.end ? p.
   .detail :global(.mark) { display: grid; place-items: center; border-radius: 12px; background: var(--bg-inverse); color: var(--text-on-primary); font-weight: 500; }
   .detail :global(.mark--life) { background: var(--bg-muted); color: var(--text-primary); }
   .detail :global(.mark--travel) { background: var(--bg-surface); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-subtle); }
-  .detail :global(.mark--dream) { background: var(--bg-surface); color: rgb(242, 41, 128); outline: 1px dashed currentColor; outline-offset: -3px; }
+  .detail :global(.mark--dream) { background: var(--bg-surface); color: rgb(242, 41, 128); }
   .detail :global(.d-head .mark) { width: 48px; height: 48px; font-size: 18px; flex: none; }
   .detail :global(.d-eyebrow) { font-size: 12px; color: var(--text-muted); }
   .detail :global(.d-title) { font-size: 24px; font-weight: 500; letter-spacing: -0.6px; margin-top: 2px; }
