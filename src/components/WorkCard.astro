@@ -21,6 +21,8 @@ const { project } = Astro.props;
         class="card__video"
         src={project.video.src}
         poster={project.video.poster}
+        data-light={JSON.stringify(project.video)}
+        data-dark={project.video.dark ? JSON.stringify(project.video.dark) : undefined}
         muted
         loop
         playsinline
@@ -56,8 +58,25 @@ const { project } = Astro.props;
     box.classList.remove('is-playing');
   };
 
+  // Light/dark: each video has a take on the light card colour and one on the dark one.
+  const dark = () => {
+    const t = document.documentElement.dataset.theme;
+    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  };
+  const pickTake = (v: HTMLVideoElement) => {
+    const take = JSON.parse((dark() && v.dataset.dark) || v.dataset.light!);
+    if (v.getAttribute('src') === take.src) return;
+    const wasPlaying = !v.paused;
+    v.poster = take.poster;
+    v.src = take.src;
+    if (wasPlaying) v.play().catch(() => {});
+  };
+  const syncTakes = () => cards.forEach((box) => pickTake(box.querySelector<HTMLVideoElement>('.card__video')!));
+  document.addEventListener('themechange', syncTakes);
+
   cards.forEach((box) => {
     const v = box.querySelector<HTMLVideoElement>('.card__video')!;
+    pickTake(v);
     if (canHover.matches) {
       // Warm the file up so the first hover starts at once.
       const warm = () => { v.preload = 'auto'; v.load(); };
@@ -121,9 +140,10 @@ const { project } = Astro.props;
     position: absolute;
     z-index: 2;
     top: 20px;
-    left: 20px;
+    right: 20px;
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 6px;
     margin: 0;
     padding: 0;
@@ -142,7 +162,7 @@ const { project } = Astro.props;
     white-space: nowrap;
   }
   @media (max-width: 640px) {
-    .card__tags { top: 14px; left: 14px; }
+    .card__tags { top: 14px; right: 14px; }
     .tag { padding: 5px 10px; font-size: 12px; }
   }
   .card__desc {

@@ -12,3 +12,8 @@ To record again (Node 24, Google Chrome, ffmpeg from Homebrew, prototypes served
     ffmpeg -i loqal.mp4 -frames:v 1 -q:v 3 loqal-poster.jpg
 
 Each JSON lists steps: `["tap", selector, msAfter]`, `["scroll", dy, msAfter]`, `["wait", ms]`, `["list"]` (prints tappable elements in probe mode).
+
+Dark mode: each video also has a take on the dark card colour (`loqal-dark.json`, `styledrop-dark.json`
+→ `public/work/*-dark.mp4` and `*-dark-poster.jpg`). The cards switch takes with the site theme.
+The card stills (`src/assets/work/*.png`) have transparent backgrounds; to redo that after a new
+export, run `node scripts/transparent-mockups.mjs` from the site root.
