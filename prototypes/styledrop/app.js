@@ -240,7 +240,7 @@
         <ul class="plist">${[['at', '@evahunt54'], ['mail', 'evahunt54@mail.com'], ['phone', '(345) 6789900'], ['dollar', 'USD'], ['pin', '1 Sherif Khimshiashvili St']].map(([i, t]) => `<li><span class="pi">${ic(i, 'sm')}</span>${t}</li>`).join('')}</ul>
         <button type="button" class="obtn" data-act="soon" data-arg="Edit profile">Edit profile</button></div>
       <button type="button" class="pbox" data-sheet="delivery"><div class="ph"><span class="pi">${ic('truck', 'sm')}</span><div><b>Delivery</b><small>On the way</small></div></div><div class="track"><i></i></div></button>
-      <div class="pbox"><div class="ph"><span class="pi">${ic('hanger', 'sm')}</span><b>My Measurements</b></div><p>Tops M · Bottoms 28 · Shoes 38</p></div>
+      <div class="pbox"><div class="ph"><span class="pi">${ic('hanger', 'sm')}</span><b>My Measurements</b></div><p>Tops M, bottoms 28, shoes 38</p></div>
       <div class="pbox"><div class="ph"><span class="pi">${ic('heart', 'sm')}</span><b>Style Preferences</b></div><p>Minimal / Workwear / Beige tones</p><button type="button" class="btn sm2" data-act="quizStart">Retake style quiz</button></div>
       <div class="pbox"><div class="ph"><span class="pi">${ic('sub', 'sm')}</span><b>Subscriptions &amp; Capsules</b></div><p>Active Capsule: "Fall 2025 Capsule"</p><button type="button" class="btn sm2" data-act="soon" data-arg="Subscriptions">Manage subscription</button></div>
       <div class="pbox"><div class="ph"><span class="pi">${ic('box', 'sm')}</span><b>Orders</b></div><p>Order #1042</p><p>Order #1041</p><p>Order #1040</p><button type="button" class="btn sm2" data-act="soon" data-arg="Orders">See all</button></div>
@@ -394,7 +394,7 @@
   const sesPrice = () => (SESSIONS.find((r) => r[0] === S().session)[2] + 0.55).toFixed(2);
   const recBox = (s, cls = 'rec') => `<div class="${cls}"><div><span>DATE</span><b>APRIL ${s.date}, 2025</b></div><div><span>TIME</span><b>${s.time}</b></div><div><span>PRICE</span><b>$${sesPrice()}</b></div><div><span>STYLIST</span><b>${STYLISTS[s.stylist].name.toUpperCase()}</b></div></div>`;
   P.sheets.confirm = (s) => `<div class="cf">${x}<h3 class="disp">Confirmation</h3><p class="lead">Please review and make sure all the information is accurate</p>
-    <div class="cfbox"><div class="cf-s"><img src="img/c-1.jpg" alt=""><div><small>First Session</small><b class="disp">${STYLISTS[s.stylist].name}</b><small>Apr ${s.date} · ${s.time}</small></div></div>${recBox(s, 'rec flat')}
+    <div class="cfbox"><div class="cf-s"><img src="img/c-1.jpg" alt=""><div><small>First Session</small><b class="disp">${STYLISTS[s.stylist].name}</b><small>Apr ${s.date}, ${s.time}</small></div></div>${recBox(s, 'rec flat')}
     <div class="one"><button type="button" data-act="editSession">${ic('edit', 'sm')}EDIT SESSION</button></div></div>
     <h4>Cancellation Policy</h4><p class="pol">Please avoid cancelling within 72 hours of your appointment time to help us manage our schedule and offer the best availability to all clients.</p>
     <h4>Notes</h4><textarea class="notes" placeholder="Include comments or requests about your booking..." aria-label="Notes"></textarea>
