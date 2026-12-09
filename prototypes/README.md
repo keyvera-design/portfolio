@@ -65,3 +65,5 @@ capsules instead of single items.
 ## LOQAL home (Figma "Flow 2 Home", node 34:2058)
 
 The home screen follows the Figma variants: category chips switch Featured Stores (All, Home, and an empty state for categories with no stores), "View all" opens the Featured Stores and Trending Near You lists, and every store card opens a store page with that store's name and photo. Store photos `img/h-*.jpg` (list) and `img/hs-*.jpg` (small cards) were cropped from the Figma frames.
+
+Card videos for the home page are recorded from these prototypes; see `recordings/README.md`.

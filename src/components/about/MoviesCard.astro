@@ -1,0 +1,87 @@
+---
+// "Next: movies". A ticket from the watchlist; "Pick tonight's movie" rolls through the list like a slot reel.
+import { movies } from '../../data/about';
+---
+
+<article class="movies" data-movies>
+  <div class="movies__txt">
+    <p class="k pill-tag">Next</p>
+    <p class="t">Movies</p>
+    <p class="sub">On my watchlist</p>
+  </div>
+  <div class="ticket" data-ticket aria-live="polite">
+    <div class="ticket__main">
+      <p class="ticket__title"><span data-ticket-title>{movies[0].title}</span> <span class="ticket__year" data-ticket-year>{movies[0].year}</span></p>
+      <p class="ticket__note" data-ticket-note>{movies[0].note}</p>
+    </div>
+    <div class="ticket__stub" aria-hidden="true"><span>ADMIT</span><b data-ticket-no>01</b></div>
+  </div>
+  <button type="button" class="pick" data-pick>🎬 Pick tonight’s movie</button>
+  <script type="application/json" data-movies-json set:html={JSON.stringify(movies)} />
+</article>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-movies]').forEach((card) => {
+    const list: { title: string; year: string; note: string }[] = JSON.parse(card.querySelector('[data-movies-json]')!.textContent!);
+    const ticket = card.querySelector<HTMLElement>('[data-ticket]')!;
+    const title = card.querySelector<HTMLElement>('[data-ticket-title]')!;
+    const note = card.querySelector<HTMLElement>('[data-ticket-note]')!;
+    const year = card.querySelector<HTMLElement>('[data-ticket-year]')!;
+    const no = card.querySelector<HTMLElement>('[data-ticket-no]')!;
+    const btn = card.querySelector<HTMLButtonElement>('[data-pick]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, busy = false;
+    const show = (i: number) => {
+      title.textContent = list[i].title;
+      year.textContent = list[i].year;
+      note.textContent = list[i].note;
+      no.textContent = String(i + 1).padStart(2, '0');
+    };
+    btn.addEventListener('click', () => {
+      if (busy || list.length < 2) return;
+      let next = cur;
+      while (next === cur) next = Math.floor(Math.random() * list.length);
+      if (reduce) { cur = next; show(cur); return; }
+      // roll through the list, slowing down, and land on the pick
+      busy = true;
+      const steps = list.length * 2 + ((next - cur + list.length) % list.length);
+      let i = 0;
+      const tick = () => {
+        cur = (cur + 1) % list.length;
+        show(cur);
+        ticket.classList.remove('roll'); void ticket.offsetWidth; ticket.classList.add('roll');
+        if (++i < steps) setTimeout(tick, 40 + (i / steps) ** 3 * 260);
+        else { busy = false; ticket.classList.add('landed'); setTimeout(() => ticket.classList.remove('landed'), 500); }
+      };
+      tick();
+    });
+  });
+</script>
+
+<style>
+  .movies { position: relative; min-height: 220px; border-radius: 24px; padding: 20px; background: var(--bg-surface);
+    display: flex; flex-direction: column; gap: 12px; }
+  .movies__txt { display: flex; flex-direction: column; gap: 4px; }
+  .k { position: absolute; top: 16px; right: 16px; z-index: 2; } /* tag in the top-right corner, like the case cards */
+  .t { font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; padding-right: 112px; } /* clear of the corner tag */
+  .sub { font-size: 13px; color: var(--text-secondary); }
+
+  .ticket { margin-top: auto; display: flex; border-radius: 12px; background: #111113; color: #fff; overflow: hidden; box-shadow: inset 0 0 0 1px var(--border-subtle); position: relative;
+    --notch: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px); }
+  .ticket__main { flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .ticket__title { font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticket__year { font-size: 12px; font-weight: 400; color: #a3a3a8; margin-left: 4px; }
+  .ticket__note { font-size: 12px; color: #a3a3a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticket__stub { flex: none; width: 58px; border-left: 2px dashed #3a3a3f; display: grid; place-content: center; text-align: center; gap: 2px;
+    -webkit-mask: var(--notch); mask: var(--notch); }
+  .ticket__stub span { font-size: 8px; letter-spacing: 0.15em; color: #a3a3a8; }
+  .ticket__stub b { font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .ticket:global(.roll) .ticket__main { animation: roll 0.12s ease-out; }
+  .ticket:global(.landed) { animation: land 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes roll { from { translate: 0 -40%; opacity: 0.2; } }
+  @keyframes land { 40% { scale: 1.04; } }
+
+  .pick { align-self: flex-start; border: 1px solid var(--border-subtle); background: none; border-radius: 999px; padding: 7px 12px;
+    font: inherit; font-size: 13px; cursor: pointer; transition: background 0.15s; }
+  .pick:hover { background: var(--bg-page); }
+</style>

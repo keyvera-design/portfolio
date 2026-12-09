@@ -26,6 +26,12 @@ const {
       rel="stylesheet"
     />
     <title>{title}</title>
+    <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f11" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // apply a saved light/dark choice before first paint; with none, CSS follows the device
+      try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+    </script>
   </head>
   <body>
     <slot />

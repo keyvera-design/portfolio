@@ -16,6 +16,21 @@ const { project } = Astro.props;
       widths={project.size === 'wide' ? [800, 1200, 2400] : [600, 1188]}
       sizes={project.size === 'wide' ? '(max-width: 1440px) 100vw, 1200px' : '(max-width: 768px) 100vw, 594px'}
     />
+    {project.video && (
+      <video
+        class="card__video"
+        src={project.video.src}
+        poster={project.video.poster}
+        data-light={JSON.stringify(project.video)}
+        data-dark={project.video.dark ? JSON.stringify(project.video.dark) : undefined}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
+      />
+    )}
     <ul class="card__tags">
       {project.tags.map((t) => <li class="tag">{t}</li>)}
     </ul>
@@ -25,6 +40,60 @@ const { project } = Astro.props;
     <p class="card__desc">{project.description}</p>
   </div>
 </article>
+
+<script>
+  // Desktop (real hover): play from the start while the pointer is over the card.
+  // Touch screens: autoplay while the card is on screen. Reduced motion: never play.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+  const cards = document.querySelectorAll<HTMLElement>('.card__media:has(.card__video)');
+
+  const play = (box: HTMLElement, v: HTMLVideoElement, restart: boolean) => {
+    if (reduce.matches) return;
+    if (restart) v.currentTime = 0;
+    v.play().then(() => box.classList.add('is-playing')).catch(() => {});
+  };
+  const stop = (box: HTMLElement, v: HTMLVideoElement) => {
+    v.pause();
+    box.classList.remove('is-playing');
+  };
+
+  // Light/dark: each video has a take on the light card colour and one on the dark one.
+  const dark = () => {
+    const t = document.documentElement.dataset.theme;
+    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  };
+  const pickTake = (v: HTMLVideoElement) => {
+    const take = JSON.parse((dark() && v.dataset.dark) || v.dataset.light!);
+    if (v.getAttribute('src') === take.src) return;
+    const wasPlaying = !v.paused;
+    v.poster = take.poster;
+    v.src = take.src;
+    if (wasPlaying) v.play().catch(() => {});
+  };
+  const syncTakes = () => cards.forEach((box) => pickTake(box.querySelector<HTMLVideoElement>('.card__video')!));
+  document.addEventListener('themechange', syncTakes);
+
+  cards.forEach((box) => {
+    const v = box.querySelector<HTMLVideoElement>('.card__video')!;
+    pickTake(v);
+    if (canHover.matches) {
+      // Warm the file up so the first hover starts at once.
+      const warm = () => { v.preload = 'auto'; v.load(); };
+      if (document.readyState === 'complete') warm();
+      else addEventListener('load', warm, { once: true });
+      box.addEventListener('pointerenter', () => play(box, v, true));
+      box.addEventListener('pointerleave', () => stop(box, v));
+      box.addEventListener('focus', () => play(box, v, true));
+      box.addEventListener('blur', () => stop(box, v));
+    } else {
+      new IntersectionObserver(
+        ([e]) => (e.isIntersecting ? play(box, v, false) : stop(box, v)),
+        { threshold: 0.5 },
+      ).observe(box);
+    }
+  });
+</script>
 
 <style>
   .card { display: flex; flex-direction: column; gap: 24px; }
@@ -47,6 +116,19 @@ const { project } = Astro.props;
   .card--half .card__media { aspect-ratio: 594 / 560; }
   .card__media:hover > img { transform: scale(1.015); }
 
+  /* Prototype walkthrough: hidden over the still until it plays (hover on desktop, in view on touch). */
+  .card__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .card__media.is-playing .card__video { opacity: 1; }
+
   .card__caption { display: flex; flex-direction: column; gap: 8px; padding-inline: 4px; }
   .card__title {
     font-size: 21px;
@@ -58,9 +140,10 @@ const { project } = Astro.props;
     position: absolute;
     z-index: 2;
     top: 20px;
-    left: 20px;
+    right: 20px;
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 6px;
     margin: 0;
     padding: 0;
@@ -79,7 +162,7 @@ const { project } = Astro.props;
     white-space: nowrap;
   }
   @media (max-width: 640px) {
-    .card__tags { top: 14px; left: 14px; }
+    .card__tags { top: 14px; right: 14px; }
     .tag { padding: 5px 10px; font-size: 12px; }
   }
   .card__desc {

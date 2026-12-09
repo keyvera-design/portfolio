@@ -6,6 +6,8 @@ import linkedinPhoto from '../assets/avatars/linkedin.jpg';
 import xPhoto from '../assets/avatars/x.jpg';
 
 export const email = 'korovera@gmail.com';
+/** Email links open a draft that's already started. */
+export const mailto = `mailto:${email}?subject=${encodeURIComponent('Job opportunity')}&body=${encodeURIComponent('Hey Vera,\n\nI have a job opportunity for you. ')}`;
 
 /** Hover card shown above/below a pill (Figma: "Link preview / … (hover)"). */
 export interface LinkPreview {
@@ -39,7 +41,7 @@ export const links: ContactLink[] = [
     preview: { platform: 'x', subtitle: '@VeraKorovera', action: 'Follow', photo: xPhoto },
   },
   { label: 'CV', href: 'https://a9186e17-4492-4ca2-a5ca-a200a8502e67.filesusr.com/ugd/07fb46_add02ec4fbce4124a72d9904a1e9dfae.pdf', external: true },
-  { label: 'Email', href: `mailto:${email}`, external: false },
+  { label: 'Email', href: mailto, external: false },
 ];
 
 export interface Project {
@@ -50,6 +52,9 @@ export interface Project {
   image: ImageMetadata;
   imageAlt: string;
   size: 'wide' | 'half';
+  /** Looped walkthrough recorded from the clickable prototype (in public/). Plays on hover on desktop, autoplays on touch screens. */
+  /** Walkthrough video; `dark` is the same take recorded on the dark card colour. */
+  video?: { src: string; poster: string; dark?: { src: string; poster: string } };
 }
 
 export const projects: Project[] = [
@@ -70,6 +75,7 @@ export const projects: Project[] = [
     image: loqal,
     imageAlt: 'Two LOQAL iOS screens: marketplace home and a store page',
     size: 'half',
+    video: { src: '/work/loqal.mp4', poster: '/work/loqal-poster.jpg', dark: { src: '/work/loqal-dark.mp4', poster: '/work/loqal-dark-poster.jpg' } },
   },
   {
     slug: 'styledrop',
@@ -79,5 +85,6 @@ export const projects: Project[] = [
     image: styledrop,
     imageAlt: 'Two StyleDrop iOS screens: capsule feed and a full-screen look',
     size: 'half',
+    video: { src: '/work/styledrop.mp4', poster: '/work/styledrop-poster.jpg', dark: { src: '/work/styledrop-dark.mp4', poster: '/work/styledrop-dark-poster.jpg' } },
   },
 ];

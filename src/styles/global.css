@@ -1,19 +1,21 @@
 /* Design tokens — taken from the Figma "Work — Desktop" frame (1440 wide). */
 :root {
-  /* color */
-  --bg-page: #f4f4f5;
-  --bg-surface: #ffffff;
-  --bg-inverse: #111113;
-  --text-primary: #111113;
-  --text-secondary: #5e5e66;
-  --text-on-primary: #fafafa;
-  --text-muted: #9f9fa1;
-  --border-subtle: #e2e2e6;
-  --avatar: #dddddd;
+  /* color: light-dark(light, dark). The scheme follows the device unless the visitor picked one (data-theme). */
+  color-scheme: light dark;
+  --bg-page: light-dark(#f4f4f5, #0f0f11);
+  --bg-surface: light-dark(#ffffff, #1a1a1d);
+  --bg-muted: light-dark(#e6e6e8, #2a2a2f);
+  --bg-inverse: light-dark(#111113, #f4f4f5);
+  --text-primary: light-dark(#111113, #f4f4f5);
+  --text-secondary: light-dark(#5e5e66, #a8a8b0);
+  --text-on-primary: light-dark(#fafafa, #111113);
+  --text-muted: light-dark(#9f9fa1, #707078);
+  --border-subtle: light-dark(#e2e2e6, #2e2e33);
+  --avatar: light-dark(#dddddd, #2a2a2e);
 
-  --card-lupa: #e3ecd3;
-  --card-loqal: #f9ded2;
-  --card-styledrop: #dadad7;
+  --card-lupa: light-dark(#e3ecd3, #252c1f);
+  --card-loqal: light-dark(#f9ded2, #35271f);
+  --card-styledrop: light-dark(#dadad7, #2a2a28);
 
   /* type */
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -25,6 +27,12 @@
   --radius-card: 32px;
   --shadow-pill: 0 4px 38.3px rgba(161, 161, 161, 0.25);
 }
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+/* light-dark() only takes colours, so non-colour values switch here */
+:root[data-theme='dark'] { --shadow-pill: 0 4px 30px rgba(0, 0, 0, 0.5); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --shadow-pill: 0 4px 30px rgba(0, 0, 0, 0.5); } }
 
 @media (max-width: 1100px) {
   :root { --gutter: 48px; }
@@ -44,6 +52,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 h1, h2, h3, p { margin: 0; }
@@ -55,4 +64,22 @@ img { display: block; max-width: 100%; height: auto; }
   max-width: var(--page-max);
   margin: 0 auto;
   padding-inline: var(--gutter);
+}
+
+/* Small mono pill, the same look as the tags on the case cards. On cards without a photo behind it
+   the blur has nothing to soften, so dark pages get a light translucent pill instead. */
+.pill-tag {
+  display: inline-block;
+  margin: 0;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.14));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
 }

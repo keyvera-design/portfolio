@@ -163,7 +163,7 @@
       ${feat.length ? `<div class="hs">${feat.map(featCard).join('')}</div>` : `<p class="nocat">No featured ${s.cat.toLowerCase()} stores near you yet.</p>`}
       <div class="sec"><h4>Trending Near You</h4><button type="button" data-go="trending">View all</button></div>
       ${trend.map((id) => bigCard(id, false)).join('')}
-      ${s.plus ? '' : `<button type="button" class="getplus" data-act="openPlus" data-arg="home"><span class="bolt">⚡</span><div><b>Get LOQAL+</b><small>Free delivery on every order · ₪39/month</small></div><span class="pill">Try free</span></button>`}
+      ${s.plus ? '' : `<button type="button" class="getplus" data-act="openPlus" data-arg="home"><span class="bolt">⚡</span><div><b>Get LOQAL+</b><small>Free delivery on every order for ₪39/month</small></div><span class="pill">Try free</span></button>`}
       <div class="sell"><b>Sell on LOQAL</b><p>Join thousands of local sellers and reach customers in your neighborhood.</p><button type="button" class="btn" data-act="soon" data-arg="Seller sign-up">Start Selling</button></div>
     </div>${tabbar('home')}`;
     },
@@ -193,7 +193,7 @@
       }[s.storeTab];
       return `${nav(st.name, 'Store', `<button type="button" class="plain" data-act="soon" data-arg="Share" aria-label="Share">${ic('share')}</button>`)}<div class="scroll">
         <div class="hero"><img src="${st.img}" alt=""></div>
-        <div class="sname"><h1>${st.name}</h1>${ic('search')}<small>${st.type} · ${st.km} away</small>
+        <div class="sname"><h1>${st.name}</h1>${ic('search')}<small>${st.type}, ${st.km} away</small>
           <div class="rv"><div><b>Reviews <span>(324)</span></b><br><small>Highly recommend store</small></div><b>★${st.rate} <span>(1.9K)</span></b></div></div>
         <div class="stats"><div>${ic('box')}<div><small>Products available</small><b>142 items</b></div></div><div>${ic('receipt')}<div><small>Total sold</small><b>8,429 items</b></div></div><div>${ic('pin')}<div><small>Location</small><b>Tel-Aviv, Israel</b></div></div></div>
         <div class="seg">${['Products', 'About', 'Reviews'].map((t) => `<button type="button" data-act="storeTab" data-arg="${t}" aria-pressed="${s.storeTab === t}">${t}</button>`).join('')}</div>
@@ -228,7 +228,7 @@
       const all = s.cart.every((c) => c.on);
       const n = selCount();
       return `${header}<div class="scroll cart">
-        <div class="cmeta"><span>${storesIn(s.cart).length} store${storesIn(s.cart).length > 1 ? 's' : ''} · ${count()} item${count() > 1 ? 's' : ''}</span>
+        <div class="cmeta"><span>${count()} item${count() > 1 ? 's' : ''} from ${storesIn(s.cart).length} store${storesIn(s.cart).length > 1 ? 's' : ''}</span>
           <button type="button" class="selall" data-act="selAll" aria-checked="${all}">${all ? 'Deselect All' : 'Select All'} <span class="check">${tick}</span></button></div>
         <div class="clist">${s.cart.map(cartRow).join('')}</div>
         ${n ? `<div class="promo ${s.promoErr ? 'err' : ''} ${s.promo ? 'ok' : ''}">
@@ -262,18 +262,18 @@
   const whenLabel = (s) => {
     if (s.dmode === 'pickup') return s.pmode === 'store' ? 'Ready from 14:30 today' : point().when;
     if (s.dmode === 'together') { const k = lastStore(); return `March ${dayOf(k)[0]}, ${slotOf(k)}`; }
-    return storesIn().map((k) => `March ${dayOf(k)[0]}, ${slotOf(k)}`).join(' · ');
+    return storesIn().map((k) => `March ${dayOf(k)[0]}, ${slotOf(k)}`).join(' and ');
   };
   const whereLabel = (s) => {
-    if (s.dmode === 'pickup') return s.pmode === 'store' ? 'Rothschild Blvd 49 · Cafe Levinsky' : `${point().name} · ${point().km} away`;
+    if (s.dmode === 'pickup') return s.pmode === 'store' ? 'Cafe Levinsky, Rothschild Blvd 49' : `${point().name}, ${point().km} away`;
     return `${addr().label}<br>${addr().sub}`;
   };
 
   P.screens.checkout = {
     render: (s) => `${nav('Delivery Options')}<div class="scroll">
-      <div class="thumbs">${sel().map((c) => `<img src="${PRODUCTS[c.id].img}" alt="">`).join('')}<span>${selCount()} items · ${storesIn().length} store${storesIn().length > 1 ? 's' : ''}</span></div>
+      <div class="thumbs">${sel().map((c) => `<img src="${PRODUCTS[c.id].img}" alt="">`).join('')}<span>${selCount()} items from ${storesIn().length} store${storesIn().length > 1 ? 's' : ''}</span></div>
       <div class="rows">
-        <button type="button" class="rowbtn" data-sheet="delivery"><span class="ib">${ic('truck')}</span><div><b>Delivery Options</b><small>${deliveryLabel(s)} · ${fee() ? fmt(fee()) : 'Free'}</small></div>${ic('right', 'chev')}</button>
+        <button type="button" class="rowbtn" data-sheet="delivery"><span class="ib">${ic('truck')}</span><div><b>Delivery Options</b><small>${deliveryLabel(s)}, ${fee() ? fmt(fee()) : 'free'}</small></div>${ic('right', 'chev')}</button>
         <button type="button" class="rowbtn" ${s.dmode === 'pickup' ? 'data-act="soon" data-arg="Pickup hours are set by the point"' : 'data-sheet="time"'}><span class="ib y">${ic('clock')}</span><div><b>Day and Time</b><small>${whenLabel(s)}</small></div>${ic('right', 'chev')}</button>
         <button type="button" class="rowbtn" ${s.dmode === 'pickup' ? 'data-sheet="delivery"' : 'data-sheet="address"'}><span class="ib p">${ic('pin')}</span><div><b>${s.dmode === 'pickup' ? 'Pick-up point' : 'Address'}</b><small>${whereLabel(s)}</small></div>${ic('right', 'chev')}</button>
       </div>
@@ -313,7 +313,7 @@
         <div><span>Delivery</span><span>${fee() ? fmt(fee()) : `<span class="green">Free</span>`}</span></div>
       </div>
       <div class="card daddr"><h4>${s.dmode === 'pickup' ? 'Pick-up point' : 'Delivery Address'}</h4><b>Alex Torres</b>
-        <p>${s.dmode === 'pickup' ? whereLabel(s) : `${addr().label}<br>${addr().sub}<br>Israel`}</p><small>${deliveryLabel(s)} · ${whenLabel(s)}</small></div>
+        <p>${s.dmode === 'pickup' ? whereLabel(s) : `${addr().label}<br>${addr().sub}<br>Israel`}</p><small>${deliveryLabel(s)}<br>${whenLabel(s)}</small></div>
       <button type="button" class="card paymeth" data-act="pay" data-arg="order">${logo(method())}<b>${method().label}</b>${ic('right', 'chev')}</button>
       <div style="height:16px"></div>
     </div><div class="cta two"><button type="button" class="btn" data-act="confirmPay">Confirm &amp; Pay</button><button type="button" class="btn grey" data-back>Cancel</button></div>`,

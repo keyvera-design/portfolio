@@ -36,9 +36,9 @@
     parfume: { name: 'Textile Parfume', price: 34.9, img: 'img/p-parfume.jpg', card: 'img/p-parfume.jpg', rate: '2.2 (2)', cat: 'Home' },
   };
   const DELIVERY = {
-    standard: { label: 'Standard delivery', sub: 'Est. 1–2 days · from the seller', fee: 14.9 },
+    standard: { label: 'Standard delivery', sub: 'Est. 1–2 days from the seller', fee: 14.9 },
     express: { label: 'Express courier', sub: 'Today, within 3 hours', fee: 24.9 },
-    pickup: { label: 'Pick up in store', sub: 'HomeBrews TLV · 1.2 km', fee: 0 },
+    pickup: { label: 'Pick up in store', sub: 'HomeBrews TLV, 1.2 km away', fee: 0 },
   };
   const ADDRESSES = [
     { id: 'home', label: 'Home', line: 'Rothschild Blvd 49, Apt 4, Tel Aviv-Yafo' },
@@ -154,9 +154,9 @@
     render: (s) => {
       const d = DELIVERY[s.delivery];
       return `${nav('Checkout')}<div class="scroll">
-        <div class="thumbs">${selected().map((c) => `<img src="${PRODUCTS[c.id].img}" alt="">`).join('')}<span>${selected().reduce((n, c) => n + c.qty, 0)} items · 1 store</span></div>
+        <div class="thumbs">${selected().map((c) => `<img src="${PRODUCTS[c.id].img}" alt="">`).join('')}<span>${selected().reduce((n, c) => n + c.qty, 0)} items from 1 store</span></div>
         <div class="rows">
-          <button type="button" class="rowbtn" data-sheet="delivery"><span class="ib">${ic('truck')}</span><div><b>Delivery options</b><small>${d.label} · ${fee() ? fmt(fee()) : 'Free'}</small></div>${ic('right', 'chev')}</button>
+          <button type="button" class="rowbtn" data-sheet="delivery"><span class="ib">${ic('truck')}</span><div><b>Delivery options</b><small>${d.label}, ${fee() ? fmt(fee()) : 'free'}</small></div>${ic('right', 'chev')}</button>
           <button type="button" class="rowbtn" data-sheet="time"><span class="ib y">${ic('clock')}</span><div><b>Day and time</b><small>${when()}</small></div>${ic('right', 'chev')}</button>
           <button type="button" class="rowbtn" data-sheet="address"><span class="ib p">${ic('pin')}</span><div><b>Address</b><small>${addr().line}</small></div>${ic('right', 'chev')}</button>
         </div>
@@ -218,7 +218,7 @@
     ${Object.entries(DELIVERY).map(([k, d]) => `<button type="button" class="opt" data-act="setDelivery" data-arg="${k}" aria-checked="${s.delivery === k}"><div><b>${d.label}</b><small>${d.sub}</small></div><span class="end">${d.fee ? (s.plus ? `<s style="color:var(--faint);font-weight:400">${fmt(d.fee)}</s> Free` : fmt(d.fee)) : 'Free'}<span class="radio"></span></span></button>`).join('')}
     ${s.plus
       ? `<div class="offer on"><b>LOQAL+ is on</b><small>Delivery fees are covered on this order.</small></div>`
-      : `<div class="offer"><b>Pay $0 for delivery</b><small>LOQAL+ · Cancel anytime · Try a month on us</small><button type="button" data-act="openPlus" data-arg="checkout">Try free</button></div>`}
+      : `<div class="offer"><b>Pay $0 for delivery</b><small>Try LOQAL+ free for a month, cancel anytime</small><button type="button" data-act="openPlus" data-arg="checkout">Try free</button></div>`}
     <button type="button" class="btn" data-close style="margin-top:12px">Done</button>`;
   P.sheets.time = (s) => `${head('Day and Time')}
     <div class="days">${DAYS.map(([a, b], i) => `<button type="button" class="day" data-act="setDay" data-arg="${i}" aria-checked="${s.day === i}"><small>${a}</small><b>${b.replace(/\D/g, '')}</b></button>`).join('')}</div>
