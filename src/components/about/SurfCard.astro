@@ -1,0 +1,131 @@
+---
+// "Right now: surf". The wave is drawn from today's real sea state at the spot (Open-Meteo marine
+// forecast, free and keyless, fetched in the browser), and a tiny surfer rides it under the pointer.
+import { surf } from '../../data/about';
+---
+
+<article class="surf" data-surf data-lat={surf.lat} data-lng={surf.lng} data-spot={surf.spot}>
+  <div class="surf__txt">
+    <p class="k pill-tag">Right now</p>
+    <p class="t">Surfing</p>
+    <p class="live" data-surf-live aria-live="polite">Checking the sea in {surf.spot}…</p>
+  </div>
+  <canvas class="surf__sea" data-surf-sea aria-hidden="true"></canvas>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-surf]').forEach((card) => {
+    const cv = card.querySelector<HTMLCanvasElement>('[data-surf-sea]')!;
+    const live = card.querySelector<HTMLElement>('[data-surf-live]')!;
+    const ctx = cv.getContext('2d')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let height = 0.6, period = 6; // until the forecast arrives
+    let amp = 10, ampTarget = 10;
+    let px = -1, pxTarget = -1; // surfer x, follows the pointer
+    let t = 0, last = performance.now(), raf = 0, running = false;
+    // front wave: almost black (almost white on a dark page); back wave: the globe's highlight pink
+    let ink = '#1b1b1e';
+    const readTheme = () => { ink = getComputedStyle(cv).color || ink; }; // the canvas's CSS colour resolves light-dark() to rgb
+    readTheme();
+    document.addEventListener('themechange', readTheme);
+
+    const { lat, lng, spot } = card.dataset;
+    fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lng}&current=wave_height,wave_period&timezone=auto`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((j) => {
+        height = j.current?.wave_height ?? height;
+        period = j.current?.wave_period || period;
+        ampTarget = Math.min(30, Math.max(4, height * 16));
+        live.textContent = `${spot} today: ${height.toFixed(1)} m waves, ${Math.round(period)} s apart`;
+      })
+      .catch(() => (live.textContent = `${spot}, whenever the waves show up`));
+
+    function size() {
+      const r = cv.getBoundingClientRect();
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = r.width * dpr; cv.height = r.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    const waveY = (x: number, w: number, h: number) => {
+      const k = (Math.PI * 2) / (w * 0.9);
+      const sp = (Math.PI * 2) / period;
+      return h * 0.45 + Math.sin(x * k - t * sp) * amp + Math.sin(x * k * 2.3 - t * sp * 1.7 + 1) * amp * 0.25;
+    };
+
+    function frame() {
+      const now = performance.now();
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!reduce) t += dt;
+      amp += (ampTarget - amp) * Math.min(1, dt * 2);
+      const w = cv.clientWidth, h = cv.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      // back wave (the globe's pink), then front wave (ink)
+      for (const [off, fill] of [[0.9, 'rgb(242, 41, 128)'], [0, ink]] as const) {
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 4) ctx.lineTo(x, waveY(x + off * 60, w, h) + (off ? -8 : 0));
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      // surfer: rides at the pointer, or drifts in the middle
+      pxTarget = pxTarget < 0 ? w * 0.55 : pxTarget;
+      px = px < 0 ? pxTarget : px + (pxTarget - px) * Math.min(1, dt * 5);
+      const y = waveY(px, w, h);
+      const slope = Math.atan2(waveY(px + 4, w, h) - waveY(px - 4, w, h), 8);
+      // the surfer: a bit bigger, long blond hair streaming back from the direction of travel
+      const dir = pxTarget - px > 1 ? 1 : pxTarget - px < -1 ? -1 : 1;
+      const S = 1.45;
+      ctx.save();
+      ctx.translate(px, y - 2);
+      ctx.rotate(slope);
+      ctx.scale(S * dir, S);
+      ctx.fillStyle = '#f5efe2';
+      ctx.beginPath(); ctx.ellipse(0, 0, 14, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 0.6; ctx.stroke();
+      const body = '#2b2b2f';
+      ctx.strokeStyle = body; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-5, -2); ctx.lineTo(-2, -8); ctx.lineTo(1, -10); // back leg
+      ctx.moveTo(5, -2); ctx.lineTo(3, -7); ctx.lineTo(1, -10); // front leg
+      ctx.moveTo(1, -10); ctx.lineTo(0, -17); // torso
+      ctx.moveTo(-7, -14); ctx.lineTo(0, -16); ctx.lineTo(7, -15.5); // arms out for balance
+      ctx.stroke();
+      // hair: drawn behind the head, flowing back and waving a little
+      const sway = Math.sin(t * 6) * 0.8;
+      ctx.fillStyle = '#e8c872';
+      ctx.beginPath();
+      ctx.moveTo(1.5, -23.5);
+      ctx.bezierCurveTo(-3, -24.5, -6, -21 + sway, -9, -17 + sway);
+      ctx.bezierCurveTo(-7, -18.5 + sway, -4.5, -19, -2, -19.5);
+      ctx.bezierCurveTo(-1, -19.5, 0, -20, 0.5, -20.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#f0d3b4'; // face
+      ctx.beginPath(); ctx.arc(1, -20.5, 2.7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e8c872'; // fringe on top of the head
+      ctx.beginPath(); ctx.arc(0.6, -21.4, 2.9, Math.PI * 1.05, Math.PI * 1.95); ctx.fill();
+      ctx.restore();
+      if (running) raf = requestAnimationFrame(frame);
+    }
+
+    card.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); pxTarget = Math.min(r.width - 16, Math.max(16, e.clientX - r.left)); });
+    card.addEventListener('pointerleave', () => (pxTarget = cv.clientWidth * 0.55));
+    new ResizeObserver(size).observe(cv);
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+      else if (!e.isIntersecting) { running = false; cancelAnimationFrame(raf); }
+    }).observe(card);
+  });
+</script>
+
+<style>
+  .surf { --wave-ink: light-dark(#1b1b1e, #ececee); position: relative; min-height: 220px; border-radius: 24px; overflow: hidden; background: var(--bg-surface);
+    display: flex; flex-direction: column; justify-content: space-between; }
+  .surf__txt { position: relative; z-index: 1; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 4px; }
+  .k { position: absolute; top: 16px; right: 16px; z-index: 2; } /* tag in the top-right corner, like the case cards */
+  .t { font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; padding-right: 112px; } /* clear of the corner tag */
+  .live { font-size: 13px; line-height: 1.4; color: var(--text-secondary); min-height: 2.8em; }
+  .surf__sea { color: var(--wave-ink); position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 55%; cursor: ew-resize; }
+</style>

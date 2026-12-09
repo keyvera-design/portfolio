@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import portrait from '../assets/portrait.jpg';
+import Nav from '../components/Nav.astro';
+import PillLinks from '../components/PillLinks.astro';
+import Footer from '../components/Footer.astro';
+import GlobeMap from '../components/about/GlobeMap.astro';
+import Playground from '../components/about/Playground.astro';
+import NowPlaying from '../components/about/NowPlaying.astro';
+import SurfCard from '../components/about/SurfCard.astro';
+import BooksCard from '../components/about/BooksCard.astro';
+import MoviesCard from '../components/about/MoviesCard.astro';
+---
+
+<Base title="About — Vera Konovalov" description="Product designer from Minsk, now in Israel: photo books at Lupa, checkout at LOQAL, a fashion MVP at StyleDrop.">
+  <Nav active="about" />
+  <main>
+    <section class="hello container">
+      <div class="hello__txt">
+        <h1 class="hello__title">Hi, I’m Vera</h1>
+        <p class="hello__p">
+          I design consumer products end to end, from the first flow map to the shipped screen. Over the past three years that has
+          meant a fashion MVP at StyleDrop, checkout and subscriptions at LOQAL, and now photo books at Lupa, where I’m the only
+          product designer across the iOS app and the web editor.
+        </p>
+        <p class="hello__p hello__p--muted">
+          I like problems where the interface has to stay calm while a lot happens underneath: uploads, payments, print limits.
+        </p>
+        <div class="hello__links"><PillLinks /></div>
+      </div>
+      <Image src={portrait} alt="Vera Konovalov" class="portrait" widths={[420, 840]} sizes="(max-width: 768px) 360px, 420px" loading="eager" />
+    </section>
+
+    <section class="outside container" aria-labelledby="outside-title">
+      <h2 id="outside-title" class="section-title">Outside work</h2>
+      <div class="cards">
+        <NowPlaying />
+        <SurfCard />
+        <BooksCard />
+        <MoviesCard />
+      </div>
+    </section>
+
+    <GlobeMap />
+    <Playground />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .hello { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 64px; padding-top: 88px; align-items: stretch; }
+  .hello__links { margin-top: auto; } /* buttons sit on the portrait's bottom line */
+  .portrait { align-self: start; }
+  .hello__txt { display: flex; flex-direction: column; gap: 20px; max-width: 640px; }
+  .hello__title { font-size: 64px; line-height: 1.05; font-weight: 400; letter-spacing: -0.03em; margin-bottom: 8px; }
+  .hello__p { font-size: 18px; line-height: 1.55; color: var(--text-primary); }
+  .hello__p--muted { color: var(--text-secondary); margin-bottom: 8px; }
+  .portrait { width: 100%; height: auto; aspect-ratio: 420 / 440; object-fit: cover; border-radius: var(--radius-card); background: var(--bg-muted); }
+
+  .outside { padding-top: 120px; }
+  .section-title { font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -1px; margin-bottom: 24px; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1100px) {
+    .hello { grid-template-columns: 1fr 320px; gap: 40px; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 768px) {
+    .hello { grid-template-columns: 1fr; padding-top: 48px; }
+    .portrait { max-width: 360px; }
+    .hello__title { font-size: 44px; }
+    .outside { padding-top: 80px; }
+    .section-title { font-size: 26px; }
+  }
+  @media (max-width: 480px) {
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>

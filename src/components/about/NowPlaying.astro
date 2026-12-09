@@ -1,0 +1,140 @@
+---
+// Spotify card. With a playlist link in data/about.ts it shows the playlist's real name and cover
+// (fetched at build time from Spotify's public oEmbed endpoint, no account needed), and the play
+// button loads Spotify's own embedded player in the card. Without a link it stays a placeholder.
+import { spotify } from '../../data/about';
+
+const id = spotify.playlist.match(/playlist\/([A-Za-z0-9]+)/)?.[1] ?? '';
+let title = 'Song title';
+let cover = '';
+if (id) {
+  try {
+    const r = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(`https://open.spotify.com/playlist/${id}`)}`);
+    if (r.ok) {
+      const j = await r.json();
+      title = j.title ?? 'My playlist';
+      cover = j.thumbnail_url ?? '';
+    }
+  } catch {
+    title = 'My playlist';
+  }
+}
+---
+
+<article class="np" data-np data-id={id}>
+  <div class="np__top">
+    <span class="np__logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="12" fill="#1ed760" /><path d="M6.5 9.3c3.7-1.1 7.6-.8 11 .9M7.2 12.3c3-.9 6.2-.6 9 .8M7.8 15.1c2.4-.6 4.9-.4 7.1.7" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg>
+    </span>
+    <p class="np__bar" aria-hidden="true"><span class="eq"><i></i><i></i><i></i></span> <span data-np-state>On repeat</span> <span class="np__bar-title">{title}</span></p>
+    <div class="np__art" aria-hidden="true">{cover && <img src={cover} alt="" width="96" height="96" loading="lazy" />}</div>
+    <button type="button" class="np__close" data-np-close aria-label="Close the player">✕</button>
+  </div>
+  <div class="np__meta">
+    <p class="np__label"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> {id ? 'On repeat' : 'Now playing'}</p>
+    <p class="np__song">{title}</p>
+    <p class="np__artist">{id ? 'My playlist on Spotify' : 'Artist'}</p>
+  </div>
+  <button type="button" class="np__btn" data-np-toggle aria-label={id ? 'Play the playlist' : 'Play'}>▶</button>
+  <div class="np__player" data-np-player hidden><div data-np-mount></div></div>
+</article>
+
+<script>
+  // Spotify's player is loaded only when the visitor presses play (no third-party requests before that).
+  // Spotify's iFrame API tells us when music is actually playing, so the equaliser moves only then.
+  type Controller = { play(): void; addListener(ev: string, cb: (e: { data: { isPaused: boolean; isBuffering: boolean } }) => void): void };
+  type Api = { createController(el: HTMLElement, opts: Record<string, unknown>, cb: (c: Controller) => void): void };
+  let apiReady: Promise<Api> | null = null;
+  const loadApi = () =>
+    (apiReady ??= new Promise<Api>((resolve) => {
+      (window as unknown as { onSpotifyIframeApiReady: (a: Api) => void }).onSpotifyIframeApiReady = resolve;
+      const sc = document.createElement('script');
+      sc.src = 'https://open.spotify.com/embed/iframe-api/v1';
+      sc.async = true;
+      document.head.append(sc);
+    }));
+
+  document.querySelectorAll<HTMLElement>('[data-np]').forEach((card) => {
+    const playBtn = card.querySelector<HTMLButtonElement>('[data-np-toggle]')!;
+    const closeBtn = card.querySelector<HTMLButtonElement>('[data-np-close]')!;
+    const player = card.querySelector<HTMLElement>('[data-np-player]')!;
+    const state = card.querySelector<HTMLElement>('[data-np-state]')!;
+    const id = card.dataset.id;
+    let controller: Controller | null = null;
+    card.classList.add('is-paused');
+
+    if (!id) {
+      // placeholder card: the button only toggles the equaliser
+      playBtn.addEventListener('click', () => {
+        const paused = card.classList.toggle('is-paused');
+        playBtn.textContent = paused ? '▶' : '❚❚';
+        playBtn.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+      });
+      return;
+    }
+
+    const open = async () => {
+      card.classList.add('has-player');
+      player.hidden = false;
+      if (controller) return controller.play();
+      const api = await loadApi();
+      api.createController(card.querySelector<HTMLElement>('[data-np-mount]')!, { uri: `spotify:playlist:${id}`, width: '100%', height: 152, theme: 'dark' }, (c) => {
+        controller = c;
+        c.addListener('ready', () => c.play());
+        c.addListener('playback_update', (e) => {
+          const paused = e.data.isPaused || e.data.isBuffering;
+          card.classList.toggle('is-paused', paused);
+          state.textContent = paused ? 'Paused' : 'Playing';
+        });
+      });
+    };
+    const close = () => {
+      card.classList.remove('has-player');
+      player.hidden = true;
+      (controller as unknown as { pause?: () => void })?.pause?.();
+      card.classList.add('is-paused');
+    };
+    playBtn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+  });
+</script>
+
+<style>
+  .np { position: relative; min-height: 220px; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(160deg, #2a2d2b, #111113 70%); color: #fff; overflow: hidden; }
+  .np__top { display: flex; justify-content: space-between; align-items: start; }
+  .np__art { width: 96px; height: 96px; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #8fa38a, #c08a6a 60%, #e0b38d);
+    box-shadow: -18px 0 0 -2px #000, -18px 0 0 0 #2b2b2b; }
+  .np__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .np__meta { display: flex; flex-direction: column; gap: 2px; padding-right: 48px; }
+  .np__label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #1ed760; }
+  .np__song { font-size: 17px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .np__artist { font-size: 13px; color: #a3a3a8; }
+  .np__btn { position: absolute; right: 16px; bottom: 16px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; color: #111; font-size: 11px; cursor: pointer; transition: scale 0.15s; }
+  .np__btn:hover { scale: 1.08; }
+
+  /* playing: a slim header (logo, state, playlist, close) over Spotify's compact player, which fills the
+     card edge to edge below it; no empty space and no floating button */
+  .np__bar, .np__close { display: none; }
+  .np.has-player { padding: 16px 8px 8px; gap: 12px; justify-content: flex-start; }
+  .np.has-player .np__top { align-items: center; gap: 10px; padding: 0 8px; }
+  .np.has-player .np__art, .np.has-player .np__meta, .np.has-player .np__btn { display: none; }
+  .np.has-player .np__bar { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; font-size: 13px; color: #a3a3a8;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .np.has-player .np__bar [data-np-state] { color: #1ed760; margin-right: 6px; }
+  .np__bar-title { overflow: hidden; text-overflow: ellipsis; }
+  .np.has-player .np__bar .eq { color: #1ed760; }
+  .np.has-player .np__close { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 0;
+    background: rgb(255 255 255 / 0.1); color: #fff; font-size: 11px; cursor: pointer; transition: background 0.15s; }
+  .np__close:hover { background: rgb(255 255 255 / 0.18); }
+  .np__player { height: 152px; border-radius: 16px; overflow: hidden; animation: rise 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .np__player :global(iframe) { width: 100%; height: 152px; border: 0; display: block; }
+  @keyframes rise { from { opacity: 0; translate: 0 8px; } }
+  .eq { display: inline-flex; gap: 2px; align-items: end; height: 10px; }
+  .eq i { width: 2px; background: currentColor; animation: eq 0.9s ease-in-out infinite; }
+  .eq i:nth-child(2) { animation-delay: -0.3s; }
+  .eq i:nth-child(3) { animation-delay: -0.6s; }
+  @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+  .np.is-paused .eq i { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .eq i { animation: none; height: 8px; } }
+</style>
