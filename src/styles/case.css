@@ -1,0 +1,80 @@
+/* Shared layout for case study pages (src/pages/work/*), from the Figma case frames. */
+.case { padding-top: 64px; }
+.case .back { display: inline-flex; gap: 8px; font-size: 14px; color: var(--text-secondary); transition: color 0.15s; }
+.case .back:hover { color: var(--text-primary); }
+
+.case .head { margin-top: 56px; }
+.case .title { font-size: 64px; line-height: 1.05; font-weight: 400; letter-spacing: -0.03em; }
+.case .lede { margin-top: 24px; max-width: 760px; font-size: 18px; line-height: 1.55; color: var(--text-secondary); }
+.case .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 40px 0 0; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
+.case .facts dt { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
+.case .facts dd { margin: 8px 0 0; font-size: 15px; }
+
+.case .shot { margin: 48px 0 0; }
+.case .shot--hero { margin-top: 56px; }
+.case .shot img { width: 100%; border-radius: var(--radius-card); background: var(--shot-bg, var(--bg-muted)); }
+.case .shot figcaption { margin-top: 14px; font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
+
+.case .block { max-width: 760px; margin-top: 120px; display: flex; flex-direction: column; gap: 16px; }
+.case .block--wide { max-width: none; }
+.case .block h2 { font-size: 30px; line-height: 1.2; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 8px; }
+.case .block p, .case .block li { font-size: 18px; line-height: 1.6; color: var(--text-secondary); }
+.case .block ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 8px; }
+.case .block ul li::marker { content: '•  '; }
+.case .block .quote { margin-top: 40px; max-width: 1000px; font-size: 44px; line-height: 1.12; letter-spacing: -0.02em; color: light-dark(#2e5bff, #7d9aff); }
+.case .shot + .quote { margin-top: 64px; }
+
+.case .mono { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
+.case .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.case .info { background: var(--bg-surface); border-radius: 24px; padding: 32px 36px; display: flex; flex-direction: column; gap: 10px; }
+.case .info h3 { font-size: 22px; font-weight: 400; letter-spacing: -0.01em; }
+.case .block .info p { font-size: 15px; line-height: 1.55; }
+.case .block .info .mono, .case .block .stats .mono { font-size: 13px; }
+
+/* big-number panels */
+.case .stats { background: var(--bg-surface); border-radius: var(--radius-card); padding: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
+.case .stat { display: flex; flex-direction: column; gap: 8px; }
+.case .stat b { font-size: 56px; line-height: 1; font-weight: 400; letter-spacing: -0.03em; color: var(--text-primary); margin-bottom: 8px; }
+.case .stat strong { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+.case .block .stat p { font-size: 15px; line-height: 1.5; }
+.case .stats .note { grid-column: 1 / -1; margin-top: 8px; }
+
+/* numbered rows: results, decisions */
+.case .results { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--border-subtle); }
+.case .results li { display: grid; grid-template-columns: 144px minmax(0, 380px); column-gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--border-subtle); }
+.case .results--3 li { grid-template-columns: 144px minmax(0, 380px) minmax(0, 1fr); column-gap: 24px; }
+.case .block .results li p { font-size: 22px; line-height: 1.3; color: var(--text-primary); letter-spacing: -0.01em; }
+.case .block .results li p.desc { font-size: 15px; line-height: 1.55; color: var(--text-secondary); letter-spacing: 0; padding-top: 4px; }
+.case .results li .mono { padding-top: 4px; }
+
+.case .next {
+  display: grid; grid-template-columns: 1fr 1fr; margin-top: 160px; border-radius: var(--radius-card); overflow: hidden;
+  background: var(--bg-surface); min-height: 380px;
+}
+.case .next__txt { padding: 56px; display: flex; flex-direction: column; gap: 14px; }
+.case .next__txt h2 { font-size: 44px; font-weight: 400; letter-spacing: -0.02em; }
+.case .next__txt > p:not(.mono) { font-size: 16px; line-height: 1.55; color: var(--text-secondary); max-width: 400px; }
+.case .next__arrow { margin-top: auto; font-size: 26px; transition: translate 0.2s; }
+.case .next:hover .next__arrow { translate: 6px 0; }
+.case .next__media { position: relative; overflow: hidden; }
+.case .next__media img { position: absolute; left: 50%; top: 40px; width: 160%; max-width: none; translate: -50% 0; }
+
+@media (max-width: 900px) {
+  .case .facts { grid-template-columns: repeat(2, 1fr); }
+  .case .cards, .case .next { grid-template-columns: 1fr; }
+  .case .stats { grid-template-columns: repeat(2, 1fr); padding: 32px; }
+  .case .next__media { min-height: 320px; }
+  .case .block .quote { font-size: 32px; }
+  .case .results--3 li { grid-template-columns: 56px 1fr; row-gap: 8px; }
+  .case .results--3 li .desc { grid-column: 2; }
+}
+@media (max-width: 640px) {
+  .case .title { font-size: 44px; }
+  .case .block { margin-top: 80px; }
+  .case .block p, .case .block li { font-size: 16px; }
+  .case .results li { grid-template-columns: 56px 1fr; }
+  .case .block .results li p { font-size: 18px; }
+  .case .stats { grid-template-columns: 1fr; }
+  .case .stat b { font-size: 44px; }
+  .case .next__txt { padding: 32px; }
+}

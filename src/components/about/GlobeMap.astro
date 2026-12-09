@@ -149,7 +149,7 @@ const dates = (p: (typeof places)[number]) => (p.start ? (p.start === p.end ? p.
   .pin--life span { background: var(--bg-muted); color: var(--text-primary); }
   .pin--travel span { background: var(--bg-surface); color: var(--text-primary); box-shadow: inset 0 0 0 1.5px var(--text-primary); }
   .pin--dream span { background: var(--bg-surface); color: rgb(242, 41, 128); }
-  .pin.is-hover, .pin:focus-visible { scale: 1.1; box-shadow: 0 0 0 1px var(--bg-inverse), 0 8px 18px rgba(17, 17, 19, 0.28); z-index: 2; }
+  .pin.is-hover, .pin:focus-visible { box-shadow: 0 0 0 1px var(--bg-inverse), 0 8px 18px rgba(17, 17, 19, 0.28); z-index: 2; }
   .pin[aria-pressed='true'] { outline-color: var(--bg-inverse); z-index: 3; scale: 1.1; }
   :global(.has-selection) .pin:not([aria-pressed='true']), :global(.has-selection) .cluster { opacity: 0.45; }
   .pin.is-off, .pin.is-clustered, .cluster.is-off { opacity: 0 !important; scale: 0.6; pointer-events: none; }

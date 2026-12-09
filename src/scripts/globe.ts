@@ -148,6 +148,7 @@ export function mountGlobe(root: HTMLElement) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (!dragging) {
+      if (hovered) vel = 0; // a hovered pin stays under the cursor
       if (Math.abs(vel) > 0.01) { tPhi += vel * dt; vel *= Math.exp(-dt * 4); } else vel = 0;
       const idle = now - lastInteraction > IDLE_RESUME;
       if (!reduce && !selected && !pointerInside && idle && !vel && tZoom < 1.3) tPhi += AUTO_SPEED * dt;
@@ -406,7 +407,7 @@ export function mountGlobe(root: HTMLElement) {
     const row = t.closest<HTMLElement>('[data-row]');
     const cl = t.closest<HTMLElement>('.cluster');
     const f = t.closest<HTMLElement>('[data-filter]');
-    if (pin) return select(pin.dataset.pin!);
+    if (pin) return select(pin.dataset.pin === selected ? null : pin.dataset.pin!); // a second click on the open place zooms back out
     if (row) return select(row.dataset.row!);
     if (cl) {
       const ps = cl.dataset.ids!.split(',').map((id) => places.find((p) => p.id === id)!);
@@ -425,8 +426,10 @@ export function mountGlobe(root: HTMLElement) {
     if (z) return zoomBy(Number(z.dataset.zoom) > 0 ? 1.5 : 1 / 1.5, 8);
   });
 
-  pinLayer.addEventListener('pointerover', (e) => { const p = (e.target as HTMLElement).closest<HTMLElement>('[data-pin]'); if (p) hover(p.dataset.pin!); });
-  pinLayer.addEventListener('pointerout', (e) => { if ((e.target as HTMLElement).closest('[data-pin]')) hover(null); });
+  // pointerover/out also fire when moving between a pin and its icon inside it; only react when the pointer really enters or leaves a pin
+  const pinOf = (n: EventTarget | null) => (n instanceof Element ? n.closest<HTMLElement>('[data-pin]') : null);
+  pinLayer.addEventListener('pointerover', (e) => { const p = pinOf(e.target); if (p && p.dataset.pin !== hovered) hover(p.dataset.pin!); });
+  pinLayer.addEventListener('pointerout', (e) => { const p = pinOf(e.target); if (p && pinOf(e.relatedTarget) !== p && hovered === p.dataset.pin) hover(null); });
   rows.forEach((r) => {
     r.addEventListener('pointerenter', () => hover(r.dataset.row!, true));
     r.addEventListener('pointerleave', () => hover(null));
