@@ -1,12 +1,13 @@
 ---
-// StyleDrop case study, built from Figma "Case study / StyleDrop — Desktop" (node 2:418).
+// StyleDrop case study. Content from Figma "Case study / StyleDrop — Desktop" (node 2:418), layout after plasma.org.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
-import hero from '../../assets/work/styledrop/hero.png';
+import CaseReveal from '../../components/CaseReveal.astro';
+import phoneFront from '../../assets/work/styledrop/phone-front.png';
+import phoneBack from '../../assets/work/styledrop/phone-back.png';
 import quiz from '../../assets/work/styledrop/quiz.png';
-import feed from '../../assets/work/styledrop/feed.png';
 import stylist from '../../assets/work/styledrop/stylist.png';
 import closet from '../../assets/work/styledrop/closet.png';
 import lupa from '../../assets/work/lupa.png';
@@ -18,11 +19,19 @@ const facts = [
   ['Timeline', 'MVP in 2 months'],
   ['Scope', 'App, brand, packaging'],
 ];
-const beyond = [
-  ['Cart and checkout', 'Designed for capsule shopping', 'Set pricing, fit clarity and instant edits make coordinated multi-item purchases feel effortless.'],
-  ['Wishlist', 'A personal styling workspace', 'Save pieces and full capsules, build moodboards and return to them when ready to buy.'],
-  ['Closet', 'Wear your capsule, over and over', 'Delivered items appear automatically. Mix owned pieces with new recommendations and preview full looks.'],
-  ['Profile', 'One calm hub', 'Measurements, style quiz, subscriptions, orders and delivery status in one place.'],
+// simple line icons, 24px grid
+const friction = [
+  ['Too many products to choose from', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
+  ['Unsure what goes together', '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'],
+  ['Returns from mismatched fit', '<path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/>'],
+  ['Personalization stops at filters', '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'],
+];
+const tested = ['Mix-and-match visualization', 'Fit and sizing', 'Capsule vs. single-item pricing', 'Swaps inside a capsule', 'Decision-support nudges'];
+const after = [
+  ['Cart', 'Built for capsules', 'Set pricing, fit clarity and instant edits make multi-item purchases feel effortless.'],
+  ['Wishlist', 'A styling workspace', 'Save pieces and full capsules, build moodboards and come back when ready to buy.'],
+  ['Closet', 'Wear it over and over', 'Delivered items appear automatically and mix with new recommendations.'],
+  ['Profile', 'One calm hub', 'Measurements, style quiz, orders and delivery status in one place.'],
 ];
 const results = [
   'Capsule-first flows reduced choice overload',
@@ -38,122 +47,143 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
   <main class="case container">
     <a href="/" class="back"><span aria-hidden="true">←</span> All work</a>
 
-    <header class="head">
-      <h1 class="title">StyleDrop</h1>
-      <p class="lede">People want to look stylish but often lack the time and confidence to build cohesive outfits. StyleDrop sells ready-to-shop capsules curated by stylists.</p>
-      <dl class="facts">
-        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-      </dl>
+    <header class="hero">
+      <div class="hero__txt">
+        <span class="pill">Case study</span>
+        <h1 class="serif">StyleDrop</h1>
+        <p class="hero__sub">People want to look stylish but often lack the time and confidence to build cohesive outfits. StyleDrop sells ready-to-shop capsules curated by stylists</p>
+        <dl class="facts">
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <a href="#story" class="hero__btn">Read the case <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero__phones">
+        <Image class="back" src={phoneBack} alt="The StyleDrop feed with stylists and the inspiration feed" widths={[300, 600]} sizes="300px" loading="eager" />
+        <Image class="front" src={phoneFront} alt="StyleDrop splash screen: a stylist packing a capsule box, with Get started" widths={[330, 660]} sizes="330px" loading="eager" />
+      </div>
     </header>
 
-    <figure class="shot shot--hero">
-      <Image src={hero} alt="Three StyleDrop screens: the splash, the home feed with recommended capsules, and a full-screen video look" widths={[800, 1200]} sizes={sizes} loading="eager" />
-    </figure>
-
-    <section class="block">
-      <h2>Idea and problem</h2>
-      <p>Online shops create decision fatigue, stylists are expensive, and most apps lack real personalization. StyleDrop delivers capsule outfits curated by stylists and powered by smart recommendations, so people can buy full looks or single pieces that match their style, body and budget.</p>
-      <p>Research surfaced four friction points:</p>
-      <ul>
-        <li>Overwhelming product choice</li>
-        <li>Low confidence in outfit cohesion</li>
-        <li>High return rates from mismatched expectations</li>
-        <li>Personalization that stops at basic filters</li>
-      </ul>
-      <p class="quote">“Most platforms focus on products. Users actually want guidance”</p>
-    </section>
-
-    <section class="block">
-      <h2>An MVP in two months</h2>
-      <p>We designed, built and launched the first version in under two months, covering onboarding, the style quiz, capsule selection, checkout and delivery tracking. With no real analogue on the market, we worked from the founder’s vision and research into e-commerce UX, personal styling workflows and capsule wardrobes.</p>
-      <p>I also created the first version of the brand: visual identity, app language and packaging concepts for capsule delivery.</p>
-    </section>
-
-    <figure class="shot">
-      <Image src={quiz} alt="Style quiz: the offer screen and three quiz steps with outfit photos to pick from" widths={[800, 1200]} sizes={sizes} />
-      <figcaption>Style quiz: offer and three quiz steps</figcaption>
-    </figure>
-
-    <section class="block">
-      <h2>Fast iteration and live experiments</h2>
-      <p>Before internal testing we ran rapid experiments on how people choose style, fit, budget and capsule items. We tested:</p>
-      <ul>
-        <li>Mix-and-match visualization</li>
-        <li>Clear fit and sizing communication</li>
-        <li>Capsule vs. single-item pricing</li>
-        <li>Swap mechanics within capsules</li>
-        <li>Decision-support nudges</li>
-      </ul>
-      <p class="quote">Core hypothesis: clearer outfit combinations drive full-capsule purchases, raising order value and confidence.</p>
-    </section>
-
-    <section class="block">
-      <h2>Rethinking the feed</h2>
-      <p>Interviews showed the Pinterest-style feed wasn’t driving decisions: people saved looks but rarely bought them. We replaced it with a full-screen video feed of real models wearing complete capsules. Every item in the look can be wishlisted, saved to a folder or added to the cart right under the video.</p>
-    </section>
-
-    <figure class="shot">
-      <Image src={feed} alt="The previous image feed, then the new full-screen video feed with saved items, and a capsule page" widths={[800, 1200]} sizes={sizes} />
-      <figcaption>Previous feed, then the new video feed and capsule page</figcaption>
-    </figure>
-
-    <section class="block">
-      <h2>Stylist card and booking</h2>
-      <p>As engagement with curated capsules grew, people asked for human guidance, especially when building their first capsule. Stylist booking adds a scalable personalization layer. Users can:</p>
-      <ul>
-        <li>Match with stylists by aesthetic and expertise</li>
-        <li>Book sessions for capsule refinement, swaps or full styling</li>
-        <li>Choose one-time or ongoing support</li>
-      </ul>
-    </section>
-
-    <figure class="shot">
-      <Image src={stylist} alt="A stylist profile, the follow state, the booking calendar and the booking confirmation" widths={[800, 1200]} sizes={sizes} />
-      <figcaption>Stylist profile and booking flow</figcaption>
-    </figure>
-
-    <section class="block block--wide">
-      <h2>Beyond the first purchase</h2>
-      <div class="cards">
-        {beyond.map(([k, t, d]) => (
-          <article class="info">
-            <p class="mono">{k}</p>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </article>
+    <section class="chapter" id="story" data-reveal>
+      <span class="pill">The problem</span>
+      <h2 class="serif">People don’t want more products. They want <em>guidance</em></h2>
+      <p>Online shops create decision fatigue, stylists are expensive, and most apps stop at basic filters. Research surfaced four friction points</p>
+      <ul class="icons">
+        {friction.map(([label, icon]) => (
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon} />{label}</li>
         ))}
-      </div>
+      </ul>
     </section>
 
-    <figure class="shot">
-      <Image src={closet} alt="Closet: the empty state, folders with missing items to complete a capsule, the full closet and the sort sheet" widths={[800, 1200]} sizes={sizes} />
-      <figcaption>Closet: empty state, capsule boards and outfit preview</figcaption>
-    </figure>
+    <section class="chapter" data-reveal>
+      <span class="pill">MVP in two months</span>
+      <h2 class="serif">Start with <em>your</em> style</h2>
+      <p>We designed, built and launched the first version in under two months: onboarding, the style quiz, capsule selection, checkout and delivery tracking. I also created the brand, from visual identity to packaging</p>
+      <figure class="shot">
+        <Image src={quiz} alt="Style quiz: the offer screen and three quiz steps with outfit photos to pick from" widths={[800, 1200]} sizes={sizes} />
+        <figcaption>Style quiz: offer and three steps</figcaption>
+      </figure>
+    </section>
 
-    <section class="block block--wide">
-      <h2>Results</h2>
-      <p class="results-lede">Rapid testing validated the core assumptions behind capsule-based shopping and guided styling.</p>
-      <ol class="results">
-        {results.map((r, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><p>{r}</p></li>)}
+    <section class="chapter" data-reveal>
+      <span class="pill">Experiments</span>
+      <h2 class="serif">Testing how people <em>choose</em></h2>
+      <p>Before internal testing we ran rapid experiments on how people pick style, fit, budget and capsule items</p>
+      <ul class="tags">{tested.map((t) => <li>{t}</li>)}</ul>
+    </section>
+
+    <p class="statement serif" data-reveal>Clearer outfit combinations drive <em>full-capsule</em> purchases</p>
+
+    <section class="chapter" data-reveal>
+      <span class="pill">Discovery</span>
+      <h2 class="serif">From saved looks to <em>bought</em> looks</h2>
+      <p>Interviews showed the Pinterest-style feed wasn’t driving decisions: people saved looks but rarely bought them. We replaced it with a full-screen video feed of real models wearing complete capsules, with every item one tap from the cart</p>
+      <figure class="shot shot--video">
+        <video
+          class="flow-video"
+          src="/work/styledrop-flow.mp4"
+          poster="/work/styledrop-flow-poster.jpg"
+          data-light='{"src":"/work/styledrop-flow.mp4","poster":"/work/styledrop-flow-poster.jpg"}'
+          data-dark='{"src":"/work/styledrop-flow-dark.mp4","poster":"/work/styledrop-flow-dark-poster.jpg"}'
+          muted loop playsinline preload="metadata"
+          aria-label="A shopper watches a look, saves it to the Work collection, opens the jeans, picks size Medium and adds them to the cart"
+        ></video>
+        <figcaption>Watch a look, save it, add a piece to the cart</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <span class="pill">Stylists</span>
+      <h2 class="serif">A stylist, <em>one tap</em> away</h2>
+      <p>As engagement grew, people asked for human guidance, especially for their first capsule. They match with stylists by aesthetic and expertise, then book one-time or ongoing sessions for swaps, refinement or full styling</p>
+      <figure class="shot">
+        <Image src={stylist} alt="A stylist profile, the follow state, the booking calendar and the booking confirmation" widths={[800, 1200]} sizes={sizes} />
+        <figcaption>Stylist profile and booking</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <span class="pill">After checkout</span>
+      <h2 class="serif">Built for the <em>second</em> purchase</h2>
+      <div class="tiles">
+        {after.map(([k, t, d]) => <div class="tile"><span>{k}</span><div><b>{t}</b><p>{d}</p></div></div>)}
+      </div>
+      <figure class="shot">
+        <Image src={closet} alt="Closet: the empty state, folders with missing items to complete a capsule, the full closet and the sort sheet" widths={[800, 1200]} sizes={sizes} />
+        <figcaption>Closet: empty state, capsule boards, outfit preview</figcaption>
+      </figure>
+    </section>
+
+    <section class="split" data-reveal>
+      <div class="split__head">
+        <h2 class="serif">What testing <em>showed</em></h2>
+        <p>Rapid testing validated the core assumptions behind capsule-based shopping and guided styling</p>
+      </div>
+      <ol class="rows">
+        {results.map((r, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{r}</b></li>)}
       </ol>
     </section>
 
-    <a href="/work/lupa" class="next">
+    <a href="/work/lupa" class="next" data-reveal>
       <div class="next__txt">
-        <p class="mono">Next case study</p>
-        <h2>Lupa</h2>
-        <p>Rethinking how people turn phone photos into printed books, across the iOS app and the web editor.</p>
-        <span class="next__arrow" aria-hidden="true">→</span>
+        <span class="pill">Next case study</span>
+        <h2 class="serif">Lupa</h2>
+        <p>How people turn phone photos into printed books, across the iOS app and the web editor</p>
+        <span class="next__btn">Read the case <span aria-hidden="true">→</span></span>
       </div>
       <div class="next__media">
-        <Image src={lupa} alt="" widths={[600, 1000]} sizes="(max-width: 768px) 100vw, 560px" />
+        <Image src={lupa} alt="" widths={[600, 1000]} sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </a>
   </main>
   <Footer />
+  <CaseReveal />
 </Base>
+
+<script>
+  // Flow video: the take follows the site theme, and it only plays while on screen.
+  const v = document.querySelector<HTMLVideoElement>('.flow-video');
+  if (v) {
+    const dark = () => {
+      const t = document.documentElement.dataset.theme;
+      return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    };
+    const pick = () => {
+      const take = JSON.parse((dark() && v.dataset.dark) || v.dataset.light!);
+      if (v.getAttribute('src') === take.src) return;
+      const playing = !v.paused;
+      v.poster = take.poster;
+      v.src = take.src;
+      if (playing) v.play().catch(() => {});
+    };
+    pick();
+    document.addEventListener('themechange', pick);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pick);
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.controls = true;
+    else new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.4 }).observe(v);
+  }
+</script>
 
 <style>
   .case { --shot-bg: var(--card-styledrop); }
-  .next__media { background: var(--card-lupa); }
 </style>

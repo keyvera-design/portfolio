@@ -1,10 +1,12 @@
 ---
-// LOQAL case study, built from Figma "Case study / LOQAL — Desktop".
+// LOQAL case study. Content from Figma "Case study / LOQAL — Desktop", layout after plasma.org.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
-import hero from '../../assets/work/loqal/hero.png';
+import CaseReveal from '../../components/CaseReveal.astro';
+import phoneFront from '../../assets/work/loqal/phone-front.png';
+import phoneBack from '../../assets/work/loqal/phone-back.png';
 import oldFlow from '../../assets/work/loqal/old-flow.png';
 import checkout from '../../assets/work/loqal/checkout.png';
 import loqalPlus from '../../assets/work/loqal/loqal-plus.png';
@@ -13,35 +15,35 @@ import '../../styles/case.css';
 
 const facts = [
   ['Role', 'Product designer'],
-  ['Platform', 'iOS, light and dark mode'],
+  ['Platform', 'iOS, light and dark'],
   ['Timeline', '2025–2026'],
-  ['Focus', 'Checkout and subscription'],
+  ['Focus', 'Checkout, subscription'],
 ];
 const benchmarks = [
-  ['69–72%', 'Mobile cart abandonment in Israeli e-commerce', 'vs. a 70% global average (Baymard)'],
-  ['12–15%', 'Checkout-to-purchase conversion on mobile', ''],
-  ['3–6%', 'Subscription opt-in from an in-checkout upsell', 'Wolt+ launch-period benchmark'],
+  ['69–72%', 'Mobile cart abandonment in Israeli e-commerce, vs. a 70% global average'],
+  ['12–15%', 'Checkout-to-purchase conversion on mobile'],
+  ['3–6%', 'Subscription opt-in from an in-checkout upsell, Wolt+ launch period'],
 ];
 const hypotheses = [
-  ['Fast checkout reduces drop-off', 'The more steps between “add to cart” and “order confirmed”, the higher the abandonment. A minimal-tap flow with Apple Pay and saved cards cuts drop-off at payment.'],
-  ['Delivery transparency increases conversion', 'A clear delivery window, cost breakdown and arrival estimate shown upfront reduce uncertainty before people commit.'],
-  ['Fewer decisions per screen', 'Consolidating every delivery input on one screen raised cognitive load. Focused steps keep people moving forward.'],
-  ['Payment friction is about hierarchy', 'Card entry can’t be removed. Apple Pay first, saved cards second and a new card last match real behaviour.'],
+  ['#1', 'Fast checkout reduces drop-off', 'A minimal-tap flow with Apple Pay and saved cards cuts abandonment at payment.'],
+  ['#2', 'Transparency converts', 'A clear delivery window, cost breakdown and arrival estimate reduce uncertainty.'],
+  ['#3', 'Fewer decisions per screen', 'Focused steps keep people moving instead of one dense form.'],
+  ['#4', 'Payment is about hierarchy', 'Apple Pay first, saved cards second, a new card last, matching real behaviour.'],
 ];
 const decisions = [
   ['Progressive disclosure over one dense screen', 'Each tap opens a bottom sheet focused on a single decision, with the current state always visible.'],
   ['Subscription next to the fee it removes', 'LOQAL+ appears in the Delivery Options sheet, at the moment friction is felt.'],
-  ['Trust signals before benefits', '“Cancel anytime” comes before the list of perks.'],
-  ['Payment sorted by frequency', 'Apple Pay first, saved cards second, new card last. Friction is sorted by how often each path is used.'],
-  ['Yearly framed as monthly', '$130.80/year reads as commitment. $10.88/month reads as a discount. A -27% badge does the maths.'],
+  ['Trust before benefits', '“Cancel anytime” comes before the list of perks.'],
+  ['Payment sorted by frequency', 'Apple Pay first, saved cards second, a new card last. Friction follows how often each path is used.'],
+  ['Yearly framed as monthly', '$130.80 a year reads as a commitment. $10.88 a month reads as a discount, and a -27% badge does the maths.'],
 ];
 const impact = [
-  ['11%', 'Delivery step abandonment', 'Three focused steps instead of one dense screen'],
-  ['9–11%', 'Subscription opt-in in checkout', 'Offer shown next to the $14.90 fee'],
-  ['25%', 'Yearly plan share', 'Monthly-equivalent framing'],
-  ['8–12%', 'Checkout completion', 'Lower cognitive load and clear payment hierarchy'],
-  ['35–40%', 'Trial-to-paid conversion', '30-day trial with “Cancel anytime” framing'],
-  ['2.4x', 'LTV per subscribed user', 'Recurring delivery turns one-off orders into routine'],
+  ['11%', 'Delivery step abandonment, with three focused steps instead of one dense screen'],
+  ['9–11%', 'Subscription opt-in in checkout, with the offer next to the $14.90 fee'],
+  ['25%', 'Yearly plan share, thanks to monthly-equivalent framing'],
+  ['8–12%', 'Checkout completion, from lower cognitive load and a clear payment order'],
+  ['35–40%', 'Trial-to-paid conversion, with a 30-day trial and “Cancel anytime”'],
+  ['2.4x', 'Lifetime value per subscriber, as one-off orders become routine'],
 ];
 const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
 ---
@@ -51,122 +53,116 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
   <main class="case container">
     <a href="/" class="back"><span aria-hidden="true">←</span> All work</a>
 
-    <header class="head">
-      <h1 class="title">LOQAL</h1>
-      <p class="lede">Designing an end-to-end marketplace for Israeli buyers and independent local sellers, in a market where nothing like it existed before.</p>
-      <dl class="facts">
-        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-      </dl>
+    <header class="hero">
+      <div class="hero__txt">
+        <span class="pill">Case study</span>
+        <h1 class="serif">LOQAL</h1>
+        <p class="hero__sub">Designing an end-to-end marketplace for Israeli buyers and independent local sellers, in a market where nothing like it existed before</p>
+        <dl class="facts">
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <a href="#story" class="hero__btn">Read the case <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero__phones">
+        <Image class="back" src={phoneBack} alt="The LOQAL+ offer: zero delivery fees, cancel anytime, monthly or yearly plan" widths={[300, 600]} sizes="300px" loading="eager" />
+        <Image class="front" src={phoneFront} alt="LOQAL home: greeting, search, the $0 delivery fees banner, categories and featured stores" widths={[330, 660]} sizes="330px" loading="eager" />
+      </div>
     </header>
 
-    <figure class="shot shot--hero">
-      <Image src={hero} alt="Three LOQAL screens: the home feed with the Premium banner, a product page and a store page" widths={[800, 1200]} sizes={sizes} loading="eager" />
-    </figure>
-
-    <section class="block">
-      <h2>The challenge</h2>
-      <p>Checkout had two jobs at once: get people through a multi-vendor delivery flow without dropping off, and introduce LOQAL+, a subscription that funds the “$0 delivery fees” promise, without feeling like a paywall.</p>
-      <p>Benchmarks from comparable Israeli marketplaces (Wolt, Shufersal Online, KSP) set the baseline.</p>
-    </section>
-    <section class="block block--wide">
-      <div class="stats">
-        {benchmarks.map(([n, t, d]) => <div class="stat"><b>{n}</b><strong>{t}</strong>{d && <p>{d}</p>}</div>)}
-        <p class="mono note">Industry benchmarks, not LOQAL data.</p>
+    <section class="chapter" id="story" data-reveal>
+      <span class="pill">The challenge</span>
+      <h2 class="serif">Checkout had <em>two jobs</em></h2>
+      <p>Get people through a multi-vendor delivery flow without dropping off, and introduce LOQAL+, the subscription that funds “$0 delivery fees”, without it feeling like a paywall</p>
+      <div class="panel">
+        <div class="panel__grid">
+          {benchmarks.map(([n, t]) => <div class="stat"><b>{n}</b><span>{t}</span></div>)}
+        </div>
+        <p class="panel__note">Industry benchmarks from Wolt, Shufersal Online and KSP, not LOQAL data.</p>
       </div>
     </section>
 
-    <section class="block">
-      <h2>Goals</h2>
-      <p>Build a marketplace that works for both sides. Give independent sellers a real storefront with checkout, reviews and delivery. Give buyers one place to discover and buy locally, inside the payment systems, language and trust framework they already use.</p>
-      <p>Make the economics work through a subscription that funds free delivery for recurring users.</p>
-    </section>
-
-    <section class="block block--wide">
-      <h2>Hypotheses</h2>
-      <div class="cards">
-        {hypotheses.map(([t, d], i) => (
-          <article class="info">
-            <p class="mono">#{i + 1}</p>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </article>
-        ))}
+    <section class="chapter" data-reveal>
+      <span class="pill">Hypotheses</span>
+      <h2 class="serif">What we <em>bet on</em></h2>
+      <p>Give sellers a real storefront and buyers one place to shop locally, then make the economics work through a subscription that funds free delivery</p>
+      <div class="tiles">
+        {hypotheses.map(([k, t, d]) => <div class="tile"><span>{k}</span><div><b>{t}</b><p>{d}</p></div></div>)}
       </div>
     </section>
 
-    <section class="block">
-      <h2>Where people dropped off</h2>
-      <p>The Premium card lived on the main Delivery screen as a persistent banner. It competed with five other decisions on the same screen (delivery method, date, time, item grouping, address) and pitched the subscription before people had felt the fee.</p>
+    <section class="chapter" data-reveal>
+      <span class="pill">Before</span>
+      <h2 class="serif">Six decisions on <em>one screen</em></h2>
+      <p>The Premium card lived on the Delivery screen as a persistent banner. It competed with five other decisions (method, date, time, item grouping, address) and pitched the subscription before people had felt the fee</p>
+      <figure class="shot">
+        <Image src={oldFlow} alt="The previous flow: cart, cart with everything selected, order placed and the delivery address form" widths={[800, 1200]} sizes={sizes} />
+        <figcaption>Previous flow: cart, delivery options, address</figcaption>
+      </figure>
     </section>
 
-    <figure class="shot">
-      <Image src={oldFlow} alt="The previous flow: cart, cart with everything selected, order placed and the delivery address form" widths={[800, 1200]} sizes={sizes} />
-      <figcaption>Previous flow: cart, delivery options, address picker</figcaption>
-    </figure>
+    <p class="statement serif" data-reveal>Show LOQAL+ at the moment the cost <em>becomes real</em>, not before</p>
 
-    <section class="block block--wide">
-      <p class="quote">“The user discovers LOQAL+ at the exact moment the cost becomes real, not before.”</p>
+    <section class="chapter" data-reveal>
+      <span class="pill">After</span>
+      <h2 class="serif">One decision <em>per step</em></h2>
+      <p>Three entry points with inline summaries replaced one scroll-heavy screen. Each opens a bottom sheet focused on one decision, a pattern Israeli users already trust from Wolt and Bolt. Payment leads with Apple Pay, so most people confirm with Face ID in a single tap</p>
+      <figure class="shot">
+        <Image src={checkout} alt="The new checkout: cart, delivery options, a store's opening hours sheet and the payment confirmation" widths={[800, 1200]} sizes={sizes} />
+        <figcaption>New checkout: items, delivery, time, payment, confirmation</figcaption>
+      </figure>
     </section>
 
-    <section class="block">
-      <h2>One decision per step</h2>
-      <p>Three entry points with inline summaries replaced one scroll-heavy screen. Each tap opens a bottom sheet focused on a single decision, a pattern Israeli users already trust from Wolt and Bolt.</p>
-      <p>Payment opens in a bottom sheet with Apple Pay as the primary option. Most people confirm with Face ID in a single tap without leaving checkout.</p>
+    <section class="chapter" data-reveal>
+      <span class="pill">LOQAL+</span>
+      <h2 class="serif">The subscription as <em>an answer</em></h2>
+      <p>The banner moved into the Delivery Options sheet, next to the fee it removes. The offer leads with “Cancel anytime” and “Try a month on us”, because where auto-renewal is culturally suspect, the cancel mechanic is the offer</p>
+      <figure class="shot">
+        <Image src={loqalPlus} alt="LOQAL+ in dark and light: the offer with plan choice, the payment method sheet and the welcome screen" widths={[800, 1200]} sizes={sizes} />
+        <figcaption>LOQAL+: offer, plan, payment, welcome</figcaption>
+      </figure>
     </section>
 
-    <figure class="shot">
-      <Image src={checkout} alt="The new checkout: cart, delivery options, a store's opening hours sheet and the payment confirmation" widths={[800, 1200]} sizes={sizes} />
-      <figcaption>New checkout: item selection, delivery type, date and time, payment, confirmation</figcaption>
-    </figure>
-
-    <section class="block">
-      <h2>Subscription as an answer, not an interruption</h2>
-      <p>The Premium banner moved into the Delivery Options sheet, next to the fee it removes. The offer leads with exit language (“Cancel anytime”, “Try a month on us”) because in a market where auto-renewal is culturally suspect, the cancel mechanic is the offer.</p>
-    </section>
-
-    <figure class="shot">
-      <Image src={loqalPlus} alt="LOQAL+ in dark and light: the offer with plan choice, the payment method sheet and the welcome screen" widths={[800, 1200]} sizes={sizes} />
-      <figcaption>LOQAL+ flow: offer, plan choice, payment, success</figcaption>
-    </figure>
-
-    <section class="block block--wide">
-      <h2>Key design decisions</h2>
-      <ol class="results results--3">
-        {decisions.map(([t, d], i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><p>{t}</p><p class="desc">{d}</p></li>)}
+    <section class="split" data-reveal>
+      <h2 class="serif">Key <em>decisions</em></h2>
+      <ol class="rows">
+        {decisions.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{t}</b><p>{d}</p></li>)}
       </ol>
     </section>
 
-    <section class="block block--wide">
-      <h2>Projected impact</h2>
-      <p style="max-width: 760px">Every hypothesis was paired with a measurable outcome and a validation threshold for post-launch A/B tests.</p>
-      <div class="stats" style="margin-top: 24px">
-        {impact.map(([n, t, d]) => <div class="stat"><b>{n}</b><strong>{t}</strong><p>{d}</p></div>)}
-        <p class="mono note">Forecast. To be validated with A/B tests after launch.</p>
+    <section class="chapter" data-reveal>
+      <span class="pill">Projected impact</span>
+      <h2 class="serif">Every hypothesis has a <em>number</em></h2>
+      <p>Each one is paired with a measurable outcome and a threshold for post-launch A/B tests</p>
+      <div class="panel">
+        <div class="panel__grid">
+          {impact.map(([n, t]) => <div class="stat"><b>{n}</b><span>{t}</span></div>)}
+        </div>
+        <p class="panel__note">Forecast, to be validated with A/B tests after launch.</p>
       </div>
     </section>
 
-    <section class="block">
-      <h2>What’s next</h2>
-      <p>A/B test contextual vs. upfront subscription placement and monthly vs. annual framing. Feed behavioural analytics, support tickets and cancellation interviews into the next round of hypotheses. Extend the component library to buyer desktop and the seller dashboard.</p>
+    <section class="chapter" data-reveal>
+      <span class="pill">What’s next</span>
+      <h2 class="serif">Test, learn, <em>extend</em></h2>
+      <p>A/B test subscription placement and monthly vs. yearly framing, feed analytics and cancellation interviews into the next hypotheses, and extend the components to desktop and the seller dashboard</p>
     </section>
 
-    <a href="/work/styledrop" class="next">
+    <a href="/work/styledrop" class="next" data-reveal>
       <div class="next__txt">
-        <p class="mono">Next case study</p>
-        <h2>StyleDrop</h2>
-        <p>A fashion app that sells styled capsules instead of single items. MVP shipped in two months.</p>
-        <span class="next__arrow" aria-hidden="true">→</span>
+        <span class="pill">Next case study</span>
+        <h2 class="serif">StyleDrop</h2>
+        <p>A fashion app that sells styled capsules instead of single items. MVP shipped in two months</p>
+        <span class="next__btn">Read the case <span aria-hidden="true">→</span></span>
       </div>
       <div class="next__media">
-        <Image src={styledrop} alt="" widths={[600, 1000]} sizes="(max-width: 768px) 100vw, 560px" />
+        <Image src={styledrop} alt="" widths={[600, 1000]} sizes="(max-width: 1000px) 100vw, 600px" />
       </div>
     </a>
   </main>
   <Footer />
+  <CaseReveal />
 </Base>
 
 <style>
-  .case { --shot-bg: var(--card-loqal); }
-  .next__media { background: var(--card-styledrop); }
-  .next__media :global(img) { translate: -33% 0; } /* centre the middle phone of the StyleDrop card image */
+  .case { --shot-bg: var(--card-loqal); --next-x: -33%; }
 </style>
