@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import lupa from '../assets/work/lupa.png';
 import loqal from '../assets/work/loqal.png';
 import styledrop from '../assets/work/styledrop.png';
+import nexa from '../assets/work/nexa.png';
 import linkedinPhoto from '../assets/avatars/linkedin.jpg';
 import xPhoto from '../assets/avatars/x.jpg';
 
@@ -89,5 +90,13 @@ export const projects: Project[] = [
     imageAlt: 'Two StyleDrop iOS screens: capsule feed and a full-screen look',
     size: 'half',
     video: { src: '/work/styledrop.mp4', poster: '/work/styledrop-poster.jpg', dark: { src: '/work/styledrop-dark.mp4', poster: '/work/styledrop-dark-poster.jpg' } },
+  },  {
+    slug: 'nexa',
+    title: 'Nexa',
+    tags: ['Web', 'UI practice'],
+    description: 'A finance home screen that tells a CFO in 30 seconds whether everything is fine, with AI insights for what needs attention',
+    image: nexa,
+    imageAlt: 'The Nexa finance dashboard: cash balance, KPI cards and cash flow',
+    size: 'wide',
   },
 ];

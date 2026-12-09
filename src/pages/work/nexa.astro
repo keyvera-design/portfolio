@@ -1,0 +1,185 @@
+---
+// Nexa case study: a UI practice concept from a design brief. Content from Figma "Portfolio / Case — Nexa", in the plasma-style case layout.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import CaseReveal from '../../components/CaseReveal.astro';
+import dashboard from '../../assets/work/nexa/dashboard.png';
+import kpi from '../../assets/work/nexa/kpi.png';
+import insight from '../../assets/work/nexa/insight.png';
+import grid from '../../assets/work/nexa/grid.png';
+import tokens from '../../assets/work/nexa/tokens.png';
+import styledrop from '../../assets/work/styledrop.png';
+import '../../styles/case.css';
+
+const facts = [
+  ['Role', 'Product designer'],
+  ['Type', 'Concept from a design brief'],
+  ['Platform', 'Desktop web'],
+  ['Status', 'Completed'],
+];
+const questions = [
+  ['How much money do we have right now?', 'Cash balance as the one hero number, with the main actions next to it'],
+  ['How are we moving?', 'KPI cards with a trend and a small chart, then cash flow over time'],
+  ['What happened this week?', 'An AI insight that explains what changed, in plain language'],
+  ['What needs me?', 'The insight carries one clear action, the schedule shows what’s due, and recent activity shows what just moved'],
+];
+const research = [
+  ['6', 'Finance dashboards compared side by side'],
+  ['9', 'Must-have blocks: patterns found in at least four of them'],
+  ['4', 'Products studied for how they present recommendations'],
+];
+const rules = [
+  ['Colour', '18 tokens', 'Around 60 near-duplicate shades merged into 18 tokens, mapped to library variables'],
+  ['Accent', '1 accent + 2 status', 'Deep indigo is the only accent; green and red are for status only'],
+  ['System', 'Components, not copies', 'Buttons, chips, nav items, KPI cards and activity rows come from one small design system'],
+  ['Access', 'WCAG AA', 'All text and status colours checked for contrast'],
+];
+const next = ['Global period filter', 'Multi-currency wallets', 'Budget progress', 'Category breakdown', 'Insight detail screen', 'Loading and empty states'];
+const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
+---
+
+<Base title="Nexa case study — Vera Konovalov">
+  <Nav active="work" />
+  <main class="case container">
+    <a href="/" class="back"><span aria-hidden="true">←</span> All work</a>
+
+    <header class="hero hero--screen">
+      <div class="hero__txt">
+        <span class="pill">UI practice</span>
+        <h1 class="serif">Nexa</h1>
+        <p class="hero__sub">A finance home screen that tells a CFO in 30 seconds whether everything is fine, and uses AI to surface what needs attention</p>
+        <dl class="facts">
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <a href="#story" class="hero__btn">Read the case <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero__screen">
+        <Image src={dashboard} alt="The Nexa overview: cash balance, KPI cards, cash flow, an AI insight, the assistant, a schedule and recent activity" widths={[1024, 2048]} sizes="1024px" loading="eager" />
+      </div>
+    </header>
+
+    <section class="chapter" id="story" data-reveal>
+      <span class="pill">The brief</span>
+      <h2 class="serif">Fifteen blocks, <em>one</em> glance</h2>
+      <p>Design the home screen of a B2B finance product for companies of 30–300 people. The CFO opens it in the morning, spends one to three minutes on it, and digs deeper only if something stands out. The real challenge is information architecture: fitting 15+ blocks into one screen where priority is obvious at first glance</p>
+    </section>
+
+    <p class="statement serif" data-reveal>In 30 seconds the CFO should know how much money we have, how we’re trending, what happened and <em>what needs me</em></p>
+
+    <section class="split" data-reveal>
+      <div class="split__head">
+        <h2 class="serif">Four questions, <em>top to bottom</em></h2>
+        <p>Each question became a layer of the layout, in the order a CFO asks them</p>
+      </div>
+      <ol class="rows">
+        {questions.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{t}</b><p>{d}</p></li>)}
+      </ol>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <span class="pill">Research</span>
+      <h2 class="serif">Every block had to <em>earn</em> its place</h2>
+      <p>I kept the patterns that appeared in most dashboards as must-haves. Everything else, like quick actions or budget progress, had to earn its place. For the AI block I studied how Mercury, Xero, Deel and Google Ads present recommendations</p>
+      <div class="panel">
+        <div class="panel__grid">
+          {research.map(([n, t]) => <div class="stat"><b>{n}</b><span>{t}</span></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <span class="pill">01</span>
+      <h2 class="serif">One hero number, <em>not two</em></h2>
+      <p>Cash balance is the loudest element on the screen: the only dark card, with Deposit and Send right on it. Net revenue, net burn and runway share one quieter style: the value, a small chart and the trend</p>
+      <figure class="shot">
+        <Image src={kpi} alt="Dark cash balance card with Deposit and Send, next to net revenue, net burn and runway cards" widths={[800, 1200, 2360]} sizes={sizes} />
+        <figcaption>Hero balance and KPI cards</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <span class="pill">02</span>
+      <h2 class="serif">An AI insight that <em>explains itself</em></h2>
+      <p>The AI block sits next to cash flow at the same height, so it reads as part of the money story, not an add-on. One insight at a time: a trend line, the number as the headline, a plain-language reason and one clear action</p>
+      <ul class="tags">
+        <li>One insight at a time</li>
+        <li>Each number appears once</li>
+        <li>Plain-language reasons</li>
+        <li>One clear action</li>
+      </ul>
+      <figure class="shot">
+        <Image src={insight} alt="The AI insight card: marketing spend up $18.2K, 12% over the weekly pace, with a Review campaigns button" widths={[800, 1120]} sizes={sizes} />
+        <figcaption>The dots page through the week’s insights</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <span class="pill">03</span>
+      <h2 class="serif">Cash flow, activity and <em>an assistant</em></h2>
+      <p>Cash flow runs across the main column, with the selected month highlighted and the months ahead faded as a forecast. Below it sit an AI Assistant for questions about the data, a schedule with what’s due, and recent activity across all accounts</p>
+      <figure class="shot">
+        <Image src={grid} alt="Cash flow chart, AI insight, AI Assistant, a November schedule and recent activities" widths={[800, 1200, 2360]} sizes={sizes} />
+        <figcaption>Cash flow, AI insight, assistant, schedule and recent activity</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <span class="pill">System</span>
+      <h2 class="serif">Design rules <em>I set</em></h2>
+      <div class="tiles">
+        {rules.map(([k, t, d]) => <div class="tile"><span>{k}</span><div><b>{t}</b><p>{d}</p></div></div>)}
+      </div>
+      <figure class="shot">
+        <Image src={tokens} alt="Colour tokens: brand, text, surface, status and data-viz colours with their hex values and uses" widths={[800, 1120]} sizes={sizes} />
+        <figcaption>Colour tokens mapped to library variables</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <span class="pill">What’s next</span>
+      <h2 class="serif">What I’d <em>explore next</em></h2>
+      <p>A global period filter that updates every KPI and chart, and the states the insight block still needs</p>
+      <ul class="tags">{next.map((t) => <li>{t}</li>)}</ul>
+    </section>
+
+    <a href="/work/styledrop" class="next" data-reveal>
+      <div class="next__txt">
+        <span class="pill">Next case study</span>
+        <h2 class="serif">StyleDrop</h2>
+        <p>A fashion app that sells styled capsules instead of single items. MVP shipped in two months</p>
+        <span class="next__btn">Read the case <span aria-hidden="true">→</span></span>
+      </div>
+      <div class="next__media">
+        <Image src={styledrop} alt="" widths={[600, 1000]} sizes="(max-width: 1000px) 100vw, 600px" />
+      </div>
+    </a>
+  </main>
+  <Footer />
+  <CaseReveal />
+</Base>
+
+<style>
+  .case { --shot-bg: var(--card-nexa); }
+
+  /* hero: the desktop screen bleeds off the right edge instead of two phones */
+  .hero--screen { grid-template-columns: 5fr 6fr; }
+  .hero__screen { position: relative; min-height: 100%; -webkit-mask-image: linear-gradient(#000 70%, transparent 98%); mask-image: linear-gradient(#000 70%, transparent 98%); }
+  .hero__screen :global(img) {
+    position: absolute; left: 0; top: 72px; width: 1024px; max-width: none; height: auto;
+    border-radius: 20px; box-shadow: 0 0 0 1px var(--border-subtle);
+  }
+  .hero--screen { overflow: clip; overflow-clip-margin: 0; margin-right: calc(-1 * var(--gutter)); }
+
+  @media (max-width: 1000px) {
+    .hero--screen { grid-template-columns: 1fr; margin-right: 0; overflow: visible; }
+    .hero__screen { min-height: 0; margin-top: 40px; overflow: clip; margin-right: calc(-1 * var(--gutter)); }
+    .hero__screen { height: 480px; }
+    .hero__screen :global(img) { top: 0; width: 900px; }
+  }
+  @media (max-width: 640px) {
+    .hero__screen { height: 360px; }
+    .hero__screen :global(img) { width: 640px; border-radius: 14px; }
+  }
+</style>

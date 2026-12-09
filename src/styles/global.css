@@ -16,6 +16,7 @@
   --card-lupa: light-dark(#e3ecd3, #252c1f);
   --card-loqal: light-dark(#f9ded2, #35271f);
   --card-styledrop: light-dark(#dadad7, #2a2a28);
+  --card-nexa: light-dark(#ece8f8, #25222e);
 
   /* type */
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
