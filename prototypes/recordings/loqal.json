@@ -1,0 +1,5 @@
+{"url":"http://localhost:4400/loqal/?embed#checkout","bg":"#f9ded2","out":"out/loqal","steps":[
+ ["wait",1200],["tap","[data-act=toggle][data-arg=\"1\"]",1000],["tap","[data-act=checkout]",1500],["tap","[data-sheet=delivery]",1300],
+ ["tap","[data-act=setMode][data-arg=separate]",1000],["tap",".sheet [data-close]:not(:empty)",1300],
+ ["tap","[data-go=confirm]",1500],["scroll",300,1200],["tap","[data-act=confirmPay]",1500],["tap","[data-act=sideButton]",3000]
+]}

@@ -50,6 +50,8 @@ export interface Project {
   image: ImageMetadata;
   imageAlt: string;
   size: 'wide' | 'half';
+  /** Looped walkthrough recorded from the clickable prototype (in public/). Plays on hover on desktop, autoplays on touch screens. */
+  video?: { src: string; poster: string };
 }
 
 export const projects: Project[] = [
@@ -70,6 +72,7 @@ export const projects: Project[] = [
     image: loqal,
     imageAlt: 'Two LOQAL iOS screens: marketplace home and a store page',
     size: 'half',
+    video: { src: '/work/loqal.mp4', poster: '/work/loqal-poster.jpg' },
   },
   {
     slug: 'styledrop',
@@ -79,5 +82,6 @@ export const projects: Project[] = [
     image: styledrop,
     imageAlt: 'Two StyleDrop iOS screens: capsule feed and a full-screen look',
     size: 'half',
+    video: { src: '/work/styledrop.mp4', poster: '/work/styledrop-poster.jpg' },
   },
 ];
