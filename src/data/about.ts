@@ -48,7 +48,7 @@ export const places: Place[] = [
       'Growing the design system with reusable components, patterns and docs',
     ],
     tags: ['iOS', 'Web', 'Design system'],
-    link: { label: 'View case study', href: '/work/lupa' },
+    // link: { label: 'View case study', href: '/work/lupa' }, // back when the Lupa case launches
   },
   {
     id: 'loqal',
