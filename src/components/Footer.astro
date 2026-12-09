@@ -1,0 +1,45 @@
+---
+import PillLinks from './PillLinks.astro';
+import { email } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer container">
+  <div class="contact">
+    <h2 class="contact__title">Open to product design roles.<br />Let’s talk.</h2>
+    <PillLinks previewUp />
+  </div>
+  <div class="bottom">
+    <span>© {year} Vera Konovalov</span>
+    <a href={`mailto:${email}`}>{email}</a>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-top: 187px; padding-bottom: 48px; }
+  .contact { display: flex; flex-direction: column; gap: 32px; padding-bottom: 96px; }
+  .contact__title {
+    font-size: 44px;
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -2.5px;
+  }
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .bottom a:hover { color: var(--text-primary); }
+
+  @media (max-width: 640px) {
+    .footer { padding-top: 96px; padding-bottom: 32px; }
+    .contact { padding-bottom: 56px; }
+    .contact__title { font-size: 30px; }
+    .bottom { flex-direction: column; }
+  }
+</style>

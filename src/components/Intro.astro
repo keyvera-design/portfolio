@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import PillLinks from './PillLinks.astro';
+import avatar from '../assets/avatar-bw.jpg';
+---
+
+<section class="intro container">
+  <div class="hero">
+    <div class="hero__id">
+      <Image src={avatar} alt="Vera Konovalov" class="avatar" widths={[92, 184, 276]} sizes="92px" loading="eager" />
+      <div>
+        <p class="hero__name">Vera Konovalov</p>
+        <p class="hero__role">Middle Product Designer</p>
+      </div>
+    </div>
+    <p class="hero__bio">UX/UI designer with 3+ years in e-commerce and consumer apps. Currently designing photo books at Lupa</p>
+  </div>
+
+  <h1 class="headline">Designing calm, end-to-end products for mobile and&nbsp;web</h1>
+
+  <PillLinks />
+</section>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-top: 88px;
+    padding-bottom: 96px;
+  }
+  .hero { display: flex; flex-direction: column; gap: 29px; }
+  .hero__id { display: flex; align-items: center; gap: 24px; }
+  .avatar {
+    flex: none;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: var(--avatar);
+    object-fit: cover;
+  }
+  .hero__name {
+    font-size: 40px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .hero__role {
+    font-size: 28px;
+    line-height: 1.3;
+    color: var(--text-muted);
+  }
+  .hero__bio {
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+  }
+  .headline {
+    max-width: 1040px; /* breaks after "products", as in Figma */
+    font-size: 64px;
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -3.5px;
+  }
+
+  @media (max-width: 640px) {
+    .intro { padding-top: 40px; padding-bottom: 56px; gap: 24px; }
+    .avatar { width: 64px; height: 64px; }
+    .hero__id { gap: 16px; }
+    .hero__name { font-size: 28px; }
+    .hero__role { font-size: 20px; }
+    .hero__bio { font-size: 16px; }
+    .headline { font-size: 40px; }
+  }
+</style>

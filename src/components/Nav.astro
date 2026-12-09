@@ -1,0 +1,50 @@
+---
+interface Props {
+  active?: 'work' | 'about';
+}
+const { active = 'work' } = Astro.props;
+---
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__brand">Vera Key</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="/" class:list={['tab', { 'is-active': active === 'work' }]} aria-current={active === 'work' ? 'page' : undefined}>Work</a>
+      <a href="/about" class:list={['tab', { 'is-active': active === 'about' }]} aria-current={active === 'about' ? 'page' : undefined}>About</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav__inner {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav__brand {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .tabs {
+    display: flex;
+    padding: 4px;
+    background: var(--bg-surface);
+    border-radius: 999px;
+    box-shadow: var(--shadow-pill);
+  }
+  .tab {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 0.2s, background-color 0.2s;
+  }
+  .tab:hover { color: var(--text-primary); }
+  .tab.is-active {
+    background: var(--bg-inverse);
+    color: #fff;
+  }
+</style>

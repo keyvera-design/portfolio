@@ -1,0 +1,83 @@
+import type { ImageMetadata } from 'astro';
+import lupa from '../assets/work/lupa.png';
+import loqal from '../assets/work/loqal.png';
+import styledrop from '../assets/work/styledrop.png';
+import linkedinPhoto from '../assets/avatars/linkedin.jpg';
+import xPhoto from '../assets/avatars/x.jpg';
+
+export const email = 'korovera@gmail.com';
+
+/** Hover card shown above/below a pill (Figma: "Link preview / … (hover)"). */
+export interface LinkPreview {
+  platform: 'linkedin' | 'x';
+  subtitle: string;
+  action: string;
+  /** Profile photo as shown on that platform. */
+  photo: ImageMetadata;
+  /** Optional counts, e.g. [['500+', 'connections']]. Left out until real numbers are provided. */
+  stats?: [string, string][];
+}
+
+export interface ContactLink {
+  label: string;
+  href: string;
+  external: boolean;
+  preview?: LinkPreview;
+}
+
+export const links: ContactLink[] = [
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/vera-konovalov-2aa2a5238/',
+    external: true,
+    preview: { platform: 'linkedin', subtitle: 'Product Designer at Lupa', action: 'Connect', photo: linkedinPhoto },
+  },
+  {
+    label: 'X',
+    href: 'https://x.com/VeraKorovera',
+    external: true,
+    preview: { platform: 'x', subtitle: '@VeraKorovera', action: 'Follow', photo: xPhoto },
+  },
+  { label: 'CV', href: 'https://a9186e17-4492-4ca2-a5ca-a200a8502e67.filesusr.com/ugd/07fb46_add02ec4fbce4124a72d9904a1e9dfae.pdf', external: true },
+  { label: 'Email', href: `mailto:${email}`, external: false },
+];
+
+export interface Project {
+  slug: string;
+  title: string;
+  tags: string[];
+  description: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  size: 'wide' | 'half';
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'lupa',
+    title: 'Lupa',
+    tags: ['iOS', 'Web', 'Current role'],
+    description: 'Rethinking how people turn phone photos into printed books, across the iOS app and the web editor.',
+    image: lupa,
+    imageAlt: 'Three Lupa iOS screens: home, My Books and an online book preview',
+    size: 'wide',
+  },
+  {
+    slug: 'loqal',
+    title: 'LOQAL',
+    tags: ['iOS', '2025–2026'],
+    description: 'Israel’s first local marketplace. A new checkout and subscription flow to cut drop-off before payment.',
+    image: loqal,
+    imageAlt: 'Two LOQAL iOS screens: marketplace home and a store page',
+    size: 'half',
+  },
+  {
+    slug: 'styledrop',
+    title: 'StyleDrop',
+    tags: ['iOS', 'Startup MVP'],
+    description: 'A fashion app that sells styled capsules instead of single items. MVP shipped in two months.',
+    image: styledrop,
+    imageAlt: 'Two StyleDrop iOS screens: capsule feed and a full-screen look',
+    size: 'half',
+  },
+];

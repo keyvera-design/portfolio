@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOQAL prototype · previous checkout</title>
+<meta name="claude:search" content="A clickable iPhone prototype of the previous LOQAL checkout, kept for a before/after comparison: cart, a checkout page with delivery, time and address sheets, simulated Face ID payment and order tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="proto.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="stage">
+  <aside class="panel">
+    <h1>LOQAL <span style="font-weight:400;color:var(--stage-mute)">· before</span></h1>
+    <p>A marketplace for local Tel Aviv sellers. The previous checkout, kept for the before/after comparison: one cart screen, then a checkout page with three rows that each open a sheet. The redesigned flow is in the main LOQAL prototype. Tap anything that looks tappable.</p>
+    <ul class="flows"></ul>
+    <small>Sample content from the Figma designs. Prices in USD as in the mockups.</small>
+    <button type="button" class="restart">Restart with a fresh cart</button>
+  </aside>
+  <div class="device-wrap">
+    <div class="device">
+      <div class="screen-area">
+        <div class="statusbar"><span>9:41</span><span class="sys">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.6c2.2 0 4.2.9 5.7 2.3l1.1-1.1A9.6 9.6 0 0 0 8 1C5.4 1 3 2 1.2 3.8l1.1 1.1A8 8 0 0 1 8 2.6Zm0 3.2c1.3 0 2.5.5 3.4 1.3l1.1-1.1A6.4 6.4 0 0 0 8 4.2c-1.7 0-3.3.7-4.5 1.8l1.1 1.1c.9-.8 2.1-1.3 3.4-1.3Zm0 3.2c-.5 0-1 .2-1.3.5L8 11l1.3-1.5C9 9.2 8.5 9 8 9Z"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".5"/></svg>
+        </span></div>
+        <div class="island"></div>
+        <div class="views"></div>
+        <div class="sheet-layer"><div class="backdrop"></div><div class="sheet" role="dialog" aria-modal="true"></div></div>
+        <div class="toast" role="status"></div>
+        <div class="faceid" aria-hidden="true"><div class="box">
+          <svg class="scan" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 20V12a6 6 0 0 1 6-6h8M44 6h8a6 6 0 0 1 6 6v8M58 44v8a6 6 0 0 1-6 6h-8M20 58h-8a6 6 0 0 1-6-6v-8M22 24v4M42 24v4M32 24v12h-3M24 44c4 4 12 4 16 0"/></svg>
+          <svg class="tick" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="26" stroke-width="3"/><path d="m21 33 8 8 15-17"/></svg>
+          <span>Face ID</span>
+        </div></div>
+        <div class="home-ind"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="proto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
