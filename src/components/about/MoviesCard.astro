@@ -25,10 +25,7 @@ const first = movies[0];
     <p class="note" data-note>{first.note}</p>
   </div>
 
-  <button type="button" class="pick" data-pick>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg>
-    Pick tonight’s movie
-  </button>
+  <button type="button" class="pick" data-pick>Pick tonight’s movie</button>
   <script type="application/json" data-movies-json set:html={JSON.stringify(movies)} />
 </article>
 
@@ -95,8 +92,11 @@ const first = movies[0];
   .meta { font-size: 13px; color: var(--text-primary); }
   .note { font-size: 13px; line-height: 1.4; color: var(--text-secondary); text-wrap: pretty; }
 
-  .pick { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border-subtle); background: none; color: var(--text-primary);
-    border-radius: 999px; padding: 7px 14px 7px 12px; font: inherit; font-size: 13px; cursor: pointer; transition: background 0.15s; }
-  .pick:hover { background: var(--bg-page); }
-  .pick svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* the card's one action: a full-width solid button, like the play button on the Spotify card */
+  .pick { width: 100%; height: 44px; border: 0; border-radius: 999px; background: var(--bg-inverse); color: var(--text-on-primary);
+    font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.15s, scale 0.15s; }
+  .pick:hover { opacity: 0.88; }
+  .pick:active { scale: 0.98; }
+  .pick:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+  .movies.is-rolling .pick { opacity: 0.6; cursor: progress; }
 </style>
