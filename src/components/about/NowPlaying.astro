@@ -103,9 +103,16 @@ if (id) {
   .np { position: relative; min-height: 220px; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
     background: linear-gradient(160deg, #2a2d2b, #111113 70%); color: #fff; overflow: hidden; }
   .np__top { display: flex; justify-content: space-between; align-items: start; }
-  .np__art { width: 96px; height: 96px; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #8fa38a, #c08a6a 60%, #e0b38d);
-    box-shadow: -18px 0 0 -2px #000, -18px 0 0 0 #2b2b2b; }
-  .np__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* the cover with a vinyl record sliding out from behind it */
+  .np__art { position: relative; isolation: isolate; width: 96px; height: 96px; margin-left: 40px; border-radius: 12px;
+    background: linear-gradient(135deg, #8fa38a, #c08a6a 60%, #e0b38d); }
+  .np__art::before { content: ''; position: absolute; z-index: -1; top: 4px; left: -40px; width: 88px; height: 88px; border-radius: 50%;
+    background:
+      radial-gradient(circle, #1ed760 0 7px, #111 7.5px 9px, transparent 9.5px),
+      repeating-radial-gradient(circle, #151517 0 1.5px, #222226 1.5px 3px);
+    transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), rotate 0.5s; }
+  .np:hover .np__art::before { translate: -8px 0; rotate: -40deg; }
+  .np__art img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px; }
   .np__meta { display: flex; flex-direction: column; gap: 2px; padding-right: 48px; }
   .np__label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #1ed760; }
   .np__song { font-size: 17px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

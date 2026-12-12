@@ -5,7 +5,6 @@ import { movies } from '../../data/about';
 
 <article class="movies" data-movies>
   <div class="movies__txt">
-    <p class="k pill-tag">Next</p>
     <p class="t">Movies</p>
     <p class="sub">On my watchlist</p>
   </div>
@@ -62,7 +61,6 @@ import { movies } from '../../data/about';
   .movies { position: relative; min-height: 220px; border-radius: 24px; padding: 20px; background: var(--bg-surface);
     display: flex; flex-direction: column; gap: 12px; }
   .movies__txt { display: flex; flex-direction: column; gap: 4px; }
-  .k { position: absolute; top: 16px; right: 16px; z-index: 2; } /* tag in the top-right corner, like the case cards */
   .t { font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; padding-right: 112px; } /* clear of the corner tag */
   .sub { font-size: 13px; color: var(--text-secondary); }
 
