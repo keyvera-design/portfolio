@@ -151,7 +151,7 @@
     render: (s) => {
       const feat = FEATURED[s.cat] || [], trend = TRENDING[s.cat] || [];
       return `${topbar()}<div class="scroll home">
-      <div class="hello"><h1>Good morning,<br><span>Alex</span> 👋</h1><img src="img/alex.jpg" alt=""></div>
+      <div class="hello"><h1>Good morning,<br><span>Alex</span></h1><img src="img/alex.jpg" alt=""></div>
       <button type="button" class="search" data-act="soon" data-arg="Search">${ic('search')}<span>Search for products, sellers...</span>${ic('filter')}</button>
       <div class="headline"><h3>Find everything <span>local.</span></h3><p>Support businesses near you with curated goods delivered to your door</p></div>
       ${s.plus
@@ -163,7 +163,7 @@
       ${feat.length ? `<div class="hs">${feat.map(featCard).join('')}</div>` : `<p class="nocat">No featured ${s.cat.toLowerCase()} stores near you yet.</p>`}
       <div class="sec"><h4>Trending Near You</h4><button type="button" data-go="trending">View all</button></div>
       ${trend.map((id) => bigCard(id, false)).join('')}
-      ${s.plus ? '' : `<button type="button" class="getplus" data-act="openPlus" data-arg="home"><span class="bolt">⚡</span><div><b>Get LOQAL+</b><small>Free delivery on every order for ₪39/month</small></div><span class="pill">Try free</span></button>`}
+      ${s.plus ? '' : `<button type="button" class="getplus" data-act="openPlus" data-arg="home"><span class="bolt"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Get LOQAL+</b><small>Free delivery on every order for ₪39/month</small></div><span class="pill">Try free</span></button>`}
       <div class="sell"><b>Sell on LOQAL</b><p>Join thousands of local sellers and reach customers in your neighborhood.</p><button type="button" class="btn" data-act="soon" data-arg="Seller sign-up">Start Selling</button></div>
     </div>${tabbar('home')}`;
     },
@@ -237,7 +237,7 @@
             ${s.promo ? `<button type="button" class="applied" data-act="clearPromo" aria-label="Remove promo code">Applied</button>` : `<button type="button" class="apply" data-act="promo">Apply</button>`}
           </div>
           ${s.promoErr ? '<p class="promo-msg err">This code is invalid or expired. Try LOQAL10</p>' : ''}
-          ${s.promo ? `<p class="promo-msg ok">🎉 10% off applied — you save ${fmt(promoOff())}</p>` : ''}
+          ${s.promo ? `<p class="promo-msg ok">10% off applied — you save ${fmt(promoOff())}</p>` : ''}
           <div class="osum"><h4>Order Summary</h4>
             <div><span>Items total</span><span>${fmt(itemsTotal())}</span></div>
             ${discount() ? `<div><span>Discount</span><span>-${fmt(discount())}</span></div>` : ''}

@@ -33,18 +33,19 @@
 /* image panels */
 .case .shot { margin: 56px 0 0; }
 .case .shot img { width: 100%; border-radius: var(--radius-card); background: var(--shot-bg, var(--bg-muted)); }
-.case .shot--video video { display: block; width: 100%; aspect-ratio: 1600 / 1000; border-radius: var(--radius-card); background: var(--card-styledrop); }
+.case .shot--video video { display: block; width: 100%; aspect-ratio: 1600 / 1000; border-radius: var(--radius-card); background: var(--bg-surface); }
 .case .shot figcaption { margin-top: 14px; text-align: center; font-size: 13px; color: var(--text-muted); }
 
-/* chapters: eyebrow, one headline, one line, one visual */
+/* chapters: one headline, one line, one visual (no labels above, the type carries it) */
 .case .chapter { margin-top: 176px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .case .chapter h2 { margin-top: 20px; max-width: 900px; font-size: clamp(40px, 5.2vw, 68px); line-height: 1.02; }
 .case .chapter > p:not(.pill) { margin-top: 20px; max-width: 640px; font-size: 18px; line-height: 1.55; color: var(--text-secondary); }
+.case .hero h1:first-child, .case .chapter > h2:first-child, .case .next__txt > :first-child { margin-top: 0; }
 .case .chapter > .shot, .case .chapter > .panel, .case .chapter > .icons, .case .chapter > .tiles { width: 100%; }
 
 /* a single big sentence */
 .case .statement { margin-top: 176px; text-align: center; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.08; max-width: 980px; margin-inline: auto; }
-.case .statement em { color: light-dark(#2e5bff, #8aa4ff); }
+.case .statement em { color: var(--case-accent, light-dark(#2e5bff, #8aa4ff)); } /* each case sets its own brand colour on <main> */
 
 /* row of icons with short labels */
 .case .icons { list-style: none; padding: 0; margin: 64px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }

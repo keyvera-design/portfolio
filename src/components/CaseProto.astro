@@ -1,0 +1,84 @@
+---
+// The clickable prototype inside a case study: the phone runs in an iframe (served from /proto/<app>/),
+// the buttons on the left restart it on a flow. The iframe loads only when the block comes near the screen.
+interface Props {
+  app: 'styledrop' | 'loqal';
+  flows: { id: string; label: string; desc: string }[];
+}
+const { app, flows } = Astro.props;
+---
+
+<div class="proto" data-proto={app}>
+  <div class="proto__side">
+    <ol class="proto__flows" role="list">
+      {flows.map((f, i) => (
+        <li>
+          <button type="button" data-flow={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <b>{f.label}</b>
+            <span>{f.desc}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+    <a class="proto__open" href={`/proto/${app}/index.html#${flows[0].id}`} target="_blank" rel="noopener" data-open>Open full screen <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="proto__stage">
+    <iframe title="Clickable prototype" loading="lazy"></iframe>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-proto]').forEach((root) => {
+    const app = root.dataset.proto!;
+    const frame = root.querySelector<HTMLIFrameElement>('iframe')!;
+    const open = root.querySelector<HTMLAnchorElement>('[data-open]')!;
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-flow]')];
+    // The frame takes the site's theme; its colour-scheme has to match ours or the browser paints it opaque.
+    const theme = () => {
+      const t = document.documentElement.dataset.theme;
+      return t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+    let flow = btns[0].dataset.flow!;
+    const url = () => `/proto/${app}/index.html?embed&theme=${theme()}#${flow}`;
+    const load = () => { frame.style.colorScheme = theme(); frame.src = url(); };
+    let loaded = false;
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      loaded = true;
+      load();
+      io.disconnect();
+    }, { rootMargin: '400px' }).observe(frame);
+    btns.forEach((b) => b.addEventListener('click', () => {
+      flow = b.dataset.flow!;
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      open.href = `/proto/${app}/index.html#${flow}`;
+      if (loaded) load();
+    }));
+    const retheme = () => { if (loaded) load(); };
+    document.addEventListener('themechange', retheme);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+  });
+</script>
+
+<style>
+  .proto { width: 100%; margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; text-align: left; }
+  .proto__side { border-radius: var(--radius-card); background: var(--bg-surface); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .proto__flows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .proto__flows button { width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 0; border-radius: 16px; background: none; color: inherit;
+    font: inherit; text-align: left; cursor: pointer; transition: background-color 0.15s; }
+  .proto__flows button:hover { background: var(--bg-page); }
+  .proto__flows button[aria-pressed='true'] { background: var(--bg-page); }
+  .proto__flows b { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+  .proto__flows span { font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
+  .proto__flows button[aria-pressed='false'] b { color: var(--text-secondary); }
+  .proto__open { align-self: flex-start; font-size: 14px; color: var(--text-secondary); padding: 0 16px; }
+  .proto__open:hover { color: var(--text-primary); }
+  .proto__stage { border-radius: var(--radius-card); background: var(--bg-surface); height: 820px; overflow: hidden; }
+  .proto__stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+  @media (max-width: 900px) {
+    .proto { grid-template-columns: minmax(0, 1fr); }
+    .proto__side { padding: 20px; }
+    .proto__stage { height: 720px; }
+  }
+</style>

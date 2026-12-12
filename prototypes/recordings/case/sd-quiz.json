@@ -1,0 +1,60 @@
+{
+ "url": "http://localhost:4400/styledrop/?embed#quiz",
+ "steps": [
+  [
+   "js",
+   "P.reset('offer')",
+   1400
+  ],
+  [
+   "tap",
+   "[data-act=quizStart]",
+   1200
+  ],
+  [
+   "tap",
+   "[data-act=answer][data-arg=q-2]",
+   700
+  ],
+  [
+   "tap",
+   "[data-act=quizNext]",
+   1100
+  ],
+  [
+   "tap",
+   "[data-act=answer][data-arg=q-7]",
+   700
+  ],
+  [
+   "tap",
+   "[data-act=quizNext]",
+   1100
+  ],
+  [
+   "tap",
+   "[data-act=answer][data-arg=c-3]",
+   700
+  ],
+  [
+   "tap",
+   "[data-act=quizNext]",
+   1100
+  ],
+  [
+   "tap",
+   "[data-act=answer][data-arg=cap-work]",
+   700
+  ],
+  [
+   "tap",
+   "[data-act=quizNext]",
+   2600
+  ]
+ ],
+ "w": 1000,
+ "h": 1250,
+ "scale": 0.95,
+ "bg": "#ffffff",
+ "out": "case/sd-quiz"
+}

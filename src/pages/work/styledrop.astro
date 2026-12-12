@@ -7,9 +7,20 @@ import Footer from '../../components/Footer.astro';
 import CaseReveal from '../../components/CaseReveal.astro';
 import phoneFront from '../../assets/work/styledrop/phone-front.png';
 import phoneBack from '../../assets/work/styledrop/phone-back.png';
-import quiz from '../../assets/work/styledrop/quiz.png';
-import stylist from '../../assets/work/styledrop/stylist.png';
-import closet from '../../assets/work/styledrop/closet.png';
+import CaseMedia from '../../components/CaseMedia.astro';
+import CaseProto from '../../components/CaseProto.astro';
+import sdOffer from '../../assets/work/case/sd-offer.png';
+import sdQuiz from '../../assets/work/case/sd-quiz.png';
+import sdHome from '../../assets/work/case/sd-home.png';
+import sdFeed from '../../assets/work/case/sd-feed.png';
+import sdLook from '../../assets/work/case/sd-look.png';
+import sdCapsule from '../../assets/work/case/sd-capsule.png';
+import sdStylist from '../../assets/work/case/sd-stylist.png';
+import sdBook from '../../assets/work/case/sd-book.png';
+import sdBooked from '../../assets/work/case/sd-booked.png';
+import sdWish from '../../assets/work/case/sd-wish.png';
+import sdCloset from '../../assets/work/case/sd-closet.png';
+import sdMoodboard from '../../assets/work/case/sd-moodboard.png';
 import loqal from '../../assets/work/loqal.png';
 import '../../styles/case.css';
 
@@ -39,17 +50,22 @@ const results = [
   'Stylist sessions added trust to high-consideration purchases',
   'Wishlist, Closet and Profile drove repeat engagement after checkout',
 ];
-const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
+const flows = [
+  { id: 'quiz', label: 'Sign up and style quiz', desc: 'Splash, sign up, your sizes, then four style picks' },
+  { id: 'feed', label: 'Feed to collection', desc: 'Open a look, save it to a collection, pick a size, add to cart' },
+  { id: 'stylist', label: 'Book a stylist', desc: 'Follow Ava Sterling, choose a session, a date and a time' },
+  { id: 'checkout', label: 'Cart and checkout', desc: 'Change quantities, swipe a row, add a card or address, pay' },
+  { id: 'closet', label: 'Wish list and closet', desc: 'Boards, saved pieces and the missing items of a look' },
+];
 ---
 
 <Base title="StyleDrop case study — Vera Konovalov" image="styledrop" description="A fashion app that sells styled capsules instead of single items. MVP shipped in two months">
   <Nav active="work" />
-  <main class="case container">
+  <main class="case container" style="--case-accent: light-dark(#2f8cf5, #6aaeff)">
     <a href="/" class="back"><span aria-hidden="true">←</span> All work</a>
 
     <header class="hero">
       <div class="hero__txt">
-        <span class="pill">Case study</span>
         <h1 class="serif">StyleDrop</h1>
         <p class="hero__sub">People want to look stylish but often lack the time and confidence to build cohesive outfits. StyleDrop sells ready-to-shop capsules curated by stylists</p>
         <dl class="facts">
@@ -64,7 +80,6 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
     </header>
 
     <section class="chapter" id="story" data-reveal>
-      <span class="pill">The problem</span>
       <h2 class="serif">People don’t want more products. They want <em>guidance</em></h2>
       <p>Online shops create decision fatigue, stylists are expensive, and most apps stop at basic filters. Research surfaced four friction points</p>
       <ul class="icons">
@@ -75,17 +90,21 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
     </section>
 
     <section class="chapter" data-reveal>
-      <span class="pill">MVP in two months</span>
       <h2 class="serif">Start with <em>your</em> style</h2>
       <p>We designed, built and launched the first version in under two months: onboarding, the style quiz, capsule selection, checkout and delivery tracking. I also created the brand, from visual identity to packaging</p>
-      <figure class="shot">
-        <Image src={quiz} alt="Style quiz: the offer screen and three quiz steps with outfit photos to pick from" widths={[800, 1200]} sizes={sizes} />
-        <figcaption>Style quiz: offer and three steps</figcaption>
-      </figure>
+      <CaseMedia
+        video="sd-quiz"
+        videoLabel="The style quiz: start, pick a look on each of four steps, land on capsules picked for you"
+        phones={[
+          { src: sdOffer, alt: 'Discover your personal style: the quiz offer' },
+          { src: sdQuiz, alt: 'A quiz step with four outfits to pick from' },
+          { src: sdHome, alt: 'Home: capsules recommended for you by occasion' },
+        ]}
+        caption="Style quiz: offer, a step, the capsules it picks"
+      />
     </section>
 
     <section class="chapter" data-reveal>
-      <span class="pill">Experiments</span>
       <h2 class="serif">Testing how people <em>choose</em></h2>
       <p>Before internal testing we ran rapid experiments on how people pick style, fit, budget and capsule items</p>
       <ul class="tags">{tested.map((t) => <li>{t}</li>)}</ul>
@@ -94,43 +113,55 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
     <p class="statement serif" data-reveal>Clearer outfit combinations drive <em>full-capsule</em> purchases</p>
 
     <section class="chapter" data-reveal>
-      <span class="pill">Discovery</span>
       <h2 class="serif">From saved looks to <em>bought</em> looks</h2>
       <p>Interviews showed the Pinterest-style feed wasn’t driving decisions: people saved looks but rarely bought them. We replaced it with a full-screen video feed of real models wearing complete capsules, with every item one tap from the cart</p>
-      <figure class="shot shot--video">
-        <video
-          class="flow-video"
-          src="/work/styledrop-flow.mp4"
-          poster="/work/styledrop-flow-poster.jpg"
-          data-light='{"src":"/work/styledrop-flow.mp4","poster":"/work/styledrop-flow-poster.jpg"}'
-          data-dark='{"src":"/work/styledrop-flow-dark.mp4","poster":"/work/styledrop-flow-dark-poster.jpg"}'
-          muted loop playsinline preload="metadata"
-          aria-label="A shopper watches a look, saves it to the Work collection, opens the jeans, picks size Medium and adds them to the cart"
-        ></video>
-        <figcaption>Watch a look, save it, add a piece to the cart</figcaption>
-      </figure>
+      <CaseMedia
+        reverse
+        video="sd-feed"
+        videoLabel="A shopper watches a look, saves it to the Work collection, opens the jeans, picks size Medium and adds them to the cart"
+        phones={[
+          { src: sdFeed, alt: 'The inspiration feed' },
+          { src: sdLook, alt: 'A full-screen look with its items under the video' },
+          { src: sdCapsule, alt: 'A capsule page with its price and items' },
+        ]}
+        caption="Watch a look, save it, add a piece to the cart"
+      />
     </section>
 
     <section class="chapter" data-reveal>
-      <span class="pill">Stylists</span>
       <h2 class="serif">A stylist, <em>one tap</em> away</h2>
       <p>As engagement grew, people asked for human guidance, especially for their first capsule. They match with stylists by aesthetic and expertise, then book one-time or ongoing sessions for swaps, refinement or full styling</p>
-      <figure class="shot">
-        <Image src={stylist} alt="A stylist profile, the follow state, the booking calendar and the booking confirmation" widths={[800, 1200]} sizes={sizes} />
-        <figcaption>Stylist profile and booking</figcaption>
-      </figure>
+      <CaseMedia
+        video="sd-stylist"
+        videoLabel="Follow a stylist, open Book a session, pick a date and time, confirm"
+        phones={[
+          { src: sdStylist, alt: 'Ava Sterling’s stylist profile with her capsules' },
+          { src: sdBook, alt: 'The booking sheet with a calendar and time slots' },
+          { src: sdBooked, alt: 'Booking confirmed' },
+        ]}
+        caption="Stylist profile and booking"
+      />
     </section>
 
     <section class="chapter" data-reveal>
-      <span class="pill">After checkout</span>
       <h2 class="serif">Built for the <em>second</em> purchase</h2>
       <div class="tiles">
         {after.map(([k, t, d]) => <div class="tile"><span>{k}</span><div><b>{t}</b><p>{d}</p></div></div>)}
       </div>
-      <figure class="shot">
-        <Image src={closet} alt="Closet: the empty state, folders with missing items to complete a capsule, the full closet and the sort sheet" widths={[800, 1200]} sizes={sizes} />
-        <figcaption>Closet: empty state, capsule boards, outfit preview</figcaption>
-      </figure>
+      <CaseMedia
+        phones={[
+          { src: sdWish, alt: 'Wish list with boards, saved capsules and pieces' },
+          { src: sdCloset, alt: 'Your closet with folders' },
+          { src: sdMoodboard, alt: 'A moodboard with the missing items to complete it' },
+        ]}
+        caption="Wish list, closet, moodboard"
+      />
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">Try the <em>prototype</em></h2>
+      <p>Every screen is clickable. Pick a flow and tap through it the way a shopper would</p>
+      <CaseProto app="styledrop" flows={flows} />
     </section>
 
     <section class="split" data-reveal>
@@ -145,7 +176,6 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
 
     <a href="/work/loqal" class="next" data-reveal>
       <div class="next__txt">
-        <span class="pill">Next case study</span>
         <h2 class="serif">LOQAL</h2>
         <p>Israel’s first local marketplace. A new checkout and subscription flow to cut drop-off before payment</p>
         <span class="next__btn">Read the case <span aria-hidden="true">→</span></span>
@@ -159,33 +189,9 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
   <CaseReveal />
 </Base>
 
-<script>
-  // Flow video: the take follows the site theme, and it only plays while on screen.
-  const v = document.querySelector<HTMLVideoElement>('.flow-video');
-  if (v) {
-    const dark = () => {
-      const t = document.documentElement.dataset.theme;
-      return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    };
-    const pick = () => {
-      const take = JSON.parse((dark() && v.dataset.dark) || v.dataset.light!);
-      if (v.getAttribute('src') === take.src) return;
-      const playing = !v.paused;
-      v.poster = take.poster;
-      v.src = take.src;
-      if (playing) v.play().catch(() => {});
-    };
-    pick();
-    document.addEventListener('themechange', pick);
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pick);
-
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.controls = true;
-    else new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.4 }).observe(v);
-  }
-</script>
 
 <style>
-  .case { --shot-bg: var(--card-styledrop); --next-x: -28%; }
+  .case { --shot-bg: var(--bg-surface); --next-x: -28%; }
   /* the LOQAL card image carries a faint frame at its corners */
   .case :global(.next__media img) { clip-path: inset(4% 4% 0 4% round 24px); }
 </style>
