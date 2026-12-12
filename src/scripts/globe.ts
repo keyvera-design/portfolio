@@ -40,6 +40,8 @@ export function mountGlobe(root: HTMLElement) {
   const detail = root.querySelector<HTMLElement>('[data-detail]')!;
   const live = root.querySelector<HTMLElement>('[data-live]')!;
   const countEl = root.querySelector<HTMLElement>('[data-count]')!;
+  const ovTitle = root.querySelector<HTMLElement>('[data-ov-title]')!;
+  const titles: Record<Filter, string> = { life: 'Where I’ve called home', work: 'Where I’ve worked', travel: 'Trips that stuck', dream: 'Next on my list' };
   const rows = [...root.querySelectorAll<HTMLButtonElement>('[data-row]')];
   const pins = new Map(places.map((p) => [p.id, pinLayer.querySelector<HTMLButtonElement>(`[data-pin="${p.id}"]`)!]));
   const clusterTpl = pinLayer.querySelector<HTMLButtonElement>('[data-cluster-tpl]')!;
@@ -343,15 +345,26 @@ export function mountGlobe(root: HTMLElement) {
       </div>
       <div class="d-head">
         <span class="mark mark--${p.type}" aria-hidden="true">${esc(p.mark)}</span>
-        <div><p class="d-eyebrow">${esc(p.city)}, ${esc(p.country)}</p>
+        <div>${eyebrow(p) ? `<p class="d-eyebrow">${esc(eyebrow(p))}</p>` : ''}
         <h3 class="d-title">${esc(p.title)}</h3>
-        <p class="d-sub">${esc(p.sub)}</p>${dates(p) ? `<p class="d-sub">${dates(p)}</p>` : ''}</div>
+        ${detailSub(p) ? `<p class="d-sub">${esc(detailSub(p))}</p>` : ''}${dates(p) && !p.sub.toLowerCase().includes(dates(p).toLowerCase()) ? `<p class="d-sub">${dates(p)}</p>` : ''}</div>
       </div>
       <p class="d-summary">${esc(p.summary)}</p>
       ${p.stats ? `<dl class="d-stats">${p.stats.map(([v, l]) => `<div><dt>${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl>` : ''}
       ${p.highlights ? `<ul class="d-list">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
       ${p.tags ? `<ul class="d-tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${p.link ? `<a class="d-cta" href="${p.link.href}">${esc(p.link.label)} →</a>` : ''}`;
+  }
+
+  /** The row subtitle without the city the eyebrow already shows ("Lupa, Petah Tikva" → "Lupa"). */
+  /** City and country, minus whatever the title already says ("Colombo" over a "Sri Lanka" title). */
+  function eyebrow(p: Place) {
+    return [p.city, p.country].filter((x) => !p.title.includes(x)).join(', ');
+  }
+  function detailSub(p: Place) {
+    if (p.sub === typeLabel[p.type] || p.sub === `${typeLabel[p.type]} trip`) return ''; // the tab already says it
+    if (p.title.includes(p.city)) return p.sub;
+    return p.sub.replace(new RegExp(`,?\\s*${p.city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`), '').trim();
   }
 
   function select(id: string | null, opts: { fromUrl?: boolean } = {}) {
@@ -411,7 +424,8 @@ export function mountGlobe(root: HTMLElement) {
     const list = visiblePlaces();
     rows.forEach((r) => (r.hidden = !list.some((p) => p.id === r.dataset.row)));
     const countries = new Set(list.map((p) => p.country)).size;
-    countEl.textContent = `${list.length} ${list.length === 1 ? 'place' : 'places'}, ${countries} ${countries === 1 ? 'country' : 'countries'}`;
+    ovTitle.textContent = titles[f];
+    countEl.textContent = `${list.length} ${list.length === 1 ? 'place' : 'places'} in ${countries} ${countries === 1 ? 'country' : 'countries'}`;
     if (selected && !list.some((p) => p.id === selected)) select(null);
     else if (!selected) frameTab(!stage.classList.contains('is-ready'));
     lastInteraction = performance.now();
