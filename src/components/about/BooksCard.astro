@@ -13,7 +13,6 @@ const ink = (hex: string) => {
 
 <article class="books" data-books>
   <div class="books__txt">
-    <p class="k pill-tag">Always</p>
     <div class="books__info" data-books-info aria-live="polite">
       <p class="t">Books</p>
       <p class="sub">Pull one off the shelf</p>
@@ -58,7 +57,6 @@ const ink = (hex: string) => {
   .books { position: relative; min-height: 220px; border-radius: 24px; padding: 20px; background: var(--bg-surface);
     display: flex; flex-direction: column; justify-content: space-between; gap: 12px; overflow: hidden; }
   .books__txt { display: flex; flex-direction: column; gap: 4px; }
-  .k { position: absolute; top: 16px; right: 16px; z-index: 2; } /* tag in the top-right corner, like the case cards */
   .books__info :global(.t) { font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; padding-right: 96px; }
   .books__info :global(.t--book) { font-size: 20px; }
   .books__info :global(.sub) { font-size: 13px; line-height: 1.4; color: var(--text-secondary); margin-top: 4px; }
