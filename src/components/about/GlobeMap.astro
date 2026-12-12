@@ -1,6 +1,6 @@
 ---
 // "Where I've lived, worked and want to go": globe on the left, overview / place panel on the right.
-import { places, journey } from '../../data/about';
+import { places, journey, markHtml } from '../../data/about';
 
 const dates = (p: (typeof places)[number]) => (p.start ? (p.start === p.end ? p.start : `${p.start} – ${p.end}`) : p.end === 'now' ? 'Now' : '');
 ---
@@ -37,7 +37,7 @@ const dates = (p: (typeof places)[number]) => (p.start ? (p.start === p.end ? p.
                 aria-pressed="false"
                 aria-label={`${p.city}, ${p.country} — ${p.title}${dates(p) ? ', ' + dates(p) : ''}`}
               >
-                <span>{p.mark}</span>
+                <span set:html={markHtml(p.mark)} />
               </button>
             ))}
             <button type="button" class="cluster is-off" data-cluster-tpl hidden><b>2</b></button>
@@ -60,7 +60,7 @@ const dates = (p: (typeof places)[number]) => (p.start ? (p.start === p.end ? p.
             {places.map((p) => (
               <li>
                 <button type="button" class="row" data-row={p.id} aria-current="false">
-                  <span class:list={['mark', `mark--${p.type}`]} aria-hidden="true">{p.mark}</span>
+                  <span class:list={['mark', `mark--${p.type}`]} aria-hidden="true" set:html={markHtml(p.mark)} />
                   <span class="row__txt">
                     <b>{p.title}</b>
                     <small>{p.sub}</small>
@@ -207,4 +207,5 @@ const dates = (p: (typeof places)[number]) => (p.start ? (p.start === p.end ? p.
   @media (prefers-reduced-motion: reduce) {
     .overview, .detail { animation: none; }
   }
+  :global(.mark__icon) { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; vertical-align: middle; }
 </style>

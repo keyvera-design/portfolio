@@ -4,7 +4,7 @@
 // whole area, getting denser (more, smaller dots) so countries keep their real outline up close.
 // cobe is vendored in src/vendor/cobe.js with a small shader patch to allow those dense maps.
 import createGlobe from '../vendor/cobe.js';
-import { typeLabel, type Place, type PlaceType } from '../data/about';
+import { typeLabel, markHtml, type Place, type PlaceType } from '../data/about';
 import { latticeDots, countryView } from '../data/countries';
 
 type Filter = PlaceType;
@@ -344,7 +344,7 @@ export function mountGlobe(root: HTMLElement) {
         </div>
       </div>
       <div class="d-head">
-        <span class="mark mark--${p.type}" aria-hidden="true">${esc(p.mark)}</span>
+        <span class="mark mark--${p.type}" aria-hidden="true">${markHtml(p.mark)}</span>
         <div>${eyebrow(p) ? `<p class="d-eyebrow">${esc(eyebrow(p))}</p>` : ''}
         <h3 class="d-title">${esc(p.title)}</h3>
         ${detailSub(p) ? `<p class="d-sub">${esc(detailSub(p))}</p>` : ''}${dates(p) && !p.sub.toLowerCase().includes(dates(p).toLowerCase()) ? `<p class="d-sub">${dates(p)}</p>` : ''}</div>
