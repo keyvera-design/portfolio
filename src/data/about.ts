@@ -1,6 +1,10 @@
 // Content for the About page. Roles and dates come from the CV; edit freely.
 
 export type PlaceType = 'life' | 'work' | 'travel' | 'dream';
+/** A place's mark as HTML: letters and typographic symbols as text, the plane as a drawn icon (no emoji on the site). */
+export const markHtml = (mark: string) =>
+  mark === 'plane' ? '<svg class="mark__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5 3 11l1.5-1.5 7.5 1 4-4.5a2.1 2.1 0 0 1 3 3l-4.5 4 1 7.5L14 22l-2.5-7.5z"/></svg>' : mark.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
 export const typeLabel: Record<PlaceType, string> = { life: 'Life', work: 'Work', travel: 'Travel', dream: 'Dream' };
 
 export interface Place {
@@ -166,7 +170,7 @@ export const places: Place[] = [
     country: 'Sri Lanka',
     lat: 6.9271,
     lng: 79.8612,
-    mark: '✈',
+    mark: 'plane',
     start: '',
     end: '',
     summary: 'Add a line about this trip.', // TODO(Vera): when, why, a favourite moment
@@ -180,7 +184,7 @@ export const places: Place[] = [
     country: 'Hungary',
     lat: 47.4979,
     lng: 19.0402,
-    mark: '✈',
+    mark: 'plane',
     start: '',
     end: '',
     summary: 'Add a line about this trip.', // TODO(Vera): when, why, a favourite moment
@@ -194,7 +198,7 @@ export const places: Place[] = [
     country: 'Armenia',
     lat: 40.1792,
     lng: 44.4991,
-    mark: '✈',
+    mark: 'plane',
     start: '',
     end: '',
     summary: 'Add a line about this trip.', // TODO(Vera): when, why, a favourite moment
@@ -208,7 +212,7 @@ export const places: Place[] = [
     country: 'Spain',
     lat: 40.4168,
     lng: -3.7038,
-    mark: '✈',
+    mark: 'plane',
     start: '',
     end: '',
     summary: 'Add a line about this trip.', // TODO(Vera): when, why, a favourite moment
@@ -222,7 +226,7 @@ export const places: Place[] = [
     country: 'United Kingdom',
     lat: 51.5072,
     lng: -0.1276,
-    mark: '✈',
+    mark: 'plane',
     start: '',
     end: '',
     summary: 'Add a line about this trip.', // TODO(Vera): when, why, a favourite moment,
@@ -331,10 +335,10 @@ export const books = [
 
 // Next: movies. Stand-ins for now: zillennial favourites. TODO(Vera): your real watchlist.
 export const movies = [
-  { title: 'Past Lives', year: '2023', note: 'Moving countries and the lives you didn’t live.' },
-  { title: 'Everything Everywhere All at Once', year: '2022', note: 'Chaos, bagels and a lot of heart.' },
-  { title: 'Dune: Part Two', year: '2024', note: 'Made for the biggest screen in town.' },
-  { title: 'Interstellar', year: '2014', note: 'Space, time and that soundtrack.' },
-  { title: 'La La Land', year: '2016', note: 'For the colour palette alone.' },
-  { title: 'Spirited Away', year: '2001', note: 'A rewatch every year or two.' },
+  { title: 'Past Lives', year: '2023', by: 'Celine Song', length: '1 h 46 min', note: 'Moving countries and the lives you didn’t live.' },
+  { title: 'Everything Everywhere All at Once', year: '2022', by: 'Daniels', length: '2 h 19 min', note: 'Chaos, bagels and a lot of heart.' },
+  { title: 'Dune: Part Two', year: '2024', by: 'Denis Villeneuve', length: '2 h 46 min', note: 'Made for the biggest screen in town.' },
+  { title: 'Interstellar', year: '2014', by: 'Christopher Nolan', length: '2 h 49 min', note: 'Space, time and that soundtrack.' },
+  { title: 'La La Land', year: '2016', by: 'Damien Chazelle', length: '2 h 8 min', note: 'For the colour palette alone.' },
+  { title: 'Spirited Away', year: '2001', by: 'Hayao Miyazaki', length: '2 h 5 min', note: 'A rewatch every year or two.' },
 ];

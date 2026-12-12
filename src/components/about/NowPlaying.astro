@@ -19,6 +19,7 @@ if (id) {
     title = 'My playlist';
   }
 }
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>';
 ---
 
 <article class="np" data-np data-id={id}>
@@ -35,7 +36,7 @@ if (id) {
     <p class="np__song">{title}</p>
     <p class="np__artist">{id ? 'My playlist on Spotify' : 'Artist'}</p>
   </div>
-  <button type="button" class="np__btn" data-np-toggle aria-label={id ? 'Play the playlist' : 'Play'}>▶</button>
+  <button type="button" class="np__btn" data-np-toggle aria-label={id ? 'Play the playlist' : 'Play'}><Fragment set:html={PLAY} /></button>
   <div class="np__player" data-np-player hidden><div data-np-mount></div></div>
 </article>
 
@@ -67,7 +68,7 @@ if (id) {
       // placeholder card: the button only toggles the equaliser
       playBtn.addEventListener('click', () => {
         const paused = card.classList.toggle('is-paused');
-        playBtn.textContent = paused ? '▶' : '❚❚';
+        playBtn.innerHTML = paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
         playBtn.setAttribute('aria-label', paused ? 'Play' : 'Pause');
       });
       return;
@@ -144,4 +145,5 @@ if (id) {
   @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
   .np.is-paused .eq i { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) { .eq i { animation: none; height: 8px; } }
+  .np__btn :global(svg) { width: 18px; height: 18px; display: block; }
 </style>
