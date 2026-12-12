@@ -1,0 +1,49 @@
+{
+ "url": "http://localhost:4400/styledrop/?embed#feed",
+ "steps": [
+  [
+   "wait",
+   1200
+  ],
+  [
+   "tap",
+   "[data-go=feedLook]",
+   3000
+  ],
+  [
+   "tap",
+   "[data-act=saveLook]",
+   1700
+  ],
+  [
+   "tap",
+   ".toast button",
+   1800
+  ],
+  [
+   "tap",
+   "[data-act=toFolder][data-arg=Work]",
+   4000
+  ],
+  [
+   "tap",
+   ".items button:nth-child(2)",
+   1800
+  ],
+  [
+   "tap",
+   "[data-act=size][data-arg=MEDIUM]",
+   1100
+  ],
+  [
+   "tap",
+   "[data-act=addItem]",
+   2300
+  ]
+ ],
+ "w": 1000,
+ "h": 1250,
+ "scale": 0.95,
+ "bg": "#ffffff",
+ "out": "case/sd-feed"
+}

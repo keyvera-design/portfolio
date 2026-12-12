@@ -42,12 +42,11 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
 
 <Base title="Nexa case study — Vera Konovalov" image="nexa" description="A finance home screen that tells a CFO in 30 seconds whether everything is fine, with AI insights for what needs attention">
   <Nav active="work" />
-  <main class="case container">
+  <main class="case container" style="--case-accent: light-dark(#4b38b3, #a99bff)">
     <a href="/" class="back"><span aria-hidden="true">←</span> All work</a>
 
     <header class="hero hero--screen">
       <div class="hero__txt">
-        <span class="pill">UI practice</span>
         <h1 class="serif">Nexa</h1>
         <p class="hero__sub">A finance home screen that tells a CFO in 30 seconds whether everything is fine, and uses AI to surface what needs attention</p>
         <dl class="facts">
@@ -61,7 +60,6 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
     </header>
 
     <section class="chapter" id="story" data-reveal>
-      <span class="pill">The brief</span>
       <h2 class="serif">Fifteen blocks, <em>one</em> glance</h2>
       <p>Design the home screen of a B2B finance product for companies of 30–300 people. The CFO opens it in the morning, spends one to three minutes on it, and digs deeper only if something stands out. The real challenge is information architecture: fitting 15+ blocks into one screen where priority is obvious at first glance</p>
     </section>
@@ -79,7 +77,6 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
     </section>
 
     <section class="chapter" data-reveal>
-      <span class="pill">Research</span>
       <h2 class="serif">Every block had to <em>earn</em> its place</h2>
       <p>I kept the patterns that appeared in most dashboards as must-haves. Everything else, like quick actions or budget progress, had to earn its place. For the AI block I studied how Mercury, Xero, Deel and Google Ads present recommendations</p>
       <div class="panel">
@@ -90,7 +87,6 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
     </section>
 
     <section class="chapter" data-reveal>
-      <span class="pill">01</span>
       <h2 class="serif">One hero number, <em>not two</em></h2>
       <p>Cash balance is the loudest element on the screen: the only dark card, with Deposit and Send right on it. Net revenue, net burn and runway share one quieter style: the value, a small chart and the trend</p>
       <figure class="shot">
@@ -100,7 +96,6 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
     </section>
 
     <section class="chapter" data-reveal>
-      <span class="pill">02</span>
       <h2 class="serif">An AI insight that <em>explains itself</em></h2>
       <p>The AI block sits next to cash flow at the same height, so it reads as part of the money story, not an add-on. One insight at a time: a trend line, the number as the headline, a plain-language reason and one clear action</p>
       <ul class="tags">
@@ -116,7 +111,6 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
     </section>
 
     <section class="chapter" data-reveal>
-      <span class="pill">03</span>
       <h2 class="serif">Cash flow, activity and <em>an assistant</em></h2>
       <p>Cash flow runs across the main column, with the selected month highlighted and the months ahead faded as a forecast. Below it sit an AI Assistant for questions about the data, a schedule with what’s due, and recent activity across all accounts</p>
       <figure class="shot">
@@ -126,7 +120,6 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
     </section>
 
     <section class="chapter" data-reveal>
-      <span class="pill">System</span>
       <h2 class="serif">Design rules <em>I set</em></h2>
       <div class="tiles">
         {rules.map(([k, t, d]) => <div class="tile"><span>{k}</span><div><b>{t}</b><p>{d}</p></div></div>)}
@@ -138,7 +131,6 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
     </section>
 
     <section class="chapter" data-reveal>
-      <span class="pill">What’s next</span>
       <h2 class="serif">What I’d <em>explore next</em></h2>
       <p>A global period filter that updates every KPI and chart, and the states the insight block still needs</p>
       <ul class="tags">{next.map((t) => <li>{t}</li>)}</ul>
@@ -146,7 +138,6 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
 
     <a href="/work/styledrop" class="next" data-reveal>
       <div class="next__txt">
-        <span class="pill">Next case study</span>
         <h2 class="serif">StyleDrop</h2>
         <p>A fashion app that sells styled capsules instead of single items. MVP shipped in two months</p>
         <span class="next__btn">Read the case <span aria-hidden="true">→</span></span>
@@ -161,7 +152,7 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
 </Base>
 
 <style>
-  .case { --shot-bg: var(--card-nexa); }
+  .case { --shot-bg: var(--bg-surface); }
 
   /* hero: the desktop screen bleeds off the right edge instead of two phones */
   .hero--screen { grid-template-columns: 5fr 6fr; }

@@ -85,7 +85,7 @@
   /* ---------- screens ---------- */
   P.screens.home = {
     render: (s) => `${topbar()}<div class="scroll">
-      <div class="hello"><h1>Good morning,<br><span>Alex</span> 👋</h1><img src="img/alex.jpg" alt=""></div>
+      <div class="hello"><h1>Good morning,<br><span>Alex</span></h1><img src="img/alex.jpg" alt=""></div>
       <div style="background:#fff"><button type="button" class="search" data-act="soon" data-arg="Search">${ic('search')}<span>Search for products, sellers...</span>${ic('filter')}</button></div>
       <div class="whitecap"><div class="headline"><h3>Find everything <span>local.</span></h3><p>Support businesses near you with curated goods delivered to your door</p></div>
       ${s.plus
@@ -102,7 +102,7 @@
       <div class="sec"><h4>Trending Near You</h4><button type="button" data-act="soon" data-arg="Trending">View all</button></div>
       <article class="trend"><img src="img/trend-bakery.jpg" alt="">${heart('bakery')}<div class="body"><b>Artisan Bakehouse</b><span class="rate">★ 4.8</span><small>Bakery</small><div class="when"><span>⏱ 15–25 min</span><span>1.2 km</span></div></div></article>
       <article class="trend"><img src="img/trend-car.jpg" alt="">${heart('car')}<div class="body"><b>AutoPark TLV</b><span class="rate">★ 4.6</span><small>Cars and Mirrors</small><div class="when"><span>⏱ 15–25 min</span><span>1.2 km</span></div></div></article>
-      ${s.plus ? '' : `<button type="button" class="getplus" data-act="openPlus" data-arg="home"><span style="font-size:24px">⚡</span><div><b>Get LOQAL+</b><small>Free delivery on every order</small></div><span class="pill">Try free</span></button>`}
+      ${s.plus ? '' : `<button type="button" class="getplus" data-act="openPlus" data-arg="home"><span style="display:grid"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Get LOQAL+</b><small>Free delivery on every order</small></div><span class="pill">Try free</span></button>`}
       <div class="sell"><b>Sell on LOQAL</b><p>Join thousands of local sellers and reach customers in your neighborhood.</p><button type="button" class="btn" data-act="soon" data-arg="Seller sign-up">Start Selling</button></div>
     </div>${tabbar('home')}`,
   };

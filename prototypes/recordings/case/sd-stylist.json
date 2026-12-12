@@ -1,0 +1,49 @@
+{
+ "url": "http://localhost:4400/styledrop/?embed#stylist",
+ "steps": [
+  [
+   "wait",
+   1400
+  ],
+  [
+   "tap",
+   "[data-act=follow]",
+   1300
+  ],
+  [
+   "tap",
+   "[data-sheet=sessions]",
+   1300
+  ],
+  [
+   "tap",
+   "[data-act=pickSession]",
+   1400
+  ],
+  [
+   "tap",
+   "[data-act=date]",
+   900
+  ],
+  [
+   "tap",
+   "[data-act=time]",
+   900
+  ],
+  [
+   "tap",
+   "[data-act=toConfirm]",
+   1500
+  ],
+  [
+   "tap",
+   "[data-act=confirmBooking]",
+   2800
+  ]
+ ],
+ "w": 1000,
+ "h": 1250,
+ "scale": 0.95,
+ "bg": "#ffffff",
+ "out": "case/sd-stylist"
+}

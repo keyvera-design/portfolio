@@ -148,7 +148,7 @@
   function fit() {
     const embed = document.body.classList.contains('embed');
     const narrow = innerWidth <= 820;
-    const availH = innerHeight - (embed ? 0 : 48);
+    const availH = embed ? innerHeight * 0.88 : innerHeight - 48; // embedded: leave air around the phone
     const availW = (narrow || embed ? innerWidth : innerWidth - 440) - (embed ? 0 : 32);
     const s = Math.max(0.45, Math.min(1, availH / 868, availW / 414));
     document.documentElement.style.setProperty('--s', s.toFixed(3));
@@ -162,6 +162,9 @@
 
   P.boot = () => {
     const embed = /embed/.test(location.search + location.hash);
+    // the page that embeds us can force the theme (?theme=light|dark) so the frame matches it
+    const forced = new URLSearchParams(location.search).get('theme');
+    if (forced === 'light' || forced === 'dark') document.documentElement.dataset.theme = forced;
     document.body.classList.toggle('embed', embed);
     $('.flows').innerHTML = P.flows
       .map((f) => `<li><button type="button" data-flow="${f.id}"><b>${f.label}</b><span>${f.desc}</span></button></li>`)

@@ -1,0 +1,68 @@
+{
+ "url": "http://localhost:4400/loqal-before/?embed#checkout",
+ "steps": [
+  [
+   "wait",
+   1200
+  ],
+  [
+   "tap",
+   "[data-act=toggle][data-arg=\"2\"]",
+   900
+  ],
+  [
+   "tap",
+   "[data-go=checkout]",
+   1500
+  ],
+  [
+   "tap",
+   "[data-sheet=delivery]",
+   1300
+  ],
+  [
+   "tap",
+   "[data-act=setDelivery]",
+   1000
+  ],
+  [
+   "tap",
+   ".sheet [data-close]:not(:empty)",
+   1200
+  ],
+  [
+   "tap",
+   "[data-sheet=time]",
+   1300
+  ],
+  [
+   "tap",
+   "[data-act=setSlot]",
+   1000
+  ],
+  [
+   "tap",
+   ".sheet [data-close]:not(:empty)",
+   1200
+  ],
+  [
+   "tap",
+   "[data-act=pay][data-arg=order]",
+   1400
+  ],
+  [
+   "tap",
+   "[data-act=confirmPay]",
+   1500
+  ],
+  [
+   "wait",
+   3000
+  ]
+ ],
+ "w": 1000,
+ "h": 1250,
+ "scale": 0.95,
+ "bg": "#ffffff",
+ "out": "case/lq-before"
+}
