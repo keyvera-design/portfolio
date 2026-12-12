@@ -68,14 +68,25 @@ export function mountGlobe(root: HTMLElement) {
   const baseMarkers = places.map((p) => ({ location: [p.lat, p.lng] as [number, number], size: 0, id: p.id }));
   // the country's own map dots, recoloured by drawing a same-size pink dot exactly on top of each
   const dotCache = new Map<string, { location: [number, number]; size: number; color: [number, number, number] }[]>();
+  // Building a country's dots is real work at high zoom (Australia: ~140k dots), so at most one
+  // country is built per frame; until then it keeps showing its dots from the nearest level built.
+  let builtThisFrame = false;
   const dotsFor = (c: string) => {
     const key = c + samples;
     if (!dotCache.has(key)) {
+      if (builtThisFrame) {
+        for (let l = lod; l >= 0; l--) { const k = c + BASE_SAMPLES * 4 ** l; if (dotCache.has(k)) return dotCache.get(k)!; }
+        for (let l = lod + 1; l <= MAX_LOD; l++) { const k = c + BASE_SAMPLES * 4 ** l; if (dotCache.has(k)) return dotCache.get(k)!; }
+        pending = true;
+        return [];
+      }
+      builtThisFrame = true;
       const size = DOT_SIZE / Math.sqrt(samples);
       dotCache.set(key, latticeDots(c, samples).map((location) => ({ location, size, color: PINK })));
     }
     return dotCache.get(key)!;
   };
+  let pending = false; // some country is still showing a stand-in; rebuild the markers next frame
   // level of detail: switch with a little hysteresis so the dots don't re-shuffle back and forth at a boundary
   let lod = 0, samples = BASE_SAMPLES;
   function updateLod() {
@@ -92,8 +103,10 @@ export function mountGlobe(root: HTMLElement) {
     // the shown tab's countries are always lit (Life: Israel and Belarus); a picked place lights only its own
     const countries = sel ? [sel.country] : [...new Set(visiblePlaces().map((p) => p.country))].sort();
     const key = countries.join('|') + samples;
-    if (key === lit) return;
+    if (key === lit && !pending) return;
     lit = key;
+    pending = false;
+    builtThisFrame = false;
     globe.update({ markers: [...baseMarkers, ...countries.flatMap(dotsFor)], mapSamples: samples } as never);
   }
 
@@ -144,6 +157,11 @@ export function mountGlobe(root: HTMLElement) {
   document.addEventListener('themechange', () => globe.update(palette() as never));
   let running = false, raf = 0;
   function tick() {
+    // one bad frame must not stop the loop: that froze the globe for good
+    try { frame(); } catch (err) { console.error('globe frame failed', err); }
+    if (running) raf = requestAnimationFrame(tick);
+  }
+  function frame() {
     const now = performance.now();
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
@@ -180,7 +198,6 @@ export function mountGlobe(root: HTMLElement) {
     globe.update(state as never);
     updateHighlight();
     placePins();
-    if (running) raf = requestAnimationFrame(tick);
   }
 
   new IntersectionObserver(([e]) => {

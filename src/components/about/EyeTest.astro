@@ -1,0 +1,242 @@
+---
+// Design eye test: six rounds, each with two versions of a small UI detail. Pick the better one, see why.
+const rounds = [
+  {
+    q: 'Which button looks centred?',
+    why: 'The centred one has even padding. The other has 12px more on the left, and the eye catches it without a ruler',
+    good: '<span class="x-btn">Continue</span>',
+    bad: '<span class="x-btn x-btn--off">Continue</span>',
+  },
+  {
+    q: 'Which form is easier to scan?',
+    why: 'Each label sits close to its own field and far from the next one, so the pairs read as groups',
+    good: '<div class="x-form"><i>Name</i><b></b><i class="gap">Email</i><b></b></div>',
+    bad: '<div class="x-form x-form--even"><i>Name</i><b></b><i class="gap">Email</i><b></b></div>',
+  },
+  {
+    q: 'Which caption can everyone read?',
+    why: 'Pale grey looks elegant but fails WCAG contrast. The darker grey still reads as secondary and passes AA',
+    good: '<div class="x-cap"><b>Cold brew pack</b><i>Ships in 2 days</i></div>',
+    bad: '<div class="x-cap x-cap--pale"><b>Cold brew pack</b><i>Ships in 2 days</i></div>',
+  },
+  {
+    q: 'Which corners fit together?',
+    why: 'Inner radius = outer radius minus the padding, so the gap stays even all the way around the curve',
+    good: '<div class="x-nest"><span></span></div>',
+    bad: '<div class="x-nest x-nest--same"><span></span></div>',
+  },
+  {
+    q: 'Which prices are easier to compare?',
+    why: 'Right-aligned tabular numbers line up digit by digit, so the biggest one stands out at a glance',
+    good: '<ul class="x-nums"><li><i>Rent</i><b>$1,840</b></li><li><i>Food</i><b>$612</b></li><li><i>Travel</i><b>$95</b></li></ul>',
+    bad: '<ul class="x-nums x-nums--left"><li><i>Rent</i><b>$1,840</b></li><li><i>Food</i><b>$612</b></li><li><i>Travel</i><b>$95</b></li></ul>',
+  },
+  {
+    q: 'Which one tells you what to do?',
+    why: 'One filled button is the main action. Two equal buttons make people stop and read both',
+    good: '<div class="x-acts"><span class="x-btn">Pay $20</span><span class="x-ghost">Cancel</span></div>',
+    bad: '<div class="x-acts"><span class="x-btn">Pay $20</span><span class="x-btn">Cancel</span></div>',
+  },
+];
+---
+
+<section class="eye container" aria-labelledby="eye-title">
+  <div class="eye__head">
+    <h2 id="eye-title" class="section-title">Design eye test</h2>
+    <p class="eye__lede">Six small UI choices I make every day. Pick the one that feels right, then see why</p>
+  </div>
+
+  <div class="board" data-eye>
+    <div class="bar">
+      <span class="bar__round" data-round>Round 1 of {rounds.length}</span>
+      <ol class="dots" aria-hidden="true">{rounds.map(() => <li></li>)}</ol>
+    </div>
+
+    {rounds.map((r, i) => (
+      <div class="round" data-r={i} hidden={i !== 0}>
+        <h3 class="round__q">{r.q}</h3>
+        <div class="pair">
+          <button type="button" class="opt" data-pick="good" aria-label={`Option, ${r.q}`}><span class="opt__ui" set:html={r.good} /></button>
+          <button type="button" class="opt" data-pick="bad" aria-label={`Option, ${r.q}`}><span class="opt__ui" set:html={r.bad} /></button>
+        </div>
+        <div class="verdict" data-verdict hidden>
+          <p><b data-result></b> {r.why}</p>
+          <button type="button" class="next" data-next>{i === rounds.length - 1 ? 'See my score' : 'Next'} <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    ))}
+
+    <div class="done" data-done hidden>
+      <p class="done__score"><span data-score>0</span><small>/{rounds.length}</small></p>
+      <p class="done__line" data-line></p>
+      <button type="button" class="next" data-again>Play again <span aria-hidden="true">↺</span></button>
+    </div>
+    <p class="sr" aria-live="polite" data-live></p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-eye]');
+  if (root) {
+    const rounds = [...root.querySelectorAll<HTMLElement>('.round')];
+    const dots = [...root.querySelectorAll<HTMLElement>('.dots li')];
+    const roundEl = root.querySelector<HTMLElement>('[data-round]')!;
+    const done = root.querySelector<HTMLElement>('[data-done]')!;
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const lines = [ // by score, 0 to 6
+      'Fresh eyes. Every one of these is learnable',
+      'Fresh eyes. Every one of these is learnable',
+      'A good start. The details add up fast',
+      'Not bad at all',
+      'A sharp eye',
+      'You see what most people only feel',
+      'Pixel perfect. Want to work together?',
+    ];
+    let idx = 0, score = 0;
+
+    const shuffle = () => rounds.forEach((r) => {
+      const [a, b] = r.querySelectorAll<HTMLElement>('.opt');
+      const flip = Math.random() < 0.5;
+      a.style.order = flip ? '1' : '0';
+      b.style.order = flip ? '0' : '1';
+      // labels follow the order on screen, so A is always the left one
+      (flip ? b : a).setAttribute('aria-label', 'Option A');
+      (flip ? a : b).setAttribute('aria-label', 'Option B');
+    });
+
+    function show(i: number) {
+      idx = i;
+      rounds.forEach((r, n) => (r.hidden = n !== i));
+      done.hidden = true;
+      roundEl.textContent = `Round ${i + 1} of ${rounds.length}`;
+      dots.forEach((d, n) => d.classList.toggle('is-now', n === i));
+    }
+
+    rounds.forEach((r, i) => {
+      const opts = [...r.querySelectorAll<HTMLButtonElement>('.opt')];
+      const verdict = r.querySelector<HTMLElement>('[data-verdict]')!;
+      opts.forEach((o) => o.addEventListener('click', () => {
+        if (r.classList.contains('is-answered')) return;
+        r.classList.add('is-answered');
+        const right = o.dataset.pick === 'good';
+        if (right) score++;
+        o.classList.add('is-picked');
+        opts.forEach((x) => { x.classList.add(x.dataset.pick === 'good' ? 'is-good' : 'is-bad'); x.setAttribute('aria-disabled', 'true'); });
+        dots[i].classList.add(right ? 'is-right' : 'is-wrong');
+        verdict.querySelector('[data-result]')!.textContent = right ? 'Yes.' : 'Not quite.';
+        verdict.hidden = false;
+        live.textContent = `${right ? 'Correct' : 'Not quite'}. ${verdict.querySelector('p')!.textContent}`;
+        verdict.querySelector<HTMLButtonElement>('[data-next]')!.focus({ preventScroll: true });
+      }));
+      r.querySelector('[data-next]')!.addEventListener('click', () => {
+        if (i < rounds.length - 1) { show(i + 1); rounds[i + 1].querySelector<HTMLButtonElement>('.opt')!.focus({ preventScroll: true }); return; }
+        rounds[i].hidden = true;
+        root.querySelector('[data-score]')!.textContent = String(score);
+        root.querySelector('[data-line]')!.textContent = lines[Math.min(lines.length - 1, score)];
+        roundEl.textContent = 'Your score';
+        dots.forEach((d) => d.classList.remove('is-now'));
+        done.hidden = false;
+        live.textContent = `You got ${score} of ${rounds.length}`;
+        done.querySelector<HTMLButtonElement>('[data-again]')!.focus({ preventScroll: true });
+      });
+    });
+
+    root.querySelector('[data-again]')!.addEventListener('click', () => {
+      score = 0;
+      rounds.forEach((r) => {
+        r.classList.remove('is-answered');
+        r.querySelector<HTMLElement>('[data-verdict]')!.hidden = true;
+        r.querySelectorAll('.opt').forEach((o) => { o.classList.remove('is-picked', 'is-good', 'is-bad'); o.removeAttribute('aria-disabled'); });
+      });
+      dots.forEach((d) => d.classList.remove('is-right', 'is-wrong'));
+      shuffle();
+      show(0);
+    });
+
+    shuffle();
+    show(0);
+  }
+</script>
+
+<style>
+  .eye { padding-top: 120px; }
+  .eye__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+  .section-title { font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -1px; }
+  .eye__lede { max-width: 460px; font-size: 16px; line-height: 1.5; color: var(--text-secondary); }
+
+  .board { background: var(--bg-surface); border-radius: var(--radius-card); padding: 28px 32px 36px; min-height: 520px; display: flex; flex-direction: column; }
+  .bar { display: flex; justify-content: space-between; align-items: center; font: 400 13px var(--font-mono); color: var(--text-muted); }
+  .dots { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  .dots li { width: 22px; height: 4px; border-radius: 2px; background: var(--bg-muted); transition: background 0.2s; }
+  .dots li.is-now { background: var(--text-primary); }
+  .dots li.is-right { background: #2e9b62; }
+  .dots li.is-wrong { background: #e5484d; }
+
+  .round { flex: 1; display: flex; flex-direction: column; align-items: center; padding-top: 32px; }
+  .round[hidden], .done[hidden], .verdict[hidden] { display: none; }
+  .round__q { font-size: 28px; font-weight: 400; letter-spacing: -0.02em; text-align: center; }
+  .pair { display: flex; gap: 16px; margin-top: 32px; width: 100%; max-width: 760px; }
+  .opt {
+    flex: 1; min-height: 240px; display: grid; place-items: center; padding: 24px; border: 0; border-radius: 24px; cursor: pointer;
+    background: var(--bg-page); color: var(--text-primary); font: inherit; outline: 2px solid transparent; outline-offset: -2px;
+    transition: outline-color 0.15s, scale 0.15s, opacity 0.2s;
+  }
+  .opt:hover:not([aria-disabled]) { outline-color: var(--border-subtle); scale: 1.01; }
+  .opt:focus-visible { outline-color: var(--text-primary); }
+  .opt[aria-disabled] { cursor: default; }
+  .opt.is-good { outline-color: #2e9b62; }
+  .opt.is-bad.is-picked { outline-color: #e5484d; }
+  .opt.is-bad:not(.is-picked) { opacity: 0.55; }
+  .opt__ui { display: contents; }
+
+  .verdict { margin-top: 24px; max-width: 560px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .verdict p { font-size: 16px; line-height: 1.5; color: var(--text-secondary); }
+  .verdict b { color: var(--text-primary); font-weight: 500; }
+  .next { height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--text-primary); color: var(--bg-page); font: 500 15px var(--font-sans); cursor: pointer; }
+
+  .done { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+  .done__score { font-size: 120px; line-height: 1; letter-spacing: -0.05em; }
+  .done__score small { font-size: 40px; color: var(--text-muted); }
+  .done__line { font-size: 20px; color: var(--text-secondary); margin-bottom: 16px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* ---- the specimens */
+  .opt :global(.x-btn) { display: inline-block; padding: 14px 22px; border-radius: 12px; background: var(--text-primary); color: var(--bg-page); font-size: 15px; font-weight: 500; }
+  .opt :global(.x-btn--off) { padding: 14px 16px 14px 28px; }
+  .opt :global(.x-ghost) { padding: 14px 18px; font-size: 15px; color: var(--text-secondary); }
+  .opt :global(.x-acts) { display: flex; gap: 8px; align-items: center; }
+
+  .opt :global(.x-form) { width: 220px; display: flex; flex-direction: column; text-align: left; }
+  .opt :global(.x-form i) { font-style: normal; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+  .opt :global(.x-form i.gap) { margin-top: 24px; }
+  .opt :global(.x-form b) { height: 38px; border-radius: 10px; background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+  .opt :global(.x-form--even i) { margin-bottom: 16px; }
+  .opt :global(.x-form--even i.gap) { margin-top: 16px; }
+
+  .opt :global(.x-cap) { width: 220px; padding: 18px; border-radius: 16px; background: var(--bg-surface); display: flex; flex-direction: column; gap: 6px; text-align: left; }
+  .opt :global(.x-cap b) { font-weight: 500; font-size: 16px; }
+  .opt :global(.x-cap i) { font-style: normal; font-size: 14px; color: light-dark(#6b6b72, #9a9aa2); }
+  .opt :global(.x-cap--pale i) { color: light-dark(#cdcdd2, #3c3c42); }
+
+  .opt :global(.x-nest) { width: 180px; height: 120px; padding: 12px; border-radius: 28px; background: var(--text-primary); display: flex; }
+  .opt :global(.x-nest span) { flex: 1; border-radius: 16px; background: var(--bg-page); }
+  .opt :global(.x-nest--same span) { border-radius: 28px; }
+
+  .opt :global(.x-nums) { width: 200px; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+  .opt :global(.x-nums li) { display: flex; justify-content: space-between; }
+  .opt :global(.x-nums i) { font-style: normal; color: var(--text-secondary); }
+  .opt :global(.x-nums b) { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .opt :global(.x-nums--left li) { justify-content: flex-start; gap: 0; }
+  .opt :global(.x-nums--left i) { width: 80px; }
+  .opt :global(.x-nums--left b) { font-variant-numeric: proportional-nums; }
+
+  @media (max-width: 768px) {
+    .eye { padding-top: 80px; }
+    .section-title { font-size: 26px; }
+    .board { padding: 20px 16px 28px; }
+    .round__q { font-size: 22px; }
+    .pair { flex-direction: column; }
+    .opt { min-height: 180px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .opt { transition: none; } }
+</style>

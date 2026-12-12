@@ -160,7 +160,7 @@ const dates = (p: (typeof places)[number]) => (p.start ? (p.start === p.end ? p.
   }
   .tip :global(span) { color: color-mix(in srgb, var(--text-on-primary) 65%, transparent); }
   .tip.is-on { opacity: 1; }
-  .zoom { position: absolute; left: 12px; bottom: 12px; z-index: 2; display: flex; flex-direction: column; background: light-dark(var(--bg-surface), var(--bg-muted)); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .zoom { position: absolute; left: 12px; bottom: 12px; z-index: 2; display: flex; flex-direction: column; background: light-dark(var(--bg-surface), var(--bg-muted)); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 10px; box-shadow: 0 1px 4px light-dark(rgba(0,0,0,.12), transparent); }
   .zoom button { width: 32px; height: 32px; border: 0; background: none; color: inherit; font-size: 18px; cursor: pointer; }
   .zoom button + button { border-top: 1px solid var(--border-subtle); }
   .hint { position: absolute; right: 14px; bottom: 16px; pointer-events: none; font-size: 12px; color: var(--text-muted); }

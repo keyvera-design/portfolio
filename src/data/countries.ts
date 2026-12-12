@@ -6,21 +6,67 @@ type Ring = [number, number][]; // [lat, lng]
 const outlines = shapes as unknown as Record<string, Ring[]>;
 const PHI = 0.6180339887498949;
 
-const inRing = (lat: number, lng: number, ring: Ring) => {
-  let ok = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [ai, bi] = ring[i], [aj, bj] = ring[j];
-    if (bi > lng !== bj > lng && lat < ((aj - ai) * (lng - bi)) / (bj - bi) + ai) ok = !ok;
-  }
-  return ok;
-};
-
 function bounds(country: string, mainOnly = false) {
   const rings = outlines[country] ?? [];
   // for fitting the camera use the main landmass only (Spain without the Canaries, etc.)
-  const pts = mainOnly ? rings.reduce((a, r) => (r.length > a.length ? r : a), [] as Ring) : rings.flat();
-  const lats = pts.map((p) => p[0]), lngs = pts.map((p) => p[1]);
-  return { s: Math.min(...lats), n: Math.max(...lats), w: Math.min(...lngs), e: Math.max(...lngs) };
+  const use = mainOnly ? [rings.reduce((a, r) => (r.length > a.length ? r : a), [] as Ring)] : rings;
+  // plain loops: spreading tens of thousands of points into Math.min can overflow the stack
+  let s = Infinity, n = -Infinity, w = Infinity, e = -Infinity;
+  for (const r of use) for (const [lat, lng] of r) {
+    if (lat < s) s = lat; if (lat > n) n = lat;
+    if (lng < w) w = lng; if (lng > e) e = lng;
+  }
+  return { s, n, w, e };
+}
+
+/**
+ * Point-in-country index: every outline edge filed under the longitude bins it spans. A point only
+ * casts its ray (towards the north) against the edges in its own bin, instead of every edge of every
+ * ring, which made big or scattered countries (Australia, New Zealand) take seconds to minutes.
+ */
+const BIN = 0.25; // degrees of longitude per bin
+const BINS = Math.round(360 / BIN);
+type Index = { bins: Map<number, number[]>; edges: Float64Array; ringOf: Uint32Array; rings: number };
+const indexes = new Map<string, Index>();
+function indexFor(country: string): Index {
+  let ix = indexes.get(country);
+  if (ix) return ix;
+  const rings = outlines[country] ?? [];
+  const list: number[] = [], ringIds: number[] = [];
+  rings.forEach((ring, r) => {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [ai, bi] = ring[i], [aj, bj] = ring[j];
+      if (bi === bj) continue; // never straddles a longitude
+      list.push(ai, bi, aj, bj);
+      ringIds.push(r);
+    }
+  });
+  const edges = new Float64Array(list), ringOf = new Uint32Array(ringIds), bins = new Map<number, number[]>();
+  for (let e = 0; e < ringOf.length; e++) {
+    const lo = Math.min(edges[4 * e + 1], edges[4 * e + 3]), hi = Math.max(edges[4 * e + 1], edges[4 * e + 3]);
+    const b0 = Math.floor((lo + 180) / BIN), b1 = Math.min(BINS - 1, Math.floor((hi + 180) / BIN));
+    for (let bin = b0; bin <= b1; bin++) {
+      let arr = bins.get(bin);
+      if (!arr) bins.set(bin, (arr = []));
+      arr.push(e);
+    }
+  }
+  ix = { bins, edges, ringOf, rings: rings.length };
+  indexes.set(country, ix);
+  return ix;
+}
+
+/** Same rule as before: inside if inside any one ring (even-odd per ring). */
+function inCountry(lat: number, lng: number, ix: Index, parity: Uint8Array) {
+  const list = ix.bins.get(Math.min(BINS - 1, Math.floor((lng + 180) / BIN)));
+  if (!list) return false;
+  parity.fill(0);
+  const E = ix.edges;
+  for (const e of list) {
+    const ai = E[4 * e], bi = E[4 * e + 1], aj = E[4 * e + 2], bj = E[4 * e + 3];
+    if (bi > lng !== bj > lng && lat < ((aj - ai) * (lng - bi)) / (bj - bi) + ai) parity[ix.ringOf[e]] ^= 1;
+  }
+  return parity.includes(1);
 }
 
 /**
@@ -29,9 +75,10 @@ function bounds(country: string, mainOnly = false) {
  * of these points recolours exactly those dots.
  */
 export function latticeDots(country: string, samples: number): [number, number][] {
-  const rings = outlines[country];
-  if (!rings) return [];
+  if (!outlines[country]) return [];
   const b = bounds(country);
+  const ix = indexFor(country);
+  const parity = new Uint8Array(ix.rings);
   const k0 = Math.floor(((1 - Math.sin((b.n * Math.PI) / 180)) * samples) / 2);
   const k1 = Math.ceil(((1 - Math.sin((b.s * Math.PI) / 180)) * samples) / 2);
   const out: [number, number][] = [];
@@ -40,7 +87,7 @@ export function latticeDots(country: string, samples: number): [number, number][
     if (lng <= -180) lng += 360;
     if (lng < b.w || lng > b.e) continue;
     const lat = (Math.asin(1 - (2 * k) / samples) * 180) / Math.PI;
-    if (rings.some((r) => inRing(lat, lng, r))) out.push([lat, lng]);
+    if (inCountry(lat, lng, ix, parity)) out.push([lat, lng]);
   }
   return out;
 }

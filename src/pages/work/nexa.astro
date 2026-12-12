@@ -168,7 +168,7 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
   .hero__screen { position: relative; min-height: 100%; -webkit-mask-image: linear-gradient(#000 70%, transparent 98%); mask-image: linear-gradient(#000 70%, transparent 98%); }
   .hero__screen :global(img) {
     position: absolute; left: 0; top: 72px; width: 1024px; max-width: none; height: auto;
-    border-radius: 20px; box-shadow: 0 0 0 1px var(--border-subtle);
+    border-radius: 20px; box-shadow: 0 0 0 1px light-dark(var(--border-subtle), transparent);
   }
   .hero--screen { overflow: clip; overflow-clip-margin: 0; margin-right: calc(-1 * var(--gutter)); }
 
