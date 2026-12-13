@@ -10,7 +10,8 @@ import kpi from '../../assets/work/nexa/kpi.png';
 import insight from '../../assets/work/nexa/insight.png';
 import grid from '../../assets/work/nexa/grid.png';
 import tokens from '../../assets/work/nexa/tokens.png';
-import styledrop from '../../assets/work/styledrop.png';
+import sdNextHome from '../../assets/work/case/sd-home.png';
+import sdNextFeed from '../../assets/work/case/sd-feed.png';
 import '../../styles/case.css';
 
 const facts = [
@@ -142,8 +143,9 @@ const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
         <p>A fashion app that sells styled capsules instead of single items. MVP shipped in two months</p>
         <span class="next__btn">Read the case <span aria-hidden="true">→</span></span>
       </div>
-      <div class="next__media">
-        <Image src={styledrop} alt="" widths={[600, 1000]} sizes="(max-width: 1000px) 100vw, 600px" />
+      <div class="next__media next__phones">
+        <Image class="back" src={sdNextFeed} alt="" widths={[260, 520]} sizes="260px" />
+        <Image class="front" src={sdNextHome} alt="" widths={[280, 560]} sizes="280px" />
       </div>
     </a>
   </main>

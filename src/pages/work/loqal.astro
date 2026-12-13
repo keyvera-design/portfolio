@@ -18,7 +18,8 @@ import lqSuccess from '../../assets/work/case/lq-success.png';
 import lqOffer from '../../assets/work/case/lq-offer.png';
 import lqPlusPay from '../../assets/work/case/lq-plus-pay.png';
 import lqWelcome from '../../assets/work/case/lq-welcome.png';
-import styledrop from '../../assets/work/styledrop.png';
+import sdNextHome from '../../assets/work/case/sd-home.png';
+import sdNextFeed from '../../assets/work/case/sd-feed.png';
 import '../../styles/case.css';
 
 const facts = [
@@ -183,8 +184,9 @@ const flows = [
         <p>A fashion app that sells styled capsules instead of single items. MVP shipped in two months</p>
         <span class="next__btn">Read the case <span aria-hidden="true">→</span></span>
       </div>
-      <div class="next__media">
-        <Image src={styledrop} alt="" widths={[600, 1000]} sizes="(max-width: 1000px) 100vw, 600px" />
+      <div class="next__media next__phones">
+        <Image class="back" src={sdNextFeed} alt="" widths={[260, 520]} sizes="260px" />
+        <Image class="front" src={sdNextHome} alt="" widths={[280, 560]} sizes="280px" />
       </div>
     </a>
   </main>
