@@ -874,7 +874,7 @@
     const words = q.split(/\s+/).filter(Boolean);
     const hit = (txt) => words.every((w) => txt.toLowerCase().includes(w.replace(/s$/, '')));
     const f = S().srF;
-    let prods = Object.keys(PRODUCTS).filter((k) => { const p = PRODUCTS[k]; return hit(`${p.name} ${p.cat} ${p.v} ${INFO[k] ? INFO[k].desc : ''} ${PLACES[placeOf(k)].name}${q === 'gift' && p.price < 50 ? ' gift' : ''}${p.was ? ' deals offers sale' : ''}`); });
+    let prods = Object.keys(PRODUCTS).filter((k) => { const p = PRODUCTS[k]; return hit(`${p.name} ${p.cat} ${p.v} ${INFO[k] ? INFO[k].desc : ''} ${PLACES[placeOf(k)].name}${/^gifts?$/.test(q) && p.price < 50 ? ' gift' : ''}${p.was ? ' deals offers sale' : ''}`); });
     let stores = ORDER.filter((id) => { const p = PLACES[id]; return hit(`${p.name} ${p.type} ${p.cat} ${p.badge || ''} ${p.about || ''}`) || prods.some((k) => placeOf(k) === id); });
     if (f.fast) stores = stores.filter((id) => { const m = PLACES[id].when.match(/\d+/g); return m && +m[m.length - 1] <= 30; });
     if (f.top) stores = stores.filter((id) => PLACES[id].rate >= 4.8);
@@ -1372,6 +1372,8 @@
   });
 
   /* ---------- flows (side panel + #hash) ---------- */
+  // ?dark draws the app in its dark theme (only Home is drawn for it, for the case study)
+  if (/[?&]dark\b/.test(location.search)) document.documentElement.classList.add('appdark');
   P.flows = [
     { id: 'checkout', label: 'Cart and checkout', desc: 'Cart grouped by store → one checkout screen → Apple Pay → order placed', start: () => P.reset('cart') },
     { id: 'pickup', label: 'Pick up instead', desc: 'Free pick-up from the store or a delivery point on the map', start: () => { P.reset('cart'); P.set({ dmode: 'pickup', pmode: 'point' }); P.go('checkout'); } },

@@ -1300,3 +1300,28 @@
 .hph-t b{display:block;font-size:20px;line-height:1.15;font-weight:800;letter-spacing:-.4px;text-transform:uppercase;margin:8px 0 12px}
 .hph-b{display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:16px;background:var(--acc);color:#fff;font-size:13px;font-weight:600}
 .h-photo:active{transform:scale(.985)}
+
+/* Dark theme (?dark), drawn for Home so the case study can show light and dark side by side.
+   iOS dark grouped colours: black page, #1c1c1e cards, #2c2c2e fills. */
+.appdark .screen-area{--acc:#ff6a4d;--acc-ink:#ff7a5c;--acc-soft:#3a201a;--ink:#f2f2f3;--mute:#a1a1aa;--faint:#6e6e76;--line:#2c2c2e;--bg:#1c1c1e;background:#000;color:var(--ink)}
+.appdark .statusbar{color:#fff}
+.appdark .view,.appdark .h2,.appdark .h-top,.appdark .top,.appdark .nav{background:#000}
+.appdark .tabbar{background:rgba(18,18,20,.94);border-top-color:#232326}
+.appdark .h-search{background:#1c1c1e;color:#8e8e93}
+.appdark .hg{color:var(--ink)}
+.appdark .hg-t{background:#1c1c1e}
+.appdark .hg-off .hg-t{background:#3a201a}
+.appdark .hg-t em{box-shadow:0 0 0 2px #000}
+.appdark .hg-t em:not(.n){background:#f2f2f3;color:#111113}
+.appdark .hg-more i{background:#48484d}
+.appdark .h-photo{box-shadow:0 0 0 1px #232326}
+.appdark .h-sec button{background:#1c1c1e;color:var(--ink)}
+.appdark .ag{background:#1c1c1e}
+.appdark .ag-f button{background:#2c2c2e;color:var(--ink)}
+.appdark .h-ring{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.appdark .h-meta .st{fill:var(--ink)}
+.appdark .h-ava{box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.appdark .home-ind{background:#fff}
+/* a closed sheet slid 110% of its own height, so a short empty one still peeked 3px above the bottom edge
+   (invisible on white, a white strip in the dark theme): push it past the 8px gap as well */
+.sheet-layer:not(.open) .sheet{transform:translateY(calc(100% + 16px))}

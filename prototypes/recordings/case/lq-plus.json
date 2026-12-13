@@ -1,28 +1,34 @@
 {
- "url": "http://localhost:4400/loqal/?embed#plus",
+ "url": "http://localhost:4400/loqal-next/?embed#browse",
  "steps": [
   [
    "wait",
-   1400
+   1600
+  ],
+  [
+   "tap",
+   "[data-act=openPlus][data-arg=home]",
+   1700
   ],
   [
    "tap",
    "[data-act=plan][data-arg=yearly]",
-   1200
+   1000
   ],
   [
    "tap",
-   "[data-act=pay][data-arg=plus]",
-   1400
+   "[data-act=startTrial]",
+   2200
   ],
   [
    "tap",
-   "[data-act=confirmPay]",
-   1500
+   ".sheet [data-act=confirmPay]",
+   3400
   ],
   [
-   "wait",
-   3600
+   "tap",
+   "[data-act=plusOk]",
+   2600
   ]
  ],
  "w": 1000,

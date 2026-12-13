@@ -1,5 +1,6 @@
 ---
-// LOQAL case study. Content from Figma "Case study / LOQAL — Desktop", layout after plasma.org.
+// LOQAL case study, rebuilt on the improved prototype (prototypes/loqal-next, served at /proto/loqal).
+// Layout after plasma.org; media after ssemenov.com (one-phone video next to three stills).
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
@@ -7,17 +8,24 @@ import Footer from '../../components/Footer.astro';
 import CaseReveal from '../../components/CaseReveal.astro';
 import CaseMedia from '../../components/CaseMedia.astro';
 import CaseProto from '../../components/CaseProto.astro';
-import phoneFront from '../../assets/work/case/lq-home.png';
-import phoneBack from '../../assets/work/case/lq-offer.png';
+import CaseTheme from '../../components/CaseTheme.astro';
+import lqHome from '../../assets/work/case/lqn-home.png';
+import lqHomeDark from '../../assets/work/case/lqn-home-dark.png';
+import lqSearch from '../../assets/work/case/lqn-search.png';
+import lqItem from '../../assets/work/case/lqn-item.png';
+import lqCart from '../../assets/work/case/lqn-cart.png';
+import lqCheckout from '../../assets/work/case/lqn-checkout.png';
+import lqApplePay from '../../assets/work/case/lqn-applepay.png';
+import lqPlaced from '../../assets/work/case/lqn-placed.png';
+import lqOffer from '../../assets/work/case/lqn-offer.png';
+import lqPlusPay from '../../assets/work/case/lqn-plus-pay.png';
+import lqWelcome from '../../assets/work/case/lqn-welcome.png';
+import lqWish from '../../assets/work/case/lqn-wish.png';
+import lqTrack from '../../assets/work/case/lqn-track.png';
+import lqProfile from '../../assets/work/case/lqn-profile.png';
 import lbCart from '../../assets/work/case/lb-cart.png';
 import lbCheckout from '../../assets/work/case/lb-checkout.png';
 import lbDelivery from '../../assets/work/case/lb-delivery.png';
-import lqDelivery from '../../assets/work/case/lq-delivery.png';
-import lqPay from '../../assets/work/case/lq-pay.png';
-import lqSuccess from '../../assets/work/case/lq-success.png';
-import lqOffer from '../../assets/work/case/lq-offer.png';
-import lqPlusPay from '../../assets/work/case/lq-plus-pay.png';
-import lqWelcome from '../../assets/work/case/lq-welcome.png';
 import sdNextHome from '../../assets/work/case/sd-home.png';
 import sdNextFeed from '../../assets/work/case/sd-feed.png';
 import '../../styles/case.css';
@@ -26,7 +34,7 @@ const facts = [
   ['Role', 'Product designer'],
   ['Platform', 'iOS, light and dark'],
   ['Timeline', '2025–2026'],
-  ['Focus', 'Checkout, subscription'],
+  ['Focus', 'Multi-store orders, checkout, LOQAL+'],
 ];
 const benchmarks = [
   ['69–72%', 'Mobile cart abandonment in Israeli e-commerce, vs. a 70% global average'],
@@ -36,18 +44,25 @@ const benchmarks = [
 const hypotheses = [
   ['#1', 'Fast checkout reduces drop-off', 'A minimal-tap flow with Apple Pay and saved cards cuts abandonment at payment.'],
   ['#2', 'Transparency converts', 'A clear delivery window, cost breakdown and arrival estimate reduce uncertainty.'],
-  ['#3', 'Fewer decisions per screen', 'Focused steps keep people moving instead of one dense form.'],
+  ['#3', 'One decision at a time', 'Each choice gets its own labelled block, in the order people make it, instead of one dense form.'],
   ['#4', 'Payment is about hierarchy', 'Apple Pay first, saved cards second, a new card last, matching real behaviour.'],
 ];
+const after = [
+  ['Home', 'Order again', 'Past orders sit on home with their photos and total. One tap puts the same items back in the cart.'],
+  ['Wish list', 'Saved for later, bought together', 'Lists, price drops and low stock, and one button that adds everything to a single order.'],
+  ['Tracking', 'One courier, every stop', 'Live tracking shows the courier collecting from each store on the way to you.'],
+  ['Profile', 'One calm hub', 'Orders, addresses, payment methods and support in one place.'],
+];
 const decisions = [
-  ['Progressive disclosure over one dense screen', 'Each tap opens a bottom sheet focused on a single decision, with the current state always visible.'],
-  ['Subscription next to the fee it removes', 'LOQAL+ appears in the Delivery Options sheet, at the moment friction is felt.'],
+  ['Say “one order” everywhere', 'Search notes how many stores have a match, every item says it joins the order, and the cart opens with one courier collecting from each store.'],
+  ['Checkout read top to bottom', 'Delivery or pick-up, where, when, what each store sends, how to pay. Each block shows its current choice, so nothing hides behind a sheet.'],
+  ['Subscription next to the fee it removes', 'LOQAL+ shows as a saving line in the cart and above Pay, at the moment the $14.90 fee is felt.'],
   ['Trust before benefits', '“Cancel anytime” comes before the list of perks.'],
   ['Payment sorted by frequency', 'Apple Pay first, saved cards second, a new card last. Friction follows how often each path is used.'],
-  ['Yearly framed as monthly', '$130.80 a year reads as a commitment. $10.88 a month reads as a discount, and a -27% badge does the maths.'],
+  ['Yearly framed as monthly', '$130.80 a year reads as a commitment. $10.90 a month reads as a discount, and a -27% badge does the maths.'],
 ];
 const impact = [
-  ['11%', 'Delivery step abandonment, with three focused steps instead of one dense screen'],
+  ['11%', 'Delivery step abandonment, with one clear order of decisions instead of six competing ones'],
   ['9–11%', 'Subscription opt-in in checkout, with the offer next to the $14.90 fee'],
   ['25%', 'Yearly plan share, thanks to monthly-equivalent framing'],
   ['8–12%', 'Checkout completion, from lower cognitive load and a clear payment order'],
@@ -55,14 +70,15 @@ const impact = [
   ['2.4x', 'Lifetime value per subscriber, as one-off orders become routine'],
 ];
 const flows = [
-  { id: 'checkout', label: 'New checkout', desc: 'Cart with selection and a promo code, delivery options, Apple Pay' },
-  { id: 'plus', label: 'LOQAL+ subscription', desc: 'The offer next to the fee, plan choice, payment, welcome' },
-  { id: 'pickup', label: 'Pick up instead', desc: 'Free pick-up from the store or a delivery point on the map' },
-  { id: 'browse', label: 'Browse from home', desc: 'Home, a store, add to cart' },
+  { id: 'browse', label: 'Browse from home', desc: 'Home, a store, an item, add it to the order' },
+  { id: 'search', label: 'Search', desc: 'Suggestions as you type, results grouped by store, filters and sort' },
+  { id: 'checkout', label: 'Cart and checkout', desc: 'One order from two stores, one checkout screen, Apple Pay, order placed' },
+  { id: 'plus', label: 'LOQAL+ subscription', desc: 'The offer, plan choice, payment, welcome' },
+  { id: 'profile', label: 'Profile and orders', desc: 'Orders with Reorder, live tracking, support chat' },
 ];
 ---
 
-<Base title="LOQAL case study — Vera Konovalov" image="loqal" description="Israel’s first local marketplace. A new checkout and subscription flow to cut drop-off before payment">
+<Base title="LOQAL case study — Vera Konovalov" image="loqal" description="Israel’s first platform where one order can hold items from different local stores: one cart, one checkout, one courier">
   <Nav active="work" />
   <main class="case container" style="--case-accent: light-dark(#e2553a, #ff7a5c)">
     <a href="/" class="back"><span aria-hidden="true">←</span> All work</a>
@@ -70,21 +86,36 @@ const flows = [
     <header class="hero">
       <div class="hero__txt">
         <h1 class="serif">LOQAL</h1>
-        <p class="hero__sub">Designing an end-to-end marketplace for Israeli buyers and independent local sellers, in a market where nothing like it existed before</p>
+        <p class="hero__sub">Israel’s first platform where one order can hold items from different local stores: one cart, one checkout, one courier</p>
         <dl class="facts">
           {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
         <a href="#story" class="hero__btn">Read the case <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero__phones">
-        <Image class="back" src={phoneBack} alt="The LOQAL+ offer: zero delivery fees, cancel anytime, monthly or yearly plan" widths={[300, 600]} sizes="300px" loading="eager" />
-        <Image class="front" src={phoneFront} alt="LOQAL home: greeting, search, the $0 delivery fees banner, categories and featured stores" widths={[330, 660]} sizes="330px" loading="eager" />
+        <Image class="back" src={lqCart} alt="The cart: one courier collects from two stores, the steps to your door, pick-up and delivery" widths={[300, 600]} sizes="300px" loading="eager" />
+        <Image class="front" src={lqHome} alt="LOQAL home: the address, search, category tiles, the LOQAL+ banner and Order again" widths={[330, 660]} sizes="330px" loading="eager" />
       </div>
     </header>
 
     <section class="chapter" id="story" data-reveal>
+      <h2 class="serif">One order, <em>many</em> stores</h2>
+      <p>Local shops each sell a little. LOQAL lets people fill one cart from several of them and get it all in one delivery, something no Israeli marketplace offered. The app keeps saying so: search shows which stores have a match, every item says it joins the same order, and the cart opens with one courier collecting from each store</p>
+      <CaseMedia
+        video="lq-shop"
+        videoLabel="Search for gifts, add a honey jar, a notebook and a perfume from three stores, open the cart: one courier collects from all three"
+        phones={[
+          { src: lqSearch, alt: 'Search results for gifts, grouped by store, with a View cart bar for two stores' },
+          { src: lqItem, alt: 'The kettle’s item page, with a line that it joins the order from Cafe Levinsky and Rothschild Books' },
+          { src: lqCart, alt: 'The cart: estimated arrival, one courier collecting from two stores, pick-up and delivery' },
+        ]}
+        caption="Search across stores, an item that joins the order, one cart"
+      />
+    </section>
+
+    <section class="chapter" data-reveal>
       <h2 class="serif">Checkout had <em>two jobs</em></h2>
-      <p>Get people through a multi-vendor delivery flow without dropping off, and introduce LOQAL+, the subscription that funds “$0 delivery fees”, without it feeling like a paywall</p>
+      <p>Get people through a multi-store delivery flow without dropping off, and introduce LOQAL+, the subscription that funds “$0 delivery fees”, without it feeling like a paywall</p>
       <div class="panel">
         <div class="panel__grid">
           {benchmarks.map(([n, t]) => <div class="stat"><b>{n}</b><span>{t}</span></div>)}
@@ -119,30 +150,30 @@ const flows = [
     <p class="statement serif" data-reveal>Show LOQAL+ at the moment the cost <em>becomes real</em>, not before</p>
 
     <section class="chapter" data-reveal>
-      <h2 class="serif">One decision <em>per step</em></h2>
-      <p>Three entry points with inline summaries replaced one scroll-heavy screen. Each opens a bottom sheet focused on one decision, a pattern Israeli users already trust from Wolt and Bolt. Payment leads with Apple Pay, so most people confirm with Face ID in a single tap</p>
+      <h2 class="serif">Decisions in the order <em>people make them</em></h2>
+      <p>The new checkout reads top to bottom: delivery or pick-up, where, when (together, or as each store is ready), what each store sends, how to pay. Every block shows its current choice. Apple Pay leads, so most people confirm with Face ID in a single tap, and the order-placed screen shows each store packing</p>
       <CaseMedia
         reverse
         video="lq-new"
-        videoLabel="The new checkout: pick items, choose delivery per store, confirm and pay with Apple Pay"
+        videoLabel="From the cart to checkout, pay with Apple Pay, confirm with the side button, order placed"
         phones={[
-          { src: lqDelivery, alt: 'Delivery options sheet: separately per store, together, or free pick-up' },
-          { src: lqPay, alt: 'Payment method sheet: Apple Pay first, the saved card second, a new card last' },
-          { src: lqSuccess, alt: 'Payment successful with the order details' },
+          { src: lqCheckout, alt: 'Checkout: delivery or pick-up, the address on a map, together or as ready, and the order per store' },
+          { src: lqApplePay, alt: 'The Apple Pay sheet over the checkout' },
+          { src: lqPlaced, alt: 'Order placed: the stores are packing, each with its items and arrival' },
         ]}
-        caption="New checkout: delivery options, payment, confirmation"
+        caption="New checkout: one screen, Apple Pay, order placed"
       />
     </section>
 
     <section class="chapter" data-reveal>
       <h2 class="serif">The subscription as <em>an answer</em></h2>
-      <p>The banner moved into the Delivery Options sheet, next to the fee it removes. The offer leads with “Cancel anytime” and “Try a month on us”, because where auto-renewal is culturally suspect, the cancel mechanic is the offer</p>
+      <p>LOQAL+ now shows up where the fee does: a saving line in the cart and above Pay, and a banner on home. The offer leads with “Cancel anytime” and “Try a month on us”, because where auto-renewal is culturally suspect, the cancel mechanic is the offer</p>
       <CaseMedia
         video="lq-plus"
-        videoLabel="LOQAL+: choose the yearly plan, pay with Apple Pay and land on the welcome screen"
+        videoLabel="From the home banner: choose the yearly plan, start the free trial with Apple Pay, confirm, welcome to LOQAL+"
         phones={[
           { src: lqOffer, alt: 'The LOQAL+ offer: zero delivery fees, cancel anytime, monthly or yearly plan' },
-          { src: lqPlusPay, alt: 'The payment method sheet for the subscription' },
+          { src: lqPlusPay, alt: 'The payment method sheet for the free trial' },
           { src: lqWelcome, alt: 'Welcome to LOQAL+' },
         ]}
         caption="LOQAL+: offer, payment, welcome"
@@ -150,8 +181,34 @@ const flows = [
     </section>
 
     <section class="chapter" data-reveal>
+      <h2 class="serif">Built for the <em>next</em> order</h2>
+      <div class="tiles">
+        {after.map(([k, t, d]) => <div class="tile"><span>{k}</span><div><b>{t}</b><p>{d}</p></div></div>)}
+      </div>
+      <CaseMedia
+        phones={[
+          { src: lqWish, alt: 'The wish list with price drops, low stock and Add all to cart' },
+          { src: lqTrack, alt: 'Live tracking: the courier has collected from two stores and arrives in 18 minutes' },
+          { src: lqProfile, alt: 'Profile with the order on its way, LOQAL+ and account settings' },
+        ]}
+        caption="Wish list, live tracking, profile"
+      />
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">Light and <em>dark</em></h2>
+      <p>LOQAL follows the phone’s appearance setting. In dark mode the photos and the coral accent stay, and cards move onto the iOS dark greys. Drag across the phone to compare</p>
+      <CaseTheme
+        light={lqHome}
+        dark={lqHomeDark}
+        alt="LOQAL home in the light theme, with the dark theme revealed past a divider you can drag"
+        caption="Home in the light and dark theme"
+      />
+    </section>
+
+    <section class="chapter" data-reveal>
       <h2 class="serif">Try the <em>prototype</em></h2>
-      <p>Every screen is clickable. Pick a flow and tap through it the way a buyer would</p>
+      <p>Every screen is clickable. Pick a place to start and tap through it the way a buyer would</p>
       <CaseProto app="loqal" flows={flows} />
     </section>
 

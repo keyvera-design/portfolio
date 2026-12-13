@@ -1,0 +1,58 @@
+{
+ "url": "http://localhost:4400/loqal-next/?embed#browse",
+ "steps": [
+  [
+   "js",
+   "P.state.cart = []; P.set({})",
+   600
+  ],
+  [
+   "wait",
+   900
+  ],
+  [
+   "tap",
+   "[data-act=openSearch]",
+   800
+  ],
+  [
+   "type",
+   "gift",
+   600
+  ],
+  [
+   "tap",
+   ".ta-row[data-act=srGo]",
+   1500
+  ],
+  [
+   "tap",
+   "[data-act=srAdd][data-arg=honey]",
+   900
+  ],
+  [
+   "tap",
+   "[data-act=srAdd][data-arg=notes]",
+   900
+  ],
+  [
+   "tap",
+   "[data-act=srAdd][data-arg=parfume]",
+   1300
+  ],
+  [
+   "tap",
+   ".sr-cart",
+   1800
+  ],
+  [
+   "wait",
+   2400
+  ]
+ ],
+ "w": 1000,
+ "h": 1250,
+ "scale": 0.95,
+ "bg": "#ffffff",
+ "out": "case/lq-shop"
+}

@@ -5,6 +5,9 @@ import fs from 'node:fs';
 const OUT = '../../src/assets/work/case';
 fs.mkdirSync(OUT, { recursive: true });
 const sd = 'http://localhost:4400/styledrop-feed/index.html?embed', lq = 'http://localhost:4400/loqal/?embed', lb = 'http://localhost:4400/loqal-before/?embed';
+// the LOQAL case now shows the improved prototype (loqal-next); lq-* and lb-* stay for the previous checkout
+const lqn = 'http://localhost:4400/loqal-next/?embed';
+const gifts = [['js', 'P.actions.openSearch()'], ['js', "P.actions.srGo('gifts')"]];
 // StyleDrop comes from the newer single-file prototype: its phone is .phone, with a 9px bezel drawn as a shadow
 const add = (i, size) => [['tap', `.look[data-i='0'] .thumb[data-item='${i}']`], ...(size ? [['tap', `#sheetBody .size:nth-child(${size})`]] : []), ['tap', '#add'], ['tap', '#keep']];
 const S = {
@@ -28,6 +31,20 @@ const S = {
   'lb-checkout': [lb + '#checkout', [['tap', '[data-go=checkout]']]],
   'lb-delivery': [lb + '#checkout', [['tap', '[data-go=checkout]'], ['tap', '[data-sheet=delivery]']]],
   'lq-cart': [lq + '#checkout', []],
+  'lqn-home': [lqn + '#browse', []],
+  'lqn-home-dark': [lqn + '&dark#browse', []],
+  'lqn-search': [lqn + '#browse', [['js', 'P.state.cart = []; P.set({})'], ...gifts, ['tap', '[data-act=srAdd][data-arg=honey]'], ['tap', '[data-act=srAdd][data-arg=notes]']]],
+  'lqn-item': [lqn + '#item', [['wait', 900]]],
+  'lqn-cart': [lqn + '#checkout', []],
+  'lqn-checkout': [lqn + '#checkout', [['tap', '[data-act=checkout]']]],
+  'lqn-applepay': [lqn + '#checkout', [['tap', '[data-act=checkout]'], ['js', "document.querySelector('[data-screen=checkout] .scroll').scrollTop = 400"], ['tap', '[data-act=confirmPay]']]],
+  'lqn-placed': [lqn + '#checkout', [['tap', '[data-act=checkout]'], ['tap', '[data-act=confirmPay]'], ['tap', '[data-act=sideButton]'], ['wait', 3500]]],
+  'lqn-offer': [lqn + '#plus', [['tap', '[data-act=plan][data-arg=yearly]']]],
+  'lqn-plus-pay': [lqn + '#plus', [['tap', '[data-act=plan][data-arg=yearly]'], ['tap', '[data-act=startTrial]']]],
+  'lqn-welcome': [lqn + '#plus', [['tap', '[data-act=plan][data-arg=yearly]'], ['tap', '[data-act=startTrial]'], ['tap', '.sheet [data-act=confirmPay]'], ['wait', 3400], ['tap', '[data-act=plusOk]'], ['wait', 1200]]],
+  'lqn-wish': [lqn + '#browse', [['js', "P.go('wish')"]]],
+  'lqn-track': [lqn + '#browse', [['js', "P.actions.track('TXN-788410071')"], ['wait', 1200]]],
+  'lqn-profile': [lqn + '#profile', []],
   'lq-delivery': [lq + '#checkout', [['tap', '[data-act=checkout]'], ['tap', '[data-sheet=delivery]']]],
   'lq-pay': [lq + '#checkout', [['tap', '[data-act=checkout]'], ['tap', '[data-go=confirm]'], ['tap', '[data-act=confirmPay]']]],
   'lq-success': [lq + '#checkout', [['tap', '[data-act=checkout]'], ['tap', '[data-go=confirm]'], ['tap', '[data-act=confirmPay]'], ['tap', '[data-act=sideButton]'], ['wait', 3500]]],
