@@ -1325,3 +1325,15 @@
 /* a closed sheet slid 110% of its own height, so a short empty one still peeked 3px above the bottom edge
    (invisible on white, a white strip in the dark theme): push it past the 8px gap as well */
 .sheet-layer:not(.open) .sheet{transform:translateY(calc(100% + 16px))}
+
+/* category screen: opened from the Home tiles */
+.ct-hero{display:flex;align-items:center;gap:14px;margin:6px 14px 0;padding:14px;border-radius:18px;background:#f6f3ef}
+.ct-hero img{width:64px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.12))}
+.ct-hero b{display:block;font-size:17px;font-weight:600}
+.ct-hero small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.ct-prods{display:flex;gap:10px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.ct-prods::-webkit-scrollbar{display:none}
+.ct-one{display:flex;align-items:center;gap:8px;margin:12px 14px 130px;padding:12px 14px;border-radius:14px;background:var(--acc-soft);font-size:13px;color:var(--ink)}
+.ct-one .ic{color:var(--acc-ink)}
+[data-screen=category] .h-filters{padding-top:0}
+.appdark .ct-hero{background:#1c1c1e}

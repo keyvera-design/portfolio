@@ -207,7 +207,7 @@
       <div class="h-grid">${[['offers', 'Offers'], ...CATS.filter(([c]) => c !== 'All').map(([c]) => [c, c]), ['more', 'All stores']].map(([k, t]) => {
         const badge = { Food: ['15 min', ''], Tech: ['New', 'n'], offers: ['-58%', 'n'] }[k];
         const art = k === 'offers' ? '<span class="hg-pct">%</span>' : k === 'more' ? '<span class="hg-more"><i></i><i></i><i></i><i></i></span>' : `<img src="img/3d/${k.toLowerCase()}.png" alt="">`;
-        const act = k === 'offers' ? 'data-act="openDeals"' : k === 'more' ? 'data-go="featured"' : `data-act="cat" data-arg="${k}" aria-pressed="${s.cat === k}"`;
+        const act = k === 'offers' ? 'data-act="openDeals"' : k === 'more' ? 'data-go="featured"' : `data-act="cat" data-arg="${k}"`;
         return `<button type="button" class="hg ${k === 'offers' ? 'hg-off' : ''}" ${act}><span class="hg-t">${art}${badge ? `<em class="${badge[1]}">${badge[0]}</em>` : ''}</span>${t}</button>`;
       }).join('')}</div>
       ${s.plus
@@ -245,6 +245,24 @@
   });
   P.screens.featured = listScreen('Stores near you', [...ORDER].sort((a, b) => PLACES[a].km - PLACES[b].km));
   P.screens.trending = listScreen('Popular this week', [...ORDER].sort((a, b) => PLACES[b].rate - PLACES[a].rate));
+
+  const CAT_NOTE = { Food: 'Coffee, honey and fresh bakes from cafes near you', Home: 'Kitchen, decor and ceramics', Books: 'New and used books, notebooks', Tech: 'Gadgets, accessories and repairs', Sport: 'Running, gym and outdoor gear', Cars: 'Parts, care and accessories' };
+  P.screens.category = {
+    render: (s) => {
+      const c = s.catView || 'Food';
+      const ids = [...ORDER].filter((id) => PLACES[id].cat === c).sort((a, b) => PLACES[a].km - PLACES[b].km);
+      const list = ids.filter(passes);
+      const prods = Object.keys(PRODUCTS).filter((k) => ids.includes(placeOf(k)));
+      return `${nav(c)}<div class="scroll h2">
+      <div class="ct-hero"><img src="img/3d/${c.toLowerCase()}.png" alt=""><div><b>${ids.length} store${ids.length > 1 ? 's' : ''} near you</b><small>${CAT_NOTE[c] || ''}</small></div></div>
+      ${prods.length ? `<div class="h-sec"><h3>Popular in ${c}</h3></div><div class="ct-prods">${prods.map((k) => prodCard(k, true)).join('')}</div>` : ''}
+      <div class="h-sec"><h3>Stores<span>${list.length}</span></h3></div>
+      <div class="h-filters">${FILTERS.map(([k, l]) => `<button type="button" class="h-filter" data-act="lf" data-arg="${k}" aria-pressed="${!!(s.lf || {})[k]}">${l}</button>`).join('')}</div>
+      <div class="h-rows">${list.length ? list.map(rowCard).join('') : '<p class="nocat">No stores match these filters.</p>'}</div>
+      <p class="ct-one">${ic('bag', 'sm')}<span>Mix ${c.toLowerCase()} with anything from other stores: it all comes in one order</span></p>
+    </div>${S().cart.length ? cartBar(s) : ''}${tabbar('home')}`;
+    },
+  };
 
   const STORE_PRODUCTS = { cafe: ['coffee', 'honey', 'italy'], books: ['notes', 'flesh'] };
   const productsOf = (id) => STORE_PRODUCTS[id] || STORE_ITEMS;
@@ -1075,7 +1093,7 @@
   /* ---------- actions ---------- */
   const A = P.actions;
   A.soon = (what) => P.toast(`${what} isn't part of this prototype`);
-  A.cat = (c) => P.set({ cat: S().cat === c ? 'All' : c });
+  A.cat = (c) => { P.set({ catView: c, lf: {} }); P.go('category'); };
   A.openStore = (id) => { P.set({ storeId: id, storeTab: 'Products', chip: 'All' }); P.go('store'); };
   A.chip = (c) => P.set({ chip: c });
   A.storeTab = (t) => P.set({ storeTab: t });
