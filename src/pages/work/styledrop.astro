@@ -5,22 +5,20 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import CaseReveal from '../../components/CaseReveal.astro';
-import phoneFront from '../../assets/work/styledrop/phone-front.png';
-import phoneBack from '../../assets/work/styledrop/phone-back.png';
 import CaseMedia from '../../components/CaseMedia.astro';
 import CaseProto from '../../components/CaseProto.astro';
 import sdOffer from '../../assets/work/case/sd-offer.png';
 import sdQuiz from '../../assets/work/case/sd-quiz.png';
 import sdHome from '../../assets/work/case/sd-home.png';
 import sdFeed from '../../assets/work/case/sd-feed.png';
-import sdLook from '../../assets/work/case/sd-look.png';
-import sdCapsule from '../../assets/work/case/sd-capsule.png';
+import sdItem from '../../assets/work/case/sd-item.png';
+import sdAdded from '../../assets/work/case/sd-added.png';
 import sdStylist from '../../assets/work/case/sd-stylist.png';
 import sdBook from '../../assets/work/case/sd-book.png';
 import sdBooked from '../../assets/work/case/sd-booked.png';
-import sdWish from '../../assets/work/case/sd-wish.png';
+import sdCart from '../../assets/work/case/sd-cart.png';
 import sdCloset from '../../assets/work/case/sd-closet.png';
-import sdMoodboard from '../../assets/work/case/sd-moodboard.png';
+import sdProfile from '../../assets/work/case/sd-profile.png';
 import loqal from '../../assets/work/loqal.png';
 import '../../styles/case.css';
 
@@ -51,11 +49,11 @@ const results = [
   'Wishlist, Closet and Profile drove repeat engagement after checkout',
 ];
 const flows = [
-  { id: 'quiz', label: 'Sign up and style quiz', desc: 'Splash, sign up, your sizes, then four style picks' },
-  { id: 'feed', label: 'Feed to collection', desc: 'Open a look, save it to a collection, pick a size, add to cart' },
-  { id: 'stylist', label: 'Book a stylist', desc: 'Follow Ava Sterling, choose a session, a date and a time' },
-  { id: 'checkout', label: 'Cart and checkout', desc: 'Change quantities, swipe a row, add a card or address, pay' },
-  { id: 'closet', label: 'Wish list and closet', desc: 'Boards, saved pieces and the missing items of a look' },
+  { id: 'home', label: 'Home', desc: 'Capsules by occasion, top stylists to book, subscription plans' },
+  { id: 'feed', label: 'Shoppable video feed', desc: 'Swipe through looks, tap a piece, pick a size, add it to the cart' },
+  { id: 'quiz', label: 'Style quiz', desc: 'Four quick questions, then your style profile' },
+  { id: 'closet', label: 'Closet', desc: 'What you own, your folders and a look to complete' },
+  { id: 'search', label: 'Search', desc: 'Items, stylists and capsules as you type' },
 ];
 ---
 
@@ -74,8 +72,8 @@ const flows = [
         <a href="#story" class="hero__btn">Read the case <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero__phones">
-        <Image class="back" src={phoneBack} alt="The StyleDrop feed with stylists and the inspiration feed" widths={[300, 600]} sizes="300px" loading="eager" />
-        <Image class="front" src={phoneFront} alt="StyleDrop splash screen: a stylist packing a capsule box, with Get started" widths={[330, 660]} sizes="330px" loading="eager" />
+        <Image class="back" src={sdFeed} alt="The video feed: a model walks in a full look, its pieces in a strip below" widths={[300, 600]} sizes="300px" loading="eager" />
+        <Image class="front" src={sdHome} alt="StyleDrop home: capsules recommended by occasion and the top stylists" widths={[330, 660]} sizes="330px" loading="eager" />
       </div>
     </header>
 
@@ -94,13 +92,13 @@ const flows = [
       <p>We designed, built and launched the first version in under two months: onboarding, the style quiz, capsule selection, checkout and delivery tracking. I also created the brand, from visual identity to packaging</p>
       <CaseMedia
         video="sd-quiz"
-        videoLabel="The style quiz: start, pick a look on each of four steps, land on capsules picked for you"
+        videoLabel="The style quiz: start, pick a look on each of four questions, get a style profile"
         phones={[
           { src: sdOffer, alt: 'Discover your personal style: the quiz offer' },
-          { src: sdQuiz, alt: 'A quiz step with four outfits to pick from' },
+          { src: sdQuiz, alt: 'A quiz question with four outfits to pick from' },
           { src: sdHome, alt: 'Home: capsules recommended for you by occasion' },
         ]}
-        caption="Style quiz: offer, a step, the capsules it picks"
+        caption="Style quiz: the offer, a question, the capsules it picks"
       />
     </section>
 
@@ -118,13 +116,13 @@ const flows = [
       <CaseMedia
         reverse
         video="sd-feed"
-        videoLabel="A shopper watches a look, saves it to the Work collection, opens the jeans, picks size Medium and adds them to the cart"
+        videoLabel="A look plays, the shopper opens the jeans, picks a size, adds them to the cart and swipes to the next look"
         phones={[
-          { src: sdFeed, alt: 'The inspiration feed' },
-          { src: sdLook, alt: 'A full-screen look with its items under the video' },
-          { src: sdCapsule, alt: 'A capsule page with its price and items' },
+          { src: sdFeed, alt: 'A full-screen look with its pieces in a strip under the video' },
+          { src: sdItem, alt: 'The jeans in a sheet over the video, with sizes' },
+          { src: sdAdded, alt: 'Added to cart, with the rest of the look to complete it' },
         ]}
-        caption="Watch a look, save it, add a piece to the cart"
+        caption="Watch a look, pick a size, add it to the cart"
       />
     </section>
 
@@ -133,9 +131,9 @@ const flows = [
       <p>As engagement grew, people asked for human guidance, especially for their first capsule. They match with stylists by aesthetic and expertise, then book one-time or ongoing sessions for swaps, refinement or full styling</p>
       <CaseMedia
         video="sd-stylist"
-        videoLabel="Follow a stylist, open Book a session, pick a date and time, confirm"
+        videoLabel="Open Clara Monroe’s profile, book a session, pick a date and a time, confirm"
         phones={[
-          { src: sdStylist, alt: 'Ava Sterling’s stylist profile with her capsules' },
+          { src: sdStylist, alt: 'Clara Monroe’s stylist profile with her rating and sessions' },
           { src: sdBook, alt: 'The booking sheet with a calendar and time slots' },
           { src: sdBooked, alt: 'Booking confirmed' },
         ]}
@@ -150,18 +148,18 @@ const flows = [
       </div>
       <CaseMedia
         phones={[
-          { src: sdWish, alt: 'Wish list with boards, saved capsules and pieces' },
-          { src: sdCloset, alt: 'Your closet with folders' },
-          { src: sdMoodboard, alt: 'A moodboard with the missing items to complete it' },
+          { src: sdCart, alt: 'The cart with two pieces from a look, a discount and the total' },
+          { src: sdCloset, alt: 'Your closet: pieces you own, folders and a look to complete' },
+          { src: sdProfile, alt: 'Your profile with the order on its way and your style' },
         ]}
-        caption="Wish list, closet, moodboard"
+        caption="Cart, closet, profile"
       />
     </section>
 
     <section class="chapter" data-reveal>
       <h2 class="serif">Try the <em>prototype</em></h2>
-      <p>Every screen is clickable. Pick a flow and tap through it the way a shopper would</p>
-      <CaseProto app="styledrop" flows={flows} />
+      <p>All five tabs work. Pick a place to start and tap around the way a shopper would</p>
+      <CaseProto app="styledrop" flows={flows} scheme="light" />
     </section>
 
     <section class="split" data-reveal>

@@ -1,6 +1,9 @@
 #!/bin/sh
 # Copy the shared prototype engine into each app folder (each folder is published on its own).
 cd "$(dirname "$0")"
-for app in loqal loqal-before styledrop; do cp shared/proto.css shared/proto.js "$app/"; done
+for app in loqal loqal-before styledrop; do cp shared/proto.css shared/proto.js shared/device.css "$app/"; done
+cp shared/device.css styledrop-feed/
 # The site serves the two current prototypes at /proto/<app>/ for the case-study embeds.
-for app in loqal styledrop; do rm -rf "../public/proto/$app"; mkdir -p ../public/proto; cp -R "$app" "../public/proto/$app"; done
+# StyleDrop is served from the newer single-file prototype (styledrop-feed); the older one stays for reference.
+mkdir -p ../public/proto
+for pair in loqal:loqal styledrop-feed:styledrop; do src=${pair%%:*}; dst=${pair#*:}; rm -rf "../public/proto/$dst"; cp -R "$src" "../public/proto/$dst"; done

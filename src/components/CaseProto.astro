@@ -4,11 +4,13 @@
 interface Props {
   app: 'styledrop' | 'loqal';
   flows: { id: string; label: string; desc: string }[];
+  /** a prototype drawn in one scheme only (StyleDrop is light-only): keep the frame in it so it stays transparent */
+  scheme?: 'light' | 'dark';
 }
-const { app, flows } = Astro.props;
+const { app, flows, scheme } = Astro.props;
 ---
 
-<div class="proto" data-proto={app}>
+<div class="proto" data-proto={app} data-scheme={scheme}>
   <div class="proto__side">
     <ol class="proto__flows" role="list">
       {flows.map((f, i) => (
@@ -40,7 +42,7 @@ const { app, flows } = Astro.props;
     };
     let flow = btns[0].dataset.flow!;
     const url = () => `/proto/${app}/index.html?embed&theme=${theme()}#${flow}`;
-    const load = () => { frame.style.colorScheme = theme(); frame.src = url(); };
+    const load = () => { frame.style.colorScheme = root.dataset.scheme || theme(); frame.src = url(); };
     let loaded = false;
     new IntersectionObserver(([e], io) => {
       if (!e.isIntersecting) return;

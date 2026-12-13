@@ -3,7 +3,8 @@
 set -e
 cd "$(dirname "$0")/.."
 OUT=../../public/work/case
-for k in sd-quiz sd-feed sd-stylist lq-before lq-new lq-plus; do
+# pass flow names to record only those
+for k in ${@:-sd-quiz sd-feed sd-stylist lq-before lq-new lq-plus}; do
   for t in light dark; do
     bg=$([ $t = light ] && echo '#ffffff' || echo '#1a1a1d')
     suf=$([ $t = light ] && echo '' || echo '-dark')

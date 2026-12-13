@@ -1,44 +1,39 @@
 {
- "url": "http://localhost:4400/styledrop/?embed#feed",
+ "url": "http://localhost:4400/styledrop-feed/index.html?embed#feed",
  "steps": [
   [
    "wait",
-   1200
+   2600
   ],
   [
    "tap",
-   "[data-go=feedLook]",
-   3000
+   ".look[data-i='0'] .thumb[data-item='1']",
+   1300
   ],
   [
    "tap",
-   "[data-act=saveLook]",
-   1700
+   "#sheetBody .size:nth-child(2)",
+   700
   ],
   [
    "tap",
-   ".toast button",
-   1800
+   "#add",
+   1600
   ],
   [
    "tap",
-   "[data-act=toFolder][data-arg=Work]",
-   4000
+   "#keep",
+   900
   ],
   [
-   "tap",
-   ".items button:nth-child(2)",
-   1800
+   "scroll",
+   900,
+   1300,
+   "#reel"
   ],
   [
-   "tap",
-   "[data-act=size][data-arg=MEDIUM]",
-   1100
-  ],
-  [
-   "tap",
-   "[data-act=addItem]",
-   2300
+   "wait",
+   2200
   ]
  ],
  "w": 1000,

@@ -1,44 +1,58 @@
 {
- "url": "http://localhost:4400/styledrop/?embed#stylist",
+ "url": "http://localhost:4400/styledrop-feed/index.html?embed#home",
  "steps": [
   [
    "wait",
-   1400
+   1000
+  ],
+  [
+   "scroll",
+   330,
+   1200
   ],
   [
    "tap",
-   "[data-act=follow]",
-   1300
-  ],
-  [
-   "tap",
-   "[data-sheet=sessions]",
-   1300
-  ],
-  [
-   "tap",
-   "[data-act=pickSession]",
-   1400
-  ],
-  [
-   "tap",
-   "[data-act=date]",
-   900
-  ],
-  [
-   "tap",
-   "[data-act=time]",
-   900
-  ],
-  [
-   "tap",
-   "[data-act=toConfirm]",
+   "#stys .sty:first-child",
    1500
   ],
   [
+   "scroll",
+   300,
+   1000
+  ],
+  [
    "tap",
-   "[data-act=confirmBooking]",
-   2800
+   ".sact [data-book]",
+   1200
+  ],
+  [
+   "tap",
+   "#sheetBody [data-s='1']",
+   1200
+  ],
+  [
+   "tap",
+   "#sheetBody [data-d='15']",
+   700
+  ],
+  [
+   "tap",
+   "#sheetBody [data-t='11:41 AM']",
+   700
+  ],
+  [
+   "tap",
+   "#bkGo",
+   1300
+  ],
+  [
+   "tap",
+   "#bkOk",
+   1300
+  ],
+  [
+   "wait",
+   2200
   ]
  ],
  "w": 1000,

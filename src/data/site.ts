@@ -53,9 +53,11 @@ export interface Project {
   image: ImageMetadata;
   imageAlt: string;
   size: 'wide' | 'half';
-  /** Looped walkthrough recorded from the clickable prototype (in public/). Plays on hover on desktop, autoplays on touch screens. */
-  /** Walkthrough video; `dark` is the same take recorded on the dark card colour. */
-  video?: { src: string; poster: string; dark?: { src: string; poster: string } };
+  /** Walkthrough recorded from the clickable prototype (in public/); `dark` is the same take on the dark colour.
+   *  Plays on hover on desktop and autoplays on touch screens, unless `always`: then it is the card's picture and loops whenever it is on screen. */
+  video?: { src: string; poster: string; dark?: { src: string; poster: string }; always?: boolean };
+  /** Card colour when it differs from the project's --card-<slug> token (e.g. to match a video's background). */
+  cardBg?: string;
   /** Left off the home page until the case can be shared (Lupa: the new app is in beta). */
   hidden?: boolean;
 }
@@ -89,8 +91,11 @@ export const projects: Project[] = [
     image: styledrop,
     imageAlt: 'Two StyleDrop iOS screens: capsule feed and a full-screen look',
     size: 'half',
-    video: { src: '/work/styledrop.mp4', poster: '/work/styledrop-poster.jpg', dark: { src: '/work/styledrop-dark.mp4', poster: '/work/styledrop-dark-poster.jpg' } },
-  },  {
+    // the same feed walkthrough as in the case study, looping as the card's picture
+    video: { src: '/work/case/sd-feed.mp4', poster: '/work/case/sd-feed-poster.jpg', dark: { src: '/work/case/sd-feed-dark.mp4', poster: '/work/case/sd-feed-dark-poster.jpg' }, always: true },
+    cardBg: 'var(--bg-surface)',
+  },
+  {
     slug: 'nexa',
     title: 'Nexa',
     tags: ['Web', 'UI practice'],

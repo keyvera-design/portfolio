@@ -1,0 +1,19 @@
+/* iPhone 16 Pro frame (Black Titanium) around the 390x844 screen: a thin titanium band, a narrow black border,
+   the Action button and volume keys on the left, the side button and Camera Control on the right.
+   Shared by every prototype (sync.sh copies it). The frame box stays 414x868, so fit() and the recordings keep working. */
+.device{position:relative;border-radius:68px;padding:12px;
+  background:linear-gradient(150deg,#77767b 0%,#2e2e32 12%,#4b4b50 30%,#222225 50%,#434348 70%,#28282c 88%,#6a696e 100%);
+  box-shadow:0 0 0 .5px rgba(0,0,0,.6),0 40px 80px -20px rgba(0,0,0,.35)}
+.device::before{content:"";position:absolute;inset:3px;border-radius:65px;background:#030304;
+  box-shadow:0 0 0 .5px rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.05);pointer-events:none}
+.device::after{content:"";position:absolute;inset:0;z-index:3;border-radius:68px;pointer-events:none;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.4),inset 0 -1.5px 1px rgba(0,0,0,.45),inset 1px 0 1px rgba(255,255,255,.15),inset -1px 0 1px rgba(255,255,255,.12)}
+.device>:not(.hw){position:relative;z-index:1}
+.hw{position:absolute;width:4px;border-radius:2px;pointer-events:none}
+.hw.l{left:-3px;border-radius:2px 0 0 2px;background:linear-gradient(90deg,#1b1b1e,#66656a 40%,#3a3a3e 75%,#232326)}
+.hw.r{right:-3px;border-radius:0 2px 2px 0;background:linear-gradient(270deg,#1b1b1e,#66656a 40%,#3a3a3e 75%,#232326)}
+.hw.action{top:152px;height:32px}
+.hw.vol-up{top:214px;height:60px}
+.hw.vol-down{top:288px;height:60px}
+.hw.side{top:238px;height:98px}
+.hw.cam{top:512px;height:58px;width:3px;right:-2px;background:linear-gradient(270deg,#0d0d0f,#2c2c30);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
