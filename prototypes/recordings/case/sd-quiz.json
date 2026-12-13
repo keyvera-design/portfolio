@@ -1,55 +1,58 @@
 {
- "url": "http://localhost:4400/styledrop/?embed#quiz",
+ "url": "http://localhost:4400/styledrop-feed/index.html?embed#quiz",
  "steps": [
   [
-   "js",
-   "P.reset('offer')",
+   "wait",
    1400
   ],
   [
    "tap",
-   "[data-act=quizStart]",
-   1200
-  ],
-  [
-   "tap",
-   "[data-act=answer][data-arg=q-2]",
-   700
-  ],
-  [
-   "tap",
-   "[data-act=quizNext]",
+   "[data-q=start]",
    1100
   ],
   [
    "tap",
-   "[data-act=answer][data-arg=q-7]",
-   700
+   "#qzView [data-o='2']",
+   650
   ],
   [
    "tap",
-   "[data-act=quizNext]",
-   1100
+   "#qzView [data-q=next]",
+   1000
   ],
   [
    "tap",
-   "[data-act=answer][data-arg=c-3]",
-   700
+   "#qzView [data-o='1']",
+   650
   ],
   [
    "tap",
-   "[data-act=quizNext]",
-   1100
+   "#qzView [data-q=next]",
+   1000
   ],
   [
    "tap",
-   "[data-act=answer][data-arg=cap-work]",
-   700
+   "#qzView [data-o='2']",
+   650
   ],
   [
    "tap",
-   "[data-act=quizNext]",
-   2600
+   "#qzView [data-q=next]",
+   1000
+  ],
+  [
+   "tap",
+   "#qzView [data-o='0']",
+   650
+  ],
+  [
+   "tap",
+   "#qzView [data-q=next]",
+   1700
+  ],
+  [
+   "wait",
+   2400
   ]
  ],
  "w": 1000,

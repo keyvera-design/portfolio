@@ -182,6 +182,8 @@
     addEventListener('load', fit);
     new ResizeObserver(fit).observe(document.documentElement);
     addEventListener('hashchange', () => startFlow(location.hash.replace(/^#(embed-)?/, '')));
+    // iPhone 16 Pro hardware buttons on the frame (styled in device.css)
+    document.querySelectorAll('.device').forEach((d) => d.insertAdjacentHTML('beforeend', '<i class="hw l action"></i><i class="hw l vol-up"></i><i class="hw l vol-down"></i><i class="hw r side"></i><i class="hw r cam"></i>'));
     fit();
     P.initState();
     startFlow(location.hash.replace(/^#(embed-)?/, ''));

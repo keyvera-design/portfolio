@@ -9,7 +9,7 @@ const { project } = Astro.props;
 ---
 
 <article class:list={['card', `card--${project.size}`]}>
-  <a href={`/work/${project.slug}`} class="card__media" style={`--card-bg: var(--card-${project.slug})`} aria-label={`${project.title} case study`}>
+  <a href={`/work/${project.slug}`} class="card__media" style={`--card-bg: ${project.cardBg ?? `var(--card-${project.slug})`}`} aria-label={`${project.title} case study`}>
     <Image
       src={project.image}
       alt={project.imageAlt}
@@ -18,7 +18,7 @@ const { project } = Astro.props;
     />
     {project.video && (
       <video
-        class="card__video"
+        class:list={['card__video', { 'card__video--always': project.video.always }]}
         src={project.video.src}
         poster={project.video.poster}
         data-light={JSON.stringify(project.video)}
@@ -47,6 +47,8 @@ const { project } = Astro.props;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const canHover = matchMedia('(hover: hover) and (pointer: fine)');
   const cards = document.querySelectorAll<HTMLElement>('.card__media:has(.card__video)');
+  // a video that is the card's picture loops whenever it is on screen, on every device
+  const always = (v: HTMLVideoElement) => v.classList.contains('card__video--always');
 
   const play = (box: HTMLElement, v: HTMLVideoElement, restart: boolean) => {
     if (reduce.matches) return;
@@ -77,7 +79,7 @@ const { project } = Astro.props;
   cards.forEach((box) => {
     const v = box.querySelector<HTMLVideoElement>('.card__video')!;
     pickTake(v);
-    if (canHover.matches) {
+    if (canHover.matches && !always(v)) {
       // Warm the file up so the first hover starts at once.
       const warm = () => { v.preload = 'auto'; v.load(); };
       if (document.readyState === 'complete') warm();
@@ -128,6 +130,8 @@ const { project } = Astro.props;
     transition: opacity 0.35s ease;
   }
   .card__media.is-playing .card__video { opacity: 1; }
+  /* the video is the picture: shown from the start (its poster until it plays), the still stays underneath */
+  .card__video--always { opacity: 1; }
 
   .card__caption { display: flex; flex-direction: column; gap: 8px; padding-inline: 4px; }
   .card__title {
