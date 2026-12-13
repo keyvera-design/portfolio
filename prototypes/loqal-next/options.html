@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOQAL options: categories and cart header</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#e8583c;--acc-ink:#e2553a;--acc-soft:#fdebe5;--ink:#111113;--mute:#6b6b73;--faint:#a3a3aa;--line:#ececf0;--bg:#f7f7f9;--ok:#2b8a57}
+*{box-sizing:border-box}
+body{margin:0;background:#161618;color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px 20px 80px}
+h1{font-size:24px;font-weight:600;margin:0 0 6px;letter-spacing:-.4px}
+.lead{color:#a3a3aa;font-size:14px;margin:0 0 26px}
+h2{font-size:18px;font-weight:600;margin:34px 0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:22px}
+.opt{width:360px}
+.opt-h{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.opt-h b{width:24px;height:24px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:12px;flex:none}
+.opt-h span{font-size:15px;font-weight:600}
+.opt p{color:#a3a3aa;font-size:12.5px;line-height:1.5;margin:0 0 10px;min-height:38px}
+.ph{background:#fff;color:var(--ink);border-radius:26px;overflow:hidden;font-size:15px;letter-spacing:-.1px}
+img{display:block}
+.srch{margin:14px 14px 0;height:42px;border-radius:21px;background:#f2f2f5;display:flex;align-items:center;padding:0 16px;color:var(--mute);font-size:14px}
+.fade{height:40px;margin:14px 14px 16px;border-radius:14px;background:repeating-linear-gradient(90deg,#fde9e2 0 60%,#fdf2ee 60% 100%);opacity:.7}
+
+/* categories A: floating objects (Uber Eats, Postmates) */
+.ca{display:flex;gap:4px;overflow:hidden;padding:16px 8px 4px}
+.ca div{flex:none;width:64px;display:grid;justify-items:center;gap:4px;font-size:12px;font-weight:500}
+.ca img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
+.ca .on{color:var(--acc-ink);font-weight:600}
+.ca .on img{transform:scale(1.08)}
+.ca .on::after{content:"";width:18px;height:3px;border-radius:2px;background:var(--acc)}
+/* categories B: grid with badges (talabat, Snoonu) */
+.cb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 14px 2px}
+.cb div{position:relative;height:92px;border-radius:16px;background:#f5f2ee;padding:10px 10px 0;overflow:hidden}
+.cb small{font-size:13px;font-weight:600}
+.cb img{position:absolute;right:-6px;bottom:-8px;width:62px;height:62px;object-fit:contain}
+.cb em{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:10px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:2px 6px}
+.cb em.n{background:var(--acc)}
+/* categories C: colour tiles (Careem, Keeta) */
+.cc{display:flex;gap:8px;overflow:hidden;padding:14px 14px 2px}
+.cc div{flex:none;width:96px;height:104px;border-radius:18px;padding:10px;position:relative;overflow:hidden}
+.cc b{font-size:13px;font-weight:600;position:relative}
+.cc small{display:block;font-size:10.5px;opacity:.75;position:relative;margin-top:1px}
+.cc img{position:absolute;right:-4px;bottom:-6px;width:64px;height:64px;object-fit:contain}
+
+/* cart */
+.nav{display:flex;align-items:center;justify-content:center;height:46px;font-weight:600;font-size:16px;border-bottom:1px solid var(--line);position:relative}
+.nav i{position:absolute;left:16px;color:var(--acc);font-style:normal;font-size:20px}
+.grey{background:var(--bg);padding:12px 12px 16px}
+.stub{height:58px;border-radius:14px;background:#fff;margin-top:10px;display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--faint);font-size:12px}
+.stub i{width:30px;height:30px;border-radius:50%;background:#eee;flex:none}
+/* cart A: one sentence (Subway, Chipotle) */
+.ka{background:#fff;border-radius:16px;padding:16px}
+.ka h3{margin:0;font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.3px}
+.ka u{text-decoration:none;color:var(--acc-ink);border-bottom:2px solid #f6c3b5}
+.ka .st{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:var(--mute)}
+.avs{display:flex}.avs img{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-8px}.avs img:first-child{margin-left:0}
+/* cart B: two rows (Starbucks, Crumbl, Walmart) */
+.kb{background:#fff;border-radius:16px;overflow:hidden}
+.kb-r{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.kb-r + .kb-r{border-top:1px solid var(--line)}
+.kb-i{width:34px;height:34px;border-radius:10px;background:var(--acc-soft);color:var(--acc-ink);display:grid;place-items:center;flex:none;font-size:15px}
+.kb-r div{flex:1;min-width:0}
+.kb-r b{display:block;font-size:14px;font-weight:600}
+.kb-r small{font-size:12px;color:var(--mute)}
+.kb-r a{font-size:13px;font-weight:600;color:var(--acc-ink)}
+.kb-eta{color:var(--ok)}
+/* cart C: mini map (Natural AI, Careem, Deliveroo) */
+.kc{background:#fff;border-radius:16px;overflow:hidden}
+.kc-map{position:relative;height:120px;background:#eef0ec}
+.kc-map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);overflow:hidden;background:#fff}
+.pin img{width:100%;height:100%;object-fit:cover}
+.pin.home{background:var(--acc);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.kc-eta{position:absolute;right:10px;top:10px;background:#fff;border-radius:10px;padding:5px 9px;font-size:12px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.kc-eta span{color:var(--ok)}
+.kc-b{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.kc-b div{flex:1;min-width:0}.kc-b b{display:block;font-size:14px;font-weight:600}.kc-b small{font-size:12px;color:var(--mute)}
+.kc-b a{font-size:13px;font-weight:600;color:var(--acc-ink)}
+</style>
+</head>
+<body>
+<h1>Pick one for each</h1>
+<p class="lead">Preview only, nothing in the prototype changes until you choose. Each option is drawn after the apps named under it on Mobbin.</p>
+
+<h2>Category shortcuts on Home</h2>
+<div class="opts">
+  <div class="opt"><div class="opt-h"><b>A</b><span>Floating 3D objects</span></div>
+    <p>No tiles: bigger objects with a soft shadow, a small coral bar under the selected one. Uber Eats, Postmates.</p>
+    <div class="ph"><div class="srch">Stores, products, gifts</div>
+      <div class="ca"><div class="on"><img src="img/3d/food.png" alt="">Food</div><div><img src="img/3d/home.png" alt="">Home</div><div><img src="img/3d/books.png" alt="">Books</div><div><img src="img/3d/tech.png" alt="">Tech</div><div><img src="img/3d/sport.png" alt="">Sport</div><div><img src="img/3d/cars.png" alt="">Cars</div></div>
+      <div class="fade"></div></div></div>
+
+  <div class="opt"><div class="opt-h"><b>B</b><span>Grid with badges</span></div>
+    <p>All six visible at once in two rows, object peeking from the corner, small badges for what's special. talabat, Snoonu.</p>
+    <div class="ph"><div class="srch">Stores, products, gifts</div>
+      <div class="cb"><div><small>Food</small><img src="img/3d/food.png" alt=""><em>15 min</em></div><div><small>Home</small><img src="img/3d/home.png" alt=""></div><div><small>Books</small><img src="img/3d/books.png" alt=""></div><div><small>Tech</small><img src="img/3d/tech.png" alt=""><em class="n">New</em></div><div><small>Sport</small><img src="img/3d/sport.png" alt=""></div><div><small>Cars</small><img src="img/3d/cars.png" alt=""></div></div>
+      <div class="fade"></div></div></div>
+
+  <div class="opt"><div class="opt-h"><b>C</b><span>Colour tiles</span></div>
+    <p>Each category its own soft colour, name and store count on top, object in the corner. Careem, Keeta.</p>
+    <div class="ph"><div class="srch">Stores, products, gifts</div>
+      <div class="cc"><div style="background:#fdebd8;color:#8a4b12"><b>Food</b><small>2 stores</small><img src="img/3d/food.png" alt=""></div><div style="background:#e3ecfb;color:#24467a"><b>Home</b><small>3 stores</small><img src="img/3d/home.png" alt=""></div><div style="background:#efe6fb;color:#53307d"><b>Books</b><small>1 store</small><img src="img/3d/books.png" alt=""></div><div style="background:#e6f4ec;color:#1f5e3c"><b>Tech</b><small>1 store</small><img src="img/3d/tech.png" alt=""></div></div>
+      <div class="fade"></div></div></div>
+</div>
+
+<h2>Top of the cart</h2>
+<div class="opts">
+  <div class="opt"><div class="opt-h"><b>A</b><span>One sentence</span></div>
+    <p>The order said as a sentence, with the time and address as links you tap to change. Stores as a small line below. Subway, Chipotle.</p>
+    <div class="ph"><div class="nav"><i>&#8249;</i>Your Cart</div><div class="grey">
+      <div class="ka"><h3>Delivery in <u>25-35 min</u> to <u>Rothschild Blvd 49, Apt 4</u></h3>
+        <div class="st"><span class="avs"><img src="img/u/store-cafe.jpg" alt=""><img src="img/u/store-books.jpg" alt=""></span>One courier from Cafe Levinsky and Rothschild Books</div></div>
+      <div class="stub"><i></i>Cafe Levinsky, 3 items</div></div></div></div>
+
+  <div class="opt"><div class="opt-h"><b>B</b><span>Two clear rows</span></div>
+    <p>Where and when, each on its own row with an icon and Change. The stores fold into the "when" line. Starbucks, Crumbl, Walmart.</p>
+    <div class="ph"><div class="nav"><i>&#8249;</i>Your Cart</div><div class="grey">
+      <div class="kb"><div class="kb-r"><span class="kb-i">&#9873;</span><div><b>Rothschild Blvd 49, Apt 4</b><small>Tel Aviv-Yafo</small></div><a>Change</a></div>
+        <div class="kb-r"><span class="kb-i">&#9719;</span><div><b class="kb-eta">Arrives in 25-35 min</b><small>One courier picks up from 2 stores</small></div><span class="avs"><img src="img/u/store-cafe.jpg" alt=""><img src="img/u/store-books.jpg" alt=""></span></div></div>
+      <div class="stub"><i></i>Cafe Levinsky, 3 items</div></div></div></div>
+
+  <div class="opt"><div class="opt-h"><b>C</b><span>Mini map</span></div>
+    <p>A small map with each store's photo as a pin and the courier's route to your home, arrival time on top. Natural AI, Careem, Deliveroo.</p>
+    <div class="ph"><div class="nav"><i>&#8249;</i>Your Cart</div><div class="grey">
+      <div class="kc"><div class="kc-map">
+          <svg viewBox="0 0 336 120" preserveAspectRatio="none"><path d="M0 40H336M0 92H336M70 0V120M170 0V120M262 0V120" stroke="#fff" stroke-width="7"/><path d="M60 82 L120 30 L250 74" fill="none" stroke="#e8583c" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/></svg>
+          <span class="kc-eta">Arrives in <span>25-35 min</span></span>
+          <span class="pin" style="left:18%;top:68%"><img src="img/u/store-cafe.jpg" alt=""></span>
+          <span class="pin" style="left:36%;top:25%"><img src="img/u/store-books.jpg" alt=""></span>
+          <span class="pin home" style="left:75%;top:62%">&#8962;</span></div>
+        <div class="kc-b"><div><b>Rothschild Blvd 49, Apt 4</b><small>One courier, 2 stores on the way</small></div><a>Change</a></div></div>
+      <div class="stub"><i></i>Cafe Levinsky, 3 items</div></div></div></div>
+</div>
+</body>
+</html>
