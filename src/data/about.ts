@@ -333,12 +333,22 @@ export const books = [
   { title: 'The Seven Husbands of Evelyn Hugo', author: 'Taylor Jenkins Reid', note: 'Pure page-turner, BookTok was right.', color: '#2f3a33' },
 ];
 
-// Next: movies. Stand-ins for now: zillennial favourites. TODO(Vera): your real watchlist.
+// Next: movies: recent favourites, horror and older films, mixed so the stack never shows three of a kind.
+// `poster` names the film's poster in src/assets/about/posters (from its Wikipedia page); `color` shows while it loads.
 export const movies = [
-  { title: 'Past Lives', year: '2023', by: 'Celine Song', length: '1 h 46 min', note: 'Moving countries and the lives you didn’t live.' },
-  { title: 'Everything Everywhere All at Once', year: '2022', by: 'Daniels', length: '2 h 19 min', note: 'Chaos, bagels and a lot of heart.' },
-  { title: 'Dune: Part Two', year: '2024', by: 'Denis Villeneuve', length: '2 h 46 min', note: 'Made for the biggest screen in town.' },
-  { title: 'Interstellar', year: '2014', by: 'Christopher Nolan', length: '2 h 49 min', note: 'Space, time and that soundtrack.' },
-  { title: 'La La Land', year: '2016', by: 'Damien Chazelle', length: '2 h 8 min', note: 'For the colour palette alone.' },
-  { title: 'Spirited Away', year: '2001', by: 'Hayao Miyazaki', length: '2 h 5 min', note: 'A rewatch every year or two.' },
+  { title: 'Past Lives', year: '2023', by: 'Celine Song', length: '1 h 46 min', note: 'Moving countries and the lives you didn’t live.', color: '#3f6f86', poster: 'past-lives' },
+  { title: 'Insidious', year: '2010', by: 'James Wan', length: '1 h 43 min', note: 'Lights on, door locked, still no.', color: '#1c1f24', poster: 'insidious' },
+  { title: 'Léon: The Professional', year: '1994', by: 'Luc Besson', length: '1 h 50 min', note: 'A hitman, a girl and a houseplant.', color: '#3a3430', poster: 'leon' },
+  { title: 'Everything Everywhere All at Once', year: '2022', by: 'Daniels', length: '2 h 19 min', note: 'Chaos, bagels and a lot of heart.', color: '#e2b53e', poster: 'eeaao' },
+  { title: 'Carrie', year: '1976', by: 'Brian De Palma', length: '1 h 38 min', note: 'The prom that went very wrong.', color: '#7a1f1f', poster: 'carrie' },
+  { title: 'The Talented Mr. Ripley', year: '1999', by: 'Anthony Minghella', length: '2 h 19 min', note: 'Italian summer, very bad decisions.', color: '#2f5d7a', poster: 'talented-mr-ripley' },
+  { title: 'Dune: Part Two', year: '2024', by: 'Denis Villeneuve', length: '2 h 46 min', note: 'Made for the biggest screen in town.', color: '#c4733b', poster: 'dune-part-two' },
+  { title: 'Hereditary', year: '2018', by: 'Ari Aster', length: '2 h 7 min', note: 'Family dinners will never feel the same.', color: '#2a2622', poster: 'hereditary' },
+  { title: 'The Truman Show', year: '1998', by: 'Peter Weir', length: '1 h 43 min', note: 'Good morning, and in case I don’t see ya.', color: '#6d9cc4', poster: 'truman-show' },
+  { title: 'Interstellar', year: '2014', by: 'Christopher Nolan', length: '2 h 49 min', note: 'Space, time and that soundtrack.', color: '#1e2333', poster: 'interstellar' },
+  { title: 'The Conjuring', year: '2013', by: 'James Wan', length: '1 h 52 min', note: 'Hide and clap, never again.', color: '#2b2d2f', poster: 'the-conjuring' },
+  { title: 'Before Sunrise', year: '1995', by: 'Richard Linklater', length: '1 h 41 min', note: 'One night in Vienna, just talking.', color: '#8a6b4e', poster: 'before-sunrise' },
+  { title: 'La La Land', year: '2016', by: 'Damien Chazelle', length: '2 h 8 min', note: 'For the colour palette alone.', color: '#4d3c8e', poster: 'la-la-land' },
+  { title: 'Get Out', year: '2017', by: 'Jordan Peele', length: '1 h 44 min', note: 'Never stir your tea the same way again.', color: '#3b2b26', poster: 'get-out' },
+  { title: 'Spirited Away', year: '2001', by: 'Hayao Miyazaki', length: '2 h 5 min', note: 'A rewatch every year or two.', color: '#6e9a7b', poster: 'spirited-away' },
 ];
