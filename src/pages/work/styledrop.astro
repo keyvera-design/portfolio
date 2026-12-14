@@ -19,7 +19,7 @@ import sdBooked from '../../assets/work/case/sd-booked.png';
 import sdCart from '../../assets/work/case/sd-cart.png';
 import sdCloset from '../../assets/work/case/sd-closet.png';
 import sdProfile from '../../assets/work/case/sd-profile.png';
-import loqal from '../../assets/work/loqal.png';
+import loqal from '../../assets/work/loqal-card.png';
 import '../../styles/case.css';
 
 const facts = [
@@ -175,7 +175,7 @@ const flows = [
     <a href="/work/loqal" class="next" data-reveal>
       <div class="next__txt">
         <h2 class="serif">LOQAL</h2>
-        <p>Israel’s first local marketplace. A new checkout and subscription flow to cut drop-off before payment</p>
+        <p>Israel’s first platform where one order can hold items from different local stores: one cart, one checkout, one courier</p>
         <span class="next__btn">Read the case <span aria-hidden="true">→</span></span>
       </div>
       <div class="next__media">
@@ -190,6 +190,4 @@ const flows = [
 
 <style>
   .case { --shot-bg: var(--bg-surface); --next-x: -28%; }
-  /* the LOQAL card image carries a faint frame at its corners */
-  .case :global(.next__media img) { clip-path: inset(4% 4% 0 4% round 24px); }
 </style>
