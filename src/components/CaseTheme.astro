@@ -61,8 +61,9 @@ const { light, dark, alt, caption } = Astro.props;
   .theme__lbl { font-size: 15px; color: var(--text-secondary); width: 64px; text-align: right; }
   .theme__lbl--r { text-align: left; }
 
-  .theme__ph { position: relative; width: 26%; max-width: 300px; }
-  .theme__ph :global(img) { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+  /* sized by the tile's height, so the whole phone (about 1 : 2) always fits with room above and below */
+  .theme__ph { position: relative; height: 86%; aspect-ratio: 844 / 1736; flex: none; }
+  .theme__ph :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
   .theme__ph :global(.theme__dk) { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x)); }
 
   .theme__bar { position: absolute; top: -4%; bottom: -4%; left: var(--x); width: 2px; margin-left: -1px; background: var(--text-primary); pointer-events: none; }
@@ -79,6 +80,5 @@ const { light, dark, alt, caption } = Astro.props;
   @media (max-width: 767px) {
     .theme__tile { aspect-ratio: 4 / 5; gap: 0; flex-direction: column; }
     .theme__lbl { display: none; }
-    .theme__ph { width: 48%; }
   }
 </style>
