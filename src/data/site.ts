@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import lupa from '../assets/work/lupa.png';
-import loqal from '../assets/work/loqal.png';
+import loqal from '../assets/work/loqal-card.png';
 import styledrop from '../assets/work/styledrop.png';
 import nexa from '../assets/work/nexa.png';
 import linkedinPhoto from '../assets/avatars/linkedin.jpg';
@@ -77,11 +77,11 @@ export const projects: Project[] = [
     slug: 'loqal',
     title: 'LOQAL',
     tags: ['iOS', '2025–2026'],
-    description: 'Israel’s first local marketplace. A new checkout and subscription flow to cut drop-off before payment',
+    description: 'Israel’s first platform where one order can hold items from different local stores: one cart, one checkout, one courier',
     image: loqal,
-    imageAlt: 'Two LOQAL iOS screens: marketplace home and a store page',
+    imageAlt: 'Two LOQAL iOS screens: home with categories and the LOQAL+ banner, and a cart where one courier collects from two stores',
     size: 'half',
-    video: { src: '/work/loqal.mp4', poster: '/work/loqal-poster.jpg', dark: { src: '/work/loqal-dark.mp4', poster: '/work/loqal-dark-poster.jpg' } },
+    // two still phones on the LOQAL colour, unlike StyleDrop's single looping phone (scripts/loqal-card.mjs)
   },
   {
     slug: 'styledrop',
