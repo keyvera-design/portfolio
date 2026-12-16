@@ -3,6 +3,7 @@ import lupa from '../assets/work/lupa.png';
 import loqal from '../assets/work/loqal-card.png';
 import styledrop from '../assets/work/styledrop.png';
 import nexa from '../assets/work/nexa.png';
+import shelf from '../assets/work/shelf.png';
 import linkedinPhoto from '../assets/avatars/linkedin.jpg';
 import xPhoto from '../assets/avatars/x.jpg';
 
@@ -102,6 +103,15 @@ export const projects: Project[] = [
     description: 'A finance home screen that tells a CFO in 30 seconds whether everything is fine, with AI insights for what needs attention',
     image: nexa,
     imageAlt: 'The Nexa finance dashboard: cash balance, KPI cards and cash flow',
+    size: 'wide',
+  },
+  {
+    slug: 'shelf',
+    title: 'shelf',
+    tags: ['Web', 'Whiteboard challenge'],
+    description: 'A self-publishing flow that takes a first-time author from an empty library to a book in the store',
+    image: shelf,
+    imageAlt: 'The shelf book wizard: a checklist of steps on the left, title, description and category on the right',
     size: 'wide',
   },
 ];
