@@ -1,0 +1,390 @@
+---
+// shelf case study: a whiteboard challenge (self-publishing on Amazon) taken to a hi-fi concept.
+// Screens come from prototypes/selfpub/gemini.html (?only=N, 2x headless Chrome), the landing from prototypes/selfpub/shelf.html.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import CaseReveal from '../../components/CaseReveal.astro';
+import s1 from '../../assets/work/shelf/screen-1.png';
+import s2 from '../../assets/work/shelf/screen-2.png';
+import s3 from '../../assets/work/shelf/screen-3.png';
+import s4 from '../../assets/work/shelf/screen-4.png';
+import s5 from '../../assets/work/shelf/screen-5.png';
+import s6 from '../../assets/work/shelf/screen-6.png';
+import s7 from '../../assets/work/shelf/screen-7.png';
+import s8 from '../../assets/work/shelf/screen-8.png';
+import s9 from '../../assets/work/shelf/screen-9.png';
+import s10 from '../../assets/work/shelf/screen-10.png';
+import s11 from '../../assets/work/shelf/screen-11.png';
+import s12 from '../../assets/work/shelf/screen-12.png';
+import s13 from '../../assets/work/shelf/screen-13.png';
+import wireframes from '../../assets/work/shelf/wireframes.png';
+import brand from '../../assets/work/shelf/brand.png';
+import landing from '../../assets/work/shelf/landing.jpg';
+import loqal from '../../assets/work/loqal-card.png';
+import '../../styles/case.css';
+
+const facts = [
+  ['Role', 'Product designer'],
+  ['Type', 'Whiteboard challenge'],
+  ['Platform', 'Desktop web'],
+  ['Scope', 'Flow, landing, brand'],
+];
+const brief = [
+  ['81%', 'of Americans want to write a book'],
+  ['31%', 'of ebook sales in the Kindle Store are already self-published'],
+  ['1', 'goal: the author’s first published book'],
+];
+const problems = [
+  ['A long, complicated flow', 'Many steps, and all of them look equally important'],
+  ['Bureaucracy', 'Taxes, ISBN, payouts and forms before a single page is in'],
+  ['The price', 'It’s unclear what publishing costs, and when you pay'],
+  ['No place to start', 'People don’t know where to begin or what to do next'],
+];
+const goals = [
+  ['Author', 'A first published book', 'The one outcome that matters to a newcomer. Desktop first, ebook first: that’s where manuscripts live and where publishing is fastest'],
+  ['Business', 'More authors, more readers', 'Every new author adds titles to the store, and new titles bring readers'],
+  ['Business', 'A new source of income', 'A commission per published book, paid once, for authors who never published before'],
+  ['Business', 'Authors who come back', 'Lower drop-off on the way to the first book, higher retention after it: the paperback, the next book'],
+];
+const flow = [
+  ['Sign-up', 'Name on the cover and an email. The price is said here'],
+  ['My books', 'Empty, published or drafts, with one clear action'],
+  ['Steps in blocks', 'Required first, optional after, one question per step'],
+  ['Review and publish', 'Everything on one screen, the commission on the button'],
+  ['Success or error', 'An error points at one field and never charges twice'],
+  ['Book management', 'The book’s page, and what to add next'],
+];
+const answers = [
+  ['No place to start', 'An empty library with one action, “Start a book”. Drafts show their progress and a Continue button'],
+  ['A long flow', 'Six short steps, one question each. The draft saves after every step, and optional steps are marked as optional'],
+  ['Bureaucracy', 'Taxes and payouts wait until the first sale, the ebook gets a free store number, and a plain cover is ready from step one'],
+  ['The price', 'Said on the first screen and written on the button. You pay only when you publish, never twice after an error, and you see what you earn per copy'],
+  ['What’s next', 'A checklist that counts down what’s left. The stepper sits in the same place on every step, and the book’s page lists the next actions'],
+  ['Motivation', 'The cover builds as you type, optional steps count as a bonus, and hints come from data: “books with short titles sell twice as well”'],
+];
+const steps = [
+  { t: 'About the book', d: 'Title, description and category. The cover starts taking shape as you type', img: s3 },
+  { t: 'Manuscript', d: 'Word, PDF or EPUB. Pages and chapters are counted, problems flagged before you pay', img: s4 },
+  { t: 'Format and price', d: 'Ebook first, and what you earn from every copy, right under the price', img: s5 },
+  { t: 'Tags', d: 'Optional. Words readers type when they look for a book like yours', img: s6, opt: true },
+  { t: 'Illustration', d: 'Optional. A photo or drawing under the title, or the plain cover', img: s7, opt: true },
+  { t: 'Review and publish', d: 'Everything on one screen, each line editable, the commission on the button', img: s8 },
+];
+const metrics = [
+  ['North star', 'First book in 30 days', 'The share of new sign-ups who publish their first book within 30 days'],
+  ['Drop-off', 'Where people leave', 'The share who leave at each step, time on the step, and who comes back to a saved draft'],
+  ['Retention', 'Who comes back', 'Drafts finished within 7 days; published authors back at day 30, a second book within 90 days, a paperback added'],
+  ['Guardrails', 'Nothing breaks', 'Publishes that end in an error, errors fixed within 24 hours, failed payments, support tickets per book'],
+];
+const funnel = [
+  ['Sign-up to “Start a book”', 'Empty library with one action, price said upfront'],
+  ['Step 1 done', 'One question per screen, the cover appears'],
+  ['Manuscript uploaded', 'Checked on upload, problems named before paying', true],
+  ['Format and price set', 'Earnings per copy shown next to the price'],
+  ['Review reached', 'Checklist counts down, optional steps skippable'],
+  ['Paid', 'The amount known since sign-up, written on the button', true],
+  ['Published', 'An error points at one field, no second payment'],
+];
+const tests = ['Commission at the end vs upfront', 'Optional steps: faster, or weaker covers?', 'Usability test of the six steps with five newcomers'];
+const rules = [
+  ['Look', 'Gemini’s visual language', 'White, soft tonal surfaces and pills. Gemini gives only the look, the logic comes from my board'],
+  ['Type', '4 sizes', '40, 16, 14 and 12 px. Hints are quieter than the titles they explain'],
+  ['Colour', '1 accent', 'Blue for actions only. Status is written in words, with green and red kept for status'],
+  ['Buttons', 'Same action, same button', 'One style, one label and one place for every action across all 13 screens'],
+];
+const next = ['The reader side', 'A fast path for experienced authors', 'Mobile', 'The paperback flow', 'Hints from real sales data'];
+const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
+const half = '(max-width: 1000px) calc(100vw - 2 * var(--gutter)), 600px';
+---
+
+<Base title="shelf case study — Vera Konovalov" image="shelf" description="A self-publishing flow that takes a first-time author from an empty library to a book in the store, without ever wondering what to do next">
+  <Nav active="work" />
+  <main class="case container" style="--case-accent: light-dark(#b06d14, #f4c27a)">
+    <a href="/" class="back"><span aria-hidden="true">←</span> All work</a>
+
+    <header class="hero hero--screen">
+      <div class="hero__txt">
+        <h1 class="serif">shelf</h1>
+        <p class="hero__sub">A self-publishing flow that takes a first-time author from an empty library to a book in the store, without ever wondering what to do next</p>
+        <dl class="facts">
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <a href="#story" class="hero__btn">Read the case <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero__screen">
+        <Image src={s3} alt="Step one of creating a book: a checklist with two of five items ready on the left, title, description and category on the right" widths={[1024, 2048]} sizes="1024px" loading="eager" />
+      </div>
+    </header>
+
+    <section class="chapter" id="story" data-reveal>
+      <h2 class="serif">Most people want to write a book. <em>Few</em> publish one</h2>
+      <p>The brief: design a self-publishing product for Amazon that lowers the barrier to entry. It started as a whiteboard challenge, and I took the flow I mapped there all the way to a hi-fi concept</p>
+      <div class="panel">
+        <div class="panel__grid">
+          {brief.map(([n, t]) => <div class="stat"><b>{n}</b><span>{t}</span></div>)}
+        </div>
+        <p class="panel__note">The first two figures come from the challenge brief</p>
+      </div>
+    </section>
+
+    <p class="statement serif" data-reveal>Get someone from “I want to write a book” to “my book is in the store”, and <em>never leave them wondering</em> what comes next</p>
+
+    <section class="split" data-reveal>
+      <div class="split__head">
+        <h2 class="serif">Why people <em>don’t</em> publish</h2>
+        <p>Four problems I wrote on the board before drawing anything</p>
+      </div>
+      <ol class="rows">
+        {problems.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{t}</b><p>{d}</p></li>)}
+      </ol>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">What <em>success</em> looks like</h2>
+      <p>One outcome for the author, three for the business, and one thing we can count for both: less drop-off on the way, more authors who come back</p>
+      <div class="tiles">
+        {goals.map(([k, t, d]) => <div class="tile"><span>{k}</span><div><b>{t}</b><p>{d}</p></div></div>)}
+      </div>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">Newcomers first, <em>without</em> slowing anyone down</h2>
+      <p>The store has two kinds of users, readers and authors, and this flow is for authors. Among them I designed for newcomers, who need a guide. Experienced authors need the guide out of their way: optional steps can be skipped, and any checklist item opens directly</p>
+      <ul class="tags">
+        <li>Newcomers: guided, one step at a time</li>
+        <li>Experienced: skip, jump, publish</li>
+        <li>Readers: next on the list</li>
+      </ul>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">From the whiteboard to <em>a flow</em></h2>
+      <p>The board had the problem, the audience, a six-stage flow and wireframes for the main path. The hi-fi concept keeps that logic one to one</p>
+      <figure class="shot">
+        <Image src={wireframes} alt="The original whiteboard wireframes: drafts, an empty library, the checklist step, a manuscript step and the review with a pay and publish button" widths={[800, 1200, 1910]} sizes={sizes} />
+        <figcaption>Wireframes from the original board</figcaption>
+      </figure>
+      <ol class="flow">
+        {flow.map(([t, d], i) => <li><span>{String(i + 1).padStart(2, '0')}</span><b>{t}</b><p>{d}</p></li>)}
+      </ol>
+    </section>
+
+    <section class="split" data-reveal>
+      <div class="split__head">
+        <h2 class="serif">Every problem, <em>an answer</em> on screen</h2>
+        <p>The four problems from the board, plus the two that showed up while designing: what to do next, and why to keep going</p>
+      </div>
+      <ol class="rows">
+        {answers.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{t}</b><p>{d}</p></li>)}
+      </ol>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">A library that says <em>where to start</em></h2>
+      <p>An empty library has one job: one action, “Start a book”. Once there are drafts, each shows its cover, how far it got and a Continue button, in the same style on every row</p>
+      <div class="pair">
+        <figure class="shot"><Image src={s2} alt="Empty library: no books yet, and one Start a book button" widths={[600, 1200]} sizes={half} /><figcaption>Empty library</figcaption></figure>
+        <figure class="shot"><Image src={s13} alt="Drafts: two unfinished books with their progress and Continue buttons" widths={[600, 1200]} sizes={half} /><figcaption>Drafts</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">A checklist that <em>fills up</em></h2>
+      <p>One question per step. The checklist on the left shows what’s done and what’s left, the cover builds as you type, and optional steps count as a bonus. The stepper never moves, and the draft saves after every step</p>
+      <div class="steps" data-steps>
+        <ol role="tablist" aria-label="Steps of creating a book">
+          {steps.map((s, i) => (
+            <li><button type="button" role="tab" id={`step-${i}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls="steps-panel">
+              <b>{s.t}{s.opt && <small>Optional</small>}</b><span>{s.d}</span>
+            </button></li>
+          ))}
+        </ol>
+        <div class="steps__stage" id="steps-panel" role="tabpanel">
+          {steps.map((s, i) => <Image class:list={[{ on: i === 0 }]} src={s.img} alt={`Step ${i + 1}: ${s.t}`} widths={[800, 1600]} sizes="(max-width: 1000px) 100vw, 760px" />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">The price, said <em>before</em> you start</h2>
+      <p>The sign-up screen already says it: starting is free, and there’s a one-time commission when you publish. On the price step you see what you earn from every copy, not just what readers pay</p>
+      <div class="pair">
+        <figure class="shot"><Image src={s1} alt="Sign-up: publish your first book, six short steps, free to start, a one-time commission when you publish" widths={[600, 1200]} sizes={half} /><figcaption>Sign-up</figcaption></figure>
+        <figure class="shot"><Image src={s5} alt="Format and price: ebook at 4.99 USD, and you get 3.40 dollars per copy" widths={[600, 1200]} sizes={half} /><figcaption>Format and price</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">A commission with <em>no surprises</em></h2>
+      <p>Paying is the second riskiest moment after the upload. The amount has been visible since sign-up, so the dialog only confirms it: the sum, the card, and what happens next</p>
+      <figure class="shot">
+        <Image src={s9} alt="Payment dialog over the review screen: publishing commission 9.99 dollars, Visa ending 4242, Cancel and Pay" widths={[800, 1200, 2400]} sizes={sizes} />
+        <figcaption>Paying the commission</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">An error that <em>doesn’t punish</em></h2>
+      <p>If publishing fails, the review screen comes back with one line marked: only the reason is red, and the fix is one click away. Nothing is charged twice</p>
+      <div class="pair">
+        <figure class="shot"><Image src={s11} alt="Publishing error: the title doesn’t match the cover, with a Fix title button" widths={[600, 1200]} sizes={half} /><figcaption>Error</figcaption></figure>
+        <figure class="shot"><Image src={s10} alt="Success: your book is published, with Open the book and Back to my books" widths={[600, 1200]} sizes={half} /><figcaption>Success</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">After publishing, the next step <em>is on the page</em></h2>
+      <p>The book’s page shows what readers see, sales so far, and what can be added: the paperback waits here until the author is ready. This is where retention starts</p>
+      <figure class="shot">
+        <Image src={s12} alt="The published book: cover, description, category, ebook price, tags, paperback not added yet, and an Edit book button" widths={[800, 1200, 2400]} sizes={sizes} />
+        <figcaption>The published book</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">How I’d <em>measure</em> it</h2>
+      <p>This is a concept, so there’s no data yet. These are the numbers I’d track from day one, and the part of the design each one tests</p>
+      <div class="tiles">
+        {metrics.map(([k, t, d]) => <div class="tile"><span>{k}</span><div><b>{t}</b><p>{d}</p></div></div>)}
+      </div>
+      <ol class="ladder">
+        {funnel.map(([t, d, risk]) => <li class:list={[{ risk }]}><b>{t}</b><p>{d}</p>{risk && <span>Biggest drop-off risk</span>}</li>)}
+      </ol>
+      <ul class="tags">{tests.map((t) => <li>{t}</li>)}</ul>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">A name, a mark and <em>a front door</em></h2>
+      <p>shelf won over “debut” and “firstprint”: one short word that reads at once in the sidebar and in the address bar. The mark is a lit window with books inside, the place where someone writes at night</p>
+      <figure class="shot shot--night">
+        <Image src={brand} alt="The shelf logo on a dark background: an amber arched window with book spines inside, and the word shelf in italic serif, with the app icon and favicon" widths={[800, 1600, 3200]} sizes={sizes} />
+        <figcaption>Logo, app icon and favicon</figcaption>
+      </figure>
+      <figure class="shot shot--night">
+        <Image src={landing} alt="The shelf landing page: a library photo fading into a dark page, the headline Every book starts as a first one, and a Start your book button" widths={[800, 1440, 2880]} sizes={sizes} />
+        <figcaption>The landing is the top of the funnel: the first number to watch is landing to sign-up</figcaption>
+      </figure>
+      <a class="open" href="/work/shelf/landing.html" target="_blank" rel="noopener">Open the landing <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">Design rules <em>I set</em></h2>
+      <div class="tiles">
+        {rules.map(([k, t, d]) => <div class="tile"><span>{k}</span><div><b>{t}</b><p>{d}</p></div></div>)}
+      </div>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">What I’d <em>explore next</em></h2>
+      <p>The other half of the store, and the authors who don’t need a guide</p>
+      <ul class="tags">{next.map((t) => <li>{t}</li>)}</ul>
+    </section>
+
+    <a href="/work/loqal" class="next" data-reveal>
+      <div class="next__txt">
+        <h2 class="serif">LOQAL</h2>
+        <p>Israel’s first platform where one order can hold items from different local stores: one cart, one checkout, one courier</p>
+        <span class="next__btn">Read the case <span aria-hidden="true">→</span></span>
+      </div>
+      <div class="next__media">
+        <Image src={loqal} alt="" widths={[600, 1000]} sizes="(max-width: 1000px) 100vw, 600px" />
+      </div>
+    </a>
+  </main>
+  <Footer />
+  <CaseReveal />
+</Base>
+
+<script>
+  // The six steps: pick one on the left, see its real screen on the right
+  document.querySelectorAll<HTMLElement>('[data-steps]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const imgs = [...root.querySelectorAll<HTMLImageElement>('.steps__stage img')];
+    const pick = (i: number) => {
+      tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+      imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const cur = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      const n = (cur + (e.key === 'ArrowDown' ? 1 : -1) + tabs.length) % tabs.length;
+      e.preventDefault();
+      pick(n);
+      tabs[n].focus();
+    });
+  });
+</script>
+
+<style>
+  .case { --shot-bg: var(--bg-surface); --next-x: -28%; }
+
+  /* hero: the desktop screen bleeds off the right edge, as in Nexa */
+  .hero--screen { grid-template-columns: 5fr 6fr; overflow: clip; overflow-clip-margin: 0; margin-right: calc(-1 * var(--gutter)); }
+  .hero__screen { position: relative; min-height: 100%; -webkit-mask-image: linear-gradient(#000 70%, transparent 98%); mask-image: linear-gradient(#000 70%, transparent 98%); }
+  .hero__screen :global(img) {
+    position: absolute; left: 0; top: 72px; width: 1024px; max-width: none; height: auto;
+    border-radius: 20px; box-shadow: 0 0 0 1px light-dark(var(--border-subtle), transparent);
+  }
+  .case .shot :global(img) { box-shadow: 0 0 0 1px light-dark(var(--border-subtle), transparent); }
+  .case .shot--night :global(img) { box-shadow: 0 0 0 1px light-dark(transparent, var(--border-subtle)); } /* dark pictures need the edge on the dark page instead */
+
+  /* two screens side by side */
+  .pair { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 56px; }
+  .pair .shot { margin: 0; }
+
+  /* the flow from the board, as six stages */
+  .flow { width: 100%; list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; text-align: left; }
+  .flow li { background: var(--bg-surface); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .flow span { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .flow b { font-weight: 500; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em; }
+  .flow p { font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
+
+  /* the six steps with their real screens */
+  .steps { width: 100%; margin-top: 56px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 12px; text-align: left; }
+  .steps ol { list-style: none; margin: 0; padding: 12px; border-radius: var(--radius-card); background: var(--bg-surface); display: flex; flex-direction: column; gap: 2px; }
+  .steps button { width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 0; border-radius: 16px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color 0.15s; }
+  .steps button:hover, .steps button[aria-selected='true'] { background: var(--bg-page); }
+  .steps button:focus-visible { outline: 2px solid var(--case-accent); outline-offset: -2px; }
+  .steps b { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+  .steps b small { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--text-muted); }
+  .steps button[aria-selected='false'] b { color: var(--text-secondary); }
+  .steps span { display: none; font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
+  .steps button[aria-selected='true'] span { display: block; }
+  .steps__stage { position: relative; align-self: start; aspect-ratio: 1280 / 800; border-radius: var(--radius-card); overflow: hidden; background: var(--bg-surface); box-shadow: 0 0 0 1px light-dark(var(--border-subtle), transparent); }
+  .steps__stage :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s; }
+  .steps__stage :global(img.on) { opacity: 1; }
+
+  /* where we'd measure drop-off, step by step */
+  .ladder { width: 100%; list-style: none; margin: 12px 0 0; padding: 8px 28px; border-radius: var(--radius-card); background: var(--bg-surface); text-align: left; counter-reset: s; }
+  .ladder li { display: grid; grid-template-columns: 40px minmax(0, 4fr) minmax(0, 6fr) 180px; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--border-subtle); counter-increment: s; }
+  .ladder li:last-child { border-bottom: 0; }
+  .ladder li::before { content: counter(s, decimal-leading-zero); font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .ladder b { font-weight: 500; font-size: 17px; letter-spacing: -0.01em; }
+  .ladder p { font-size: 15px; line-height: 1.45; color: var(--text-secondary); }
+  .ladder span { font-size: 13px; color: var(--case-accent); text-align: right; }
+
+  .open { margin-top: 24px; font-size: 15px; color: var(--text-secondary); transition: color 0.15s; }
+  .open:hover { color: var(--text-primary); }
+
+  @media (max-width: 1000px) {
+    .hero--screen { grid-template-columns: 1fr; margin-right: 0; overflow: visible; }
+    .hero__screen { min-height: 0; margin-top: 40px; overflow: clip; margin-right: calc(-1 * var(--gutter)); height: 480px; }
+    .hero__screen :global(img) { top: 0; width: 900px; }
+    .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps__stage { order: -1; }
+    .ladder li { grid-template-columns: 32px minmax(0, 1fr); row-gap: 4px; }
+    .ladder p, .ladder span { grid-column: 2; text-align: left; }
+    .ladder span { margin-top: 4px; }
+  }
+  @media (max-width: 640px) {
+    .hero__screen { height: 360px; }
+    .hero__screen :global(img) { width: 640px; border-radius: 14px; }
+    .pair { grid-template-columns: minmax(0, 1fr); }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ladder { padding: 4px 20px; }
+  }
+</style>
