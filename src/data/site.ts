@@ -113,5 +113,6 @@ export const projects: Project[] = [
     image: shelf,
     imageAlt: 'The shelf book wizard: a checklist of steps on the left, title, description and category on the right',
     size: 'wide',
+    hidden: true, // off the home page while the case is reworked in Figma
   },
 ];
