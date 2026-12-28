@@ -81,7 +81,8 @@ export const projects: Project[] = [
     image: loqal,
     imageAlt: 'Two LOQAL iOS screens: home with categories and the LOQAL+ banner, and a cart where one courier collects from two stores',
     size: 'half',
-    // two still phones on the LOQAL colour, unlike StyleDrop's single looping phone (scripts/loqal-card.mjs)
+    // two still phones, unlike StyleDrop's single looping phone (scripts/loqal-card.mjs)
+    cardBg: 'var(--bg-muted)', // the light half of the light/dark pair with StyleDrop
   },
   {
     slug: 'styledrop',
@@ -91,9 +92,9 @@ export const projects: Project[] = [
     image: styledrop,
     imageAlt: 'Two StyleDrop iOS screens: capsule feed and a full-screen look',
     size: 'half',
-    // the same feed walkthrough as in the case study, looping as the card's picture
-    video: { src: '/work/case/sd-feed.mp4', poster: '/work/case/sd-feed-poster.jpg', dark: { src: '/work/case/sd-feed-dark.mp4', poster: '/work/case/sd-feed-dark-poster.jpg' }, always: true },
-    cardBg: 'var(--bg-surface)',
+    // feed walkthrough with a camera zoom on adding the jeans to the cart, looping as the card's picture (prototypes/recordings/mockup/card.mjs)
+    video: { src: '/work/styledrop-home.mp4', poster: '/work/styledrop-home-poster.jpg', dark: { src: '/work/styledrop-home-dark.mp4', poster: '/work/styledrop-home-dark-poster.jpg' }, always: true },
+    cardBg: 'light-dark(#2a2a2f, #1a1a1d)', // the videos' own backgrounds: near-black in both themes
   },
   {
     slug: 'nexa',
