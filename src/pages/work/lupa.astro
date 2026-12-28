@@ -1,0 +1,153 @@
+---
+// Lupa case study. Content from Figma "Case study / Lupa — Desktop", shortened; layout after plasma.org.
+// App only: the web editor hasn't launched, so nothing about it goes on this page yet.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import CaseReveal from '../../components/CaseReveal.astro';
+import phoneFront from '../../assets/work/lupa/phone-front.png';
+import phoneBack from '../../assets/work/lupa/phone-back.png';
+import before from '../../assets/work/lupa/before.png';
+import upload from '../../assets/work/lupa/upload.png';
+import settings from '../../assets/work/lupa/settings.png';
+import checkout from '../../assets/work/lupa/checkout.png';
+import lqNextHome from '../../assets/work/case/lqn-home.png';
+import lqNextCart from '../../assets/work/case/lqn-cart.png';
+import '../../styles/case.css';
+
+const facts = [
+  ['Role', 'Sole product designer'],
+  ['Platform', 'iOS, Android'],
+  ['Status', 'Launched in 2026'],
+  ['Scope', 'Upload, editor, checkout'],
+];
+const map = [
+  ['49', 'Editor screens spread across the file, in no order'],
+  ['7', 'Flows, in the order a person goes through them'],
+  ['1', 'Decision per gap, so engineering knew what to build'],
+];
+const decisions = [
+  ['Zoom limited by print quality', 'The pinch used to just stop. Now the photo eases back, a snackbar explains why, and a “Why?” sheet covers print quality in plain words.'],
+  ['Global settings with a live preview', 'Borders, colour and font in one sheet over a live spread of the person’s own book. Before saving, the app says how many pages will change.'],
+  ['Zoom for dense layflat spreads', 'A magnifier appears only when the smallest photo on a spread is too small to edit.'],
+  ['Text that fits', 'A length bar turns from green to orange to red before text overflows. Deleted text goes to temporary storage instead of disappearing.'],
+];
+const sizes = '(max-width: 1440px) calc(100vw - 2 * var(--gutter)), 1200px';
+---
+
+<Base title="Lupa case study — Vera Konovalov" image="lupa" description="Redesigning Lupa’s photo book app end to end, from the first photo upload to paying with Apple Pay">
+  <Nav active="work" />
+  <main class="case container" style="--case-accent: light-dark(#5f8a1c, #a5cf57)">
+    <a href="/" class="back"><span aria-hidden="true">←</span> All work</a>
+
+    <header class="hero">
+      <div class="hero__txt">
+        <h1 class="serif">Lupa</h1>
+        <p class="hero__sub">Redesigning Lupa’s photo book app end to end, from the first photo upload to paying with Apple Pay</p>
+        <dl class="facts">
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <a href="#story" class="hero__btn">Read the case <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero__phones">
+        <Image class="back" src={phoneBack} alt="Temporary storage: photos taken off a page wait here to be placed again" widths={[300, 600]} sizes="300px" loading="eager" />
+        <Image class="front" src={phoneFront} alt="The Lupa book editor: cover, opening words and the first page" widths={[340, 680]} sizes="340px" loading="eager" />
+      </div>
+    </header>
+
+    <section class="chapter" id="story" data-reveal>
+      <h2 class="serif">One product, <em>three</em> rulebooks</h2>
+      <p>Lupa prints photo books, calendars and wall tiles. Over the years upload, the editor and checkout each grew their own rules. As the only product designer, I redesigned the whole journey with product, engineering and the print team</p>
+      <figure class="shot">
+        <Image src={before} alt="The previous app's book editor: a tangle of screens connected by arrows" widths={[800, 1200]} sizes={sizes} />
+        <figcaption>Before: the previous app’s book editor</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">One source of <em>truth</em></h2>
+      <p>I grouped the editor screens into flows and compared each one with the live app, marking what was new, missing or different</p>
+      <div class="panel">
+        <div class="panel__grid">
+          {map.map(([n, t]) => <div class="stat"><b>{n}</b><span>{t}</span></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">Upload you can <em>see and stop</em></h2>
+      <p>Uploads couldn’t be stopped, and failures showed a generic toast. Now a progress bar counts photos against the book’s limit, Cancel keeps what’s already uploaded, and failed photos can be retried one by one</p>
+      <figure class="shot">
+        <Image src={upload} alt="Upload progress, the stop confirmation, per-photo errors and the finished upload" widths={[800, 1200]} sizes={sizes} />
+        <figcaption>Progress, cancel confirmation and per-photo errors</figcaption>
+      </figure>
+    </section>
+
+    <p class="statement serif" data-reveal>Every moment where the app silently said no now <em>explains itself</em></p>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">Try the <em>editor</em></h2>
+      <p>People spend most of their time here. Drag photos between slots, park them in temporary storage, or grab a page by its handle to reorder it</p>
+      <div class="device" data-reveal>
+        <iframe src="/lupa-editor/index.html?embed" title="Clickable prototype of the Lupa book editor" loading="lazy"></iframe>
+      </div>
+      <p class="device__note">Live prototype. On a touch screen, press and hold a photo first</p>
+    </section>
+
+    <section class="split" data-reveal>
+      <div class="split__head">
+        <h2 class="serif">Key <em>decisions</em></h2>
+        <p>I focused on the moments where the old editor silently refused</p>
+      </div>
+      <ol class="rows">
+        {decisions.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{t}</b><p>{d}</p></li>)}
+      </ol>
+    </section>
+
+    <figure class="shot" data-reveal>
+      <Image src={settings} alt="Global settings before, then the live-preview sheet for borders, colour and font, and the apply confirmation" widths={[800, 1200]} sizes={sizes} />
+      <figcaption>Global settings: before, then the live-preview sheet</figcaption>
+    </figure>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">Checkout in <em>focused steps</em></h2>
+      <p>Upgrades like size and layflat binding open in a sheet with a live total, and Apple Pay sits on the book preview and every step from delivery on, so people can pay without typing an address</p>
+      <figure class="shot">
+        <Image src={checkout} alt="Book preview with Apple Pay, the upgrade sheet, coupons and delivery options" widths={[800, 1200]} sizes={sizes} />
+        <figcaption>Quick checkout with Apple Pay</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter" data-reveal>
+      <h2 class="serif">Launched in <em>December 2026</em></h2>
+      <p>The new app has just gone live, and results will follow</p>
+    </section>
+
+    <a href="/work/loqal" class="next" data-reveal>
+      <div class="next__txt">
+        <h2 class="serif">LOQAL</h2>
+        <p>Israel’s first platform where one order can hold items from different local stores: one cart, one checkout, one courier</p>
+        <span class="next__btn">Read the case <span aria-hidden="true">→</span></span>
+      </div>
+      <div class="next__media next__phones">
+        <Image class="back" src={lqNextCart} alt="" widths={[260, 520]} sizes="260px" />
+        <Image class="front" src={lqNextHome} alt="" widths={[280, 560]} sizes="280px" />
+      </div>
+    </a>
+  </main>
+  <Footer />
+  <CaseReveal />
+</Base>
+
+<style>
+  .case { --shot-bg: var(--card-lupa); }
+
+  /* the live prototype inside the same iPhone frame as the hero phones */
+  .device {
+    margin-top: 56px; width: min(372px, 86vw); padding: 12px; border-radius: 60px;
+    background: #0b0b0c; box-shadow: inset 0 0 0 2px #3a3a3e;
+  }
+  .device iframe { display: block; width: 100%; aspect-ratio: 393 / 852; border: 0; border-radius: 48px; background: #f8f9fb; }
+  .device__note { margin-top: 16px; font-size: 13px; color: var(--text-muted); }
+</style>
