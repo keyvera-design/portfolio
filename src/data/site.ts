@@ -94,7 +94,7 @@ export const projects: Project[] = [
     size: 'half',
     // feed walkthrough with a camera zoom on adding the jeans to the cart, looping as the card's picture (prototypes/recordings/mockup/card.mjs)
     video: { src: '/work/styledrop-home.mp4', poster: '/work/styledrop-home-poster.jpg', dark: { src: '/work/styledrop-home-dark.mp4', poster: '/work/styledrop-home-dark-poster.jpg' }, always: true },
-    cardBg: 'light-dark(#2a2a2f, #1a1a1d)', // the videos' own backgrounds: near-black in both themes
+    cardBg: 'light-dark(#2a2a2f, #505057)', // the videos' own backgrounds
   },
   {
     slug: 'nexa',
