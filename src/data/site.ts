@@ -58,7 +58,7 @@ export interface Project {
   video?: { src: string; poster: string; dark?: { src: string; poster: string }; always?: boolean };
   /** Card colour when it differs from the project's --card-<slug> token (e.g. to match a video's background). */
   cardBg?: string;
-  /** Left off the home page until the case can be shared (Lupa: the new app is in beta). */
+  /** Left off the home page until the case can be shared. */
   hidden?: boolean;
 }
 
@@ -66,12 +66,11 @@ export const projects: Project[] = [
   {
     slug: 'lupa',
     title: 'Lupa',
-    tags: ['iOS', 'Web', 'Current role'],
-    description: 'Rethinking how people turn phone photos into printed books, across the iOS app and the web editor',
+    tags: ['iOS', 'Current role'],
+    description: 'Rethinking how people turn phone photos into printed books, from the first upload to paying with Apple Pay',
     image: lupa,
     imageAlt: 'Three Lupa iOS screens: home, My Books and an online book preview',
     size: 'wide',
-    hidden: true,
   },
   {
     slug: 'loqal',

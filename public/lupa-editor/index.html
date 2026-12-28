@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add("embed");</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lupa album editor: clickable prototype</title>
+<meta name="claude:search" content="A clickable prototype of a photo book editor on a phone. Drag photos between slots and into temporary storage, drag pages to reorder them, and tap through the rest of the editor: cover and page layouts, spine text, global settings, moving photos to temporary storage, and adding, fixing and deleting text. A side panel names the current screen, lists what can be tapped, and links to every screen. Light page with one phone mockup; also called an interactive mockup or click-through demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f4f4f2; --surface:#ffffff; --ink:#16181a; --muted:#5c6166; --line:#e2e2de;
+  --accent:#5f8a1f; --accent-soft:rgba(141,182,63,.22); --accent-line:#8db63f;
+  --shadow:0 30px 60px -28px rgba(40,48,30,.35), 0 8px 20px -12px rgba(40,48,30,.2);
+  --s:1;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#121413; --surface:#1b1e1c; --ink:#f1f2ef; --muted:#a4a9a2; --line:#2c302d;
+    --accent:#a9d15a; --accent-soft:rgba(169,209,90,.2); --accent-line:#a9d15a;
+    --shadow:0 30px 60px -28px rgba(0,0,0,.7), 0 8px 20px -12px rgba(0,0,0,.5); }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.layout{min-height:100dvh;display:grid;grid-template-columns:auto minmax(280px,380px);gap:56px;justify-content:center;align-items:start;padding:24px 32px}
+.stage{position:sticky;top:24px}
+.phone-wrap{width:calc(393px*var(--s));height:calc(852px*var(--s))}
+.phone{position:relative;width:393px;height:852px;transform:scale(var(--s));transform-origin:0 0;border-radius:44px;overflow:hidden;background:#f8f9fb;box-shadow:var(--shadow);outline:1px solid var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.phone img{position:absolute;inset:0;width:393px;height:852px;display:block;pointer-events:none;-webkit-user-drag:none}
+.phone img.top{transition:opacity .2s ease-out}
+.phone img.top.out{opacity:0}
+.hs{position:absolute;padding:0;border:0;background:transparent;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hs.full{cursor:default;border-radius:0}
+.hs::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--accent-soft);outline:1.5px solid var(--accent-line);opacity:0;transition:opacity .25s ease-out}
+.hs.full::after{inset:6px;border-radius:38px;background:transparent;outline-style:dashed}
+.show .hs::after,.flash .hs::after{opacity:1}
+.hs:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
+.hs.holding::after{opacity:1;background:var(--accent-line);transform-origin:left;animation:hold .45s linear forwards}
+@keyframes hold{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.toast{position:absolute;left:50%;bottom:112px;transform:translate(-50%,8px);background:rgba(22,24,26,.9);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.panel{padding-top:20px;display:flex;flex-direction:column;gap:28px;min-width:0}
+.eyebrow{font:500 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--muted);margin:0 0 14px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 12px;text-wrap:balance}
+.desc{color:var(--muted);margin:0;max-width:44ch}
+h2{font:500 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
+.targets{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;transition:transform .1s ease-out,border-color .15s}
+.chip:hover{border-color:var(--accent-line)}
+.chip:active{transform:scale(.97)}
+.chip:focus-visible,.ctl:focus-visible,.nav a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
+.auto{font-size:14px;color:var(--muted);margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;cursor:pointer;transition:transform .1s ease-out,opacity .15s}
+.ctl.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.ctl:active{transform:scale(.97)}
+.ctl:disabled{opacity:.35;cursor:default}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;margin-left:4px}
+.switch input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.nav{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 0;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary span{font:400 12px "Geist Mono",ui-monospace,monospace;color:var(--muted)}
+.nav ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:2px}
+.nav a{display:flex;gap:10px;padding:5px 8px;margin:0 -8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+.nav a:hover{background:var(--surface)}
+.nav a[aria-current]{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
+.nav a i{font:400 12px/21px "Geist Mono",ui-monospace,monospace;color:var(--muted);font-style:normal;min-width:30px}
+.note{font-size:13px;color:var(--muted);margin:0}
+
+/* ---------- live editor (screen a1) ---------- */
+.live{position:absolute;inset:0;background:#f8f9fb;font-family:Inter,system-ui,sans-serif;color:#18181b;overflow:hidden;-webkit-touch-callout:none}
+.live[hidden]{display:none}
+.crop{background-repeat:no-repeat;background-size:393px 852px}
+.scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:102px 0 130px;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-y}
+.scroller::-webkit-scrollbar{display:none}
+.coverblock{position:relative;height:338px;background-image:url(screens/a1.png);background-position:0 -102px}
+.pages{position:relative;margin-top:16px}
+.page{position:relative;height:340px;will-change:transform}
+.page.anim{transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+.page.lift{z-index:5;transition:none}
+.page.lift .card{box-shadow:0 18px 40px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.08)}
+.page.settle{z-index:5;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.plabel{position:absolute;left:24px;top:5px;font:600 15px/23px Inter,sans-serif;color:#818181;cursor:grab;padding-right:40px;touch-action:pan-y}
+.ptools{position:absolute;left:217px;top:0;width:152px;height:32px;background-image:url(screens/a1.png);background-position:-217px -456px}
+.card{position:absolute;left:71px;top:48px;width:268px;height:268px;background:#fff;border-radius:4px;box-shadow:0 1px 10px rgba(114,114,114,.09);transition:box-shadow .2s}
+.handle{position:absolute;left:339px;top:160px;width:36px;height:44px;border:0;padding:0;background:url(screens/a1.png) no-repeat;background-size:393px 852px;background-position:-339px -616px;cursor:grab;touch-action:none;border-radius:8px}
+.handle:active{cursor:grabbing}
+.handle:focus-visible,.slot:focus-visible,.thumb:focus-visible{outline:2px solid #8db63f;outline-offset:2px}
+.slot{position:absolute;border:0;padding:0;background:#f1f1f2;overflow:visible;cursor:grab;border-radius:0;touch-action:pan-y}
+.slot .ph{position:absolute;inset:0;background-repeat:no-repeat;transition:opacity .18s}
+.tslot{position:absolute;border:0;padding:5px 6px;background:none;text-align:left;font:400 9.5px/12.5px Inter,sans-serif;color:#3f3f46;overflow:hidden;cursor:pointer;border-radius:4px;display:flex;flex-direction:column;gap:2px;outline:1px dashed transparent;transition:outline-color .15s,background .15s}
+.tslot:hover,.tslot:focus-visible{outline-color:#b9bbc2;background:#fafafb}
+.tslot b{font-weight:600;font-size:11px;line-height:14px;color:#27272a}
+.tslot.caption{justify-content:center;align-items:center;text-align:center;font-size:10px;line-height:14px;padding:6px 22px;gap:4px}
+.tslot.caption b{font-size:13px;line-height:16px}
+.tslot.title{justify-content:center;align-items:center;text-align:center;font-size:11px;line-height:15px;color:#818181;gap:8px;padding:24px}
+.tslot.title b{font-size:22px;line-height:26px;letter-spacing:-.02em}
+.dragging .tslot{pointer-events:none}
+.slot.empty{cursor:pointer;display:grid;place-items:center;color:#8c8c94}
+.slot.ghost .ph{opacity:.22}
+.slot.target::before{content:"";position:absolute;inset:0;border:4px solid #17171a;border-radius:4px;z-index:2}
+.slot.pop .ph{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.9);opacity:.4}to{transform:none;opacity:1}}
+.lhead{position:absolute;left:0;top:0;width:393px;height:102px;background:#f8f9fb url(screens/a1.png) no-repeat 0 0;background-size:393px 852px;z-index:10}
+.tabbar{position:absolute;left:59px;top:775px;width:276px;height:58px;border-radius:29px;background:url(screens/a1.png) no-repeat -59px -775px;background-size:393px 852px;box-shadow:0 8px 18px rgba(0,0,0,.08),0 0 0 1px rgba(208,208,208,.7);z-index:11;transition:opacity .18s,transform .22s}
+.tabbar button{position:absolute;top:0;width:64px;height:58px;border-radius:29px}
+.homebar{position:absolute;left:130px;top:841px;width:134px;height:5px;border-radius:10px;background:#404040;z-index:30;pointer-events:none}
+.dragging .tabbar{opacity:0;transform:translateY(12px);pointer-events:none}
+.pill{position:absolute;height:54px;border-radius:28px;background:rgba(255,255,255,.85);border:1px solid #d9dbe0;box-shadow:0 4px 16px rgba(0,0,0,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;gap:8px;font:500 15px/18px Inter,sans-serif;color:#18181b;z-index:12;opacity:0;transform:scale(.92);transition:opacity .16s,transform .2s cubic-bezier(.2,.9,.3,1.2),background .12s,color .12s;pointer-events:none}
+.pill.on{opacity:1;transform:none}
+.pill.hot{background:#1c1c1e;color:#fff;border-color:#1c1c1e;transform:scale(1.04)}
+.pill svg{flex:none}
+.dragph{position:absolute;left:0;top:0;width:126px;height:126px;z-index:20;pointer-events:none;will-change:transform}
+.dragph .in{width:126px;height:126px;background:#fff;border-radius:8px;box-shadow:0 12px 24px rgba(0,0,0,.2);padding:5px;transition:transform .2s cubic-bezier(.2,.9,.3,1.1),opacity .2s}
+.dragph .in .ph{width:116px;height:116px;border-radius:6px;background-repeat:no-repeat}
+.swaphint{position:absolute;left:0;top:0;z-index:15;pointer-events:none;opacity:0;transition:opacity .12s}
+.swaphint.on{opacity:1}
+.swaphint .txt{position:absolute;transform:translate(-50%,-64px);background:#1c1c1e;color:#fff;font:500 13px/16px Inter,sans-serif;padding:6px 12px;border-radius:14px;white-space:nowrap}
+.swaphint .badge{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:24px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);display:grid;place-items:center}
+.ltoast{position:absolute;left:24px;top:58px;width:345px;min-height:84px;background:#fff;border-radius:24px;box-shadow:0 14px 28px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.06);z-index:25;padding:12px 16px 14px 52px;transform:translateY(-170%);transition:transform .34s cubic-bezier(.2,.9,.25,1);pointer-events:none}
+.ltoast.on{transform:none}
+.ltoast i{position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:14px;background:rgba(142,181,65,.15);display:grid;place-items:center}
+.ltoast b{display:block;font:500 14px/20px Inter,sans-serif;color:#497d00}
+.ltoast span{display:block;font:400 14px/20px Inter,sans-serif;color:#818181}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.36);z-index:13;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet{position:absolute;left:0;bottom:0;width:393px;height:414px;background:#fff;border-radius:28px 28px 0 0;z-index:14;transform:translateY(105%);transition:transform .34s cubic-bezier(.2,.9,.25,1)}
+.sheet-open .scrim{opacity:1;pointer-events:auto}
+.sheet-open .sheet{transform:none}
+.sheet .grab{position:absolute;left:179px;top:10px;width:36px;height:5px;border-radius:3px;background:#d1d4d9}
+.sheet h3{position:absolute;left:24px;top:31px;margin:0;font:600 22px/27px Inter,sans-serif;color:#18181b}
+.sheet .hint{position:absolute;left:24px;top:64px;margin:0;font:400 13px/16px Inter,sans-serif;color:#52525b;display:flex;gap:6px;align-items:center}
+.sheet .ib{position:absolute;top:34px;width:44px;height:44px;border-radius:22px;border:0;background:#edeef0;display:grid;place-items:center;cursor:pointer;color:#18181b}
+.sheet .ib:active,.sheet .cta:active{transform:scale(.97)}
+.sheet .grid{position:absolute;left:24px;top:96px;width:345px;height:228px;overflow-y:auto;display:grid;grid-template-columns:repeat(3,112px);gap:4px 4.5px;align-content:start;scrollbar-width:none;touch-action:pan-y}
+.sheet .grid.two{grid-template-columns:repeat(2,170px);gap:5px}
+.sheet [hidden]{display:none}
+.thumb{width:112px;height:112px;border:0;padding:0;background-repeat:no-repeat;cursor:grab;touch-action:pan-y}
+.grid.two .thumb{width:170px;height:170px}
+.sheet .empty{position:absolute;left:24px;top:137px;width:345px;text-align:center}
+.sheet .empty i{display:grid;place-items:center;width:64px;height:64px;border-radius:32px;background:#f1f1f2;margin:24px auto 10px;color:#52525b}
+.sheet .empty b{display:block;font:600 17px/21px Inter,sans-serif}
+.sheet .empty span{display:block;font:400 14px/17px Inter,sans-serif;color:#52525b;width:300px;margin:10px auto 0}
+.sheet .cta{position:absolute;left:24px;top:340px;width:345px;height:40px;border:0;border-radius:24px;background:#8eb541;color:#fff;font:500 16px/24px Inter,sans-serif;cursor:pointer}
+.live .hs{position:absolute}
+@media (max-width:800px){
+  .layout{grid-template-columns:1fr;gap:20px;padding:16px}
+  .stage{position:static;justify-self:center}
+  .panel{padding-top:0}
+  h1{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .phone img.top,.hs::after,.toast,.chip,.ctl{transition:none}
+  .hs.holding::after{animation-duration:.01s}
+  .page.anim,.page.settle,.pill,.sheet,.ltoast,.dragph .in,.scrim{transition:none}
+  .slot.pop .ph{animation:none}
+}
+</style>
+<style id="embed-mode">
+/* ?embed: only the phone screen, filling its frame (the case page draws the iPhone around it) */
+html.embed,html.embed body{background:transparent;overflow:hidden;height:100%}
+html.embed .layout{display:block;min-height:0;padding:0}
+html.embed .panel{display:none}
+html.embed .stage{position:static}
+html.embed .phone{border-radius:0;box-shadow:none;outline:none}
+</style>
+</head>
+<body>
+<main class="layout">
+  <div class="stage">
+    <div class="phone-wrap">
+      <div class="phone" id="phone" aria-label="Phone screen">
+        <img id="imgA" alt="">
+        <div class="live" id="live" hidden>
+          <div class="scroller" id="scroller">
+            <div class="coverblock crop">
+              <button class="hs" type="button" style="left:257px;top:12px;width:32px;height:32px" aria-label="Cover layout" data-go="b1"></button>
+              <button class="hs" type="button" style="left:184px;top:74px;width:22px;height:170px" aria-label="Spine" data-go="b2"></button>
+            </div>
+            <div class="pages" id="pages"></div>
+          </div>
+          <div class="lhead" id="lhead"></div>
+          <div class="pill" id="pillUp" style="left:134px;top:112px;width:125px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11l5-5 5 5M7 18l5-5 5 5"/></svg>Scroll up</div>
+          <div class="pill" id="pillStore" style="left:16px;top:763px;width:200px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M17 21H5a2 2 0 0 1-2-2V7M21 13l-3-3a2 2 0 0 0-3 0l-6 6"/><circle cx="12" cy="8" r="1.4"/></svg><span id="pillStoreTxt">Temp storage</span></div>
+          <div class="pill" id="pillDown" style="left:228px;top:763px;width:149px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg>Scroll down</div>
+          <div class="swaphint" id="swaphint"><div class="txt" id="swaptxt">Release to swap photos</div><div class="badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#18181b"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg></div></div>
+          <div class="tabbar" id="tabbar">
+            <button class="hs" type="button" style="left:6px" aria-label="Settings" data-go="b6"></button>
+            <button class="hs" type="button" style="left:70px" aria-label="Storage" id="tabStore"></button>
+          </div>
+          <div class="scrim" id="scrim"></div>
+          <div class="sheet" id="sheet" role="dialog" aria-label="Temporary storage">
+            <div class="grab"></div>
+            <h3>Temporary storage</h3>
+            <p class="hint" id="sheetHint">Long-press a photo to grab it</p>
+            <button class="ib" id="sheetDel" type="button" style="left:273px" aria-label="Delete photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+            <button class="ib" id="sheetGrid" type="button" style="left:325px" aria-label="Grid size"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></button>
+            <div class="grid" id="sheetGridEl"></div>
+            <div class="empty" id="sheetEmpty" hidden><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M17 21H5a2 2 0 0 1-2-2V7M21 13l-3-3a2 2 0 0 0-3 0l-6 6"/><circle cx="12" cy="8" r="1.4"/></svg></i><b>No photos waiting</b><span>Photos you take off a page wait here until you place them again.</span></div>
+            <button class="cta" id="sheetAdd" type="button">Add photos</button>
+          </div>
+          <div class="ltoast" id="ltoast" role="status"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#8eb541;width:16px;height:16px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></i><b id="ltoastT"></b><span id="ltoastD"></span></div>
+          <div class="homebar"></div>
+        </div>
+        <img id="imgB" class="top out" alt="">
+        <div id="spots"></div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div>
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="title"></h1>
+      <p class="desc" id="desc"></p>
+    </div>
+    <div>
+      <h2>ON THIS SCREEN</h2>
+      <ul class="targets" id="targets"></ul>
+      <p class="auto" id="auto" hidden>Continues on its own in a moment.</p>
+    </div>
+    <div class="controls">
+      <button class="ctl ghost" id="back" type="button">Back</button>
+      <button class="ctl" id="restart" type="button">Restart</button>
+      <label class="switch"><input type="checkbox" id="showHs"> Show tap areas</label>
+    </div>
+    <nav class="nav" id="nav" aria-label="All screens"></nav>
+    <p class="note">The editor overview is live: photos and pages really drag (on a touch screen, press and hold a photo first). The other screens are static exports, so there you tap the keyboard to type.</p>
+  </section>
+</main>
+
+<script>
+const SECTIONS = [
+  ['a','Editor and saving'],
+  ['b','Cover, layouts and settings'],
+  ['c','Photos and temporary storage'],
+  ['d','Text on pages']
+];
+// h: [x, y, w, h, target, label, options]  (coordinates on the 393 x 852 screen)
+const FULL = [0,0,393,852];
+const TABS = [[65,779,64,50,'b6','Settings'],[129,779,64,50,'c6','Storage']];
+const S = {
+  a1:{n:'1.01',t:'Editor overview',live:1,d:'The live editor. Drag a photo onto another photo to swap them, onto an empty slot to place it, or onto Temp storage to set it aside. Drag a page by its handle to reorder the book.',h:[
+    [0,0,0,0,'b1','Cover layout'],[0,0,0,0,'b2','Spine'],[0,0,0,0,'d1','Page text'],[0,0,0,0,'b4','Page layout'],[0,0,0,0,'b5','Page menu'],
+    [0,0,0,0,'b6','Settings'],[0,0,0,0,() => openSheet(),'Storage']]},
+  a3:{n:'1.03',t:'After an edit',d:'After any change, undo and redo become active and the cloud turns green while the change is saved.',auto:[1300,'a4']},
+  a4:{n:'1.04',t:'Saved',d:'When saving is done, the cloud briefly expands to “Saved”, then shrinks back to the icon.',auto:[1600,'a5']},
+  a5:{n:'1.05',t:'Saved toast',d:'A toast confirms that all changes were saved.',auto:[2200,'a1']},
+  a6:{n:'1.06',t:'Photos uploaded',d:'After adding photos, a toast confirms the upload.',auto:[2400,'a1']},
+  a7:{n:'1.07',t:'Proposed: book info',d:'Adds the book name with its format, page count and photo count under the top bar, so people can check them before ordering.',h:[[...FULL,'a1','Back to the editor']]},
+  a8:{n:'1.08',t:'Empty page',d:'A page with no photos yet shows a grey slot with an add-photo icon. Tapping it brings photos in.',h:[[24,504,345,268,'c6','Empty photo slot'],...TABS]},
+
+  b1:{n:'2.01',t:'Cover layout',d:'The layout button on the cover opens “Choose Cover Layout”, with Front and Back tabs and filters. The current layout has a green border.',h:[
+    [0,0,393,393,'a1','Close (tap outside)'],[337,409,40,40,'a1','Close'],[24,560,345,292,'a3','Pick a layout']]},
+  b2:{n:'2.02',t:'Spine text',d:'Tapping the spine opens “Enter spine text” with a preview of the spine.',h:[
+    [0,0,393,621,'a1','Close (tap outside)'],[351,629,40,40,'a1','Close'],[24,768,345,36,'b3','Text field']]},
+  b3:{n:'2.03',t:'Typing spine text',d:'While typing, the text toolbar and a length bar appear above the keyboard.',h:[
+    [351,255,40,40,'a1','Close'],[0,544,393,230,'a3','Type on the keyboard']]},
+  b4:{n:'2.04',t:'Page layout',d:'The layout button on a page opens “Choose Layout”, with the same filters as the cover.',h:[
+    [0,0,393,402,'a1','Close (tap outside)'],[337,418,40,40,'a1','Close'],[24,517,345,335,'a3','Pick a layout']]},
+  b5:{n:'2.05',t:'Page menu',d:'The ··· button on a page opens Options: add, duplicate, shuffle or delete the page.',h:[
+    [0,0,393,584,'a1','Close (tap outside)'],[337,600,40,40,'a1','Close'],
+    [24,648,345,40,'a8','Add page'],[24,696,345,40,'a3','Duplicate this page'],[24,744,345,40,'a3','Shuffle'],[24,792,345,40,'a3','Delete this page']]},
+  b6:{n:'2.06',t:'Global Settings, mixed',d:'Settings changes borders, page color and font for every page. The grey tag shows “Mixed” when pages differ.',h:[
+    [12,54,40,40,'a1','Back'],[24,196,300,96,'b7','Choose a border'],[24,335,345,100,'b7','Choose a page color'],[24,476,346,280,'b7','Choose a font']]},
+  b7:{n:'2.07',t:'Global Settings, chosen',d:'Magazine, Black and Lupa Sans are selected. Save applies them to all pages.',h:[
+    [12,54,40,40,'a1','Back'],[308,52,73,44,'a3','Save']]},
+
+  c1:{n:'3.01',t:'Lift a photo',d:'A long press lifts the photo. While it is held, Scroll up, Scroll down and the storage drop zone appear, so the photo can travel to any page.',h:[
+    [...FULL,'a1','Put it back (tap elsewhere)'],[81,419,248,125,'c2','Hold it over another photo'],
+    [16,763,200,54,'c4','Temp storage'],[228,763,149,54,'c3','Scroll down']]},
+  c2:{n:'3.02',t:'Swap with another photo',d:'Holding the photo over another one outlines it in green and shows the swap icon. Letting go swaps the two photos.',h:[[...FULL,'a3','Let go to swap']]},
+  c3:{n:'3.03',t:'Add to another page',d:'While dragging, every page shows an “Add photo to page” slot below it. Dropping on a slot adds the photo to that page.',h:[
+    [...FULL,'a1','Put it back (tap elsewhere)'],[24,446,345,68,'a3','Add photo to page'],[16,764,200,54,'c4','Temp storage']]},
+  c4:{n:'3.04',t:'Over the drop zone',d:'The photo is held over the storage zone, ready to drop.',auto:[1100,'c5'],h:[[...FULL,'c5','Drop']]},
+  c5:{n:'3.05',t:'Moved to storage',d:'After the drop, a toast confirms “Moved to Temp Storage”. The page keeps an empty slot for text or another photo.',h:[
+    [12,54,40,40,'a1','Back'],[34,622,325,68,'d2','Add Text slot'],[119,744,64,60,'c6','Storage']]},
+  c6:{n:'3.06',t:'Temporary storage',d:'Storage holds the photos waiting to be used. Long-press one to drag it onto a page; the buttons delete photos and switch the grid size.',h:[
+    [0,0,393,438,'a1','Close (tap outside)'],[24,534,345,228,'c3','Press and hold a photo',{hold:1}],
+    [273,472,44,44,'c7','Delete photos'],[24,774,345,48,'a6','Add photos']]},
+  c7:{n:'3.07',t:'Storage is empty',d:'Nothing waiting yet: a short explanation of what storage is for, and “Add photos”.',h:[
+    [0,0,393,428,'a1','Close (tap outside)'],[24,774,345,48,'a6','Add photos']]},
+
+  d1:{n:'4.01',t:'Page title',d:'The T button on a page opens a short sheet for the page title: one field, a 40-character counter, and Save. Longer text uses the full editor.',h:[
+    [0,0,393,586,'a1','Close (tap outside)'],[24,685,345,53,'d2','Title field']]},
+  d2:{n:'4.02',t:'Add caption',d:'An empty text slot opens the full-screen editor, “Add Caption”, with the keyboard up.',h:[
+    [8,69,40,40,'a1','Close'],[0,545,393,230,'d5','Type on the keyboard']]},
+  d3:{n:'4.03',t:'Edit existing text',d:'The same editor opened from a text box that is already on the page, “Edit Text”.',h:[
+    [8,69,40,40,'a1','Close'],[0,545,393,230,'d5','Type on the keyboard']]},
+  d4:{n:'4.04',t:'Text too long',d:'If the text does not fit its box, the box gets a red border and a “Frame overloaded” message appears under the page.',h:[
+    [12,54,40,40,'a1','Back'],[206,176,154,270,'d5','Overloaded text box'],[119,744,64,60,'d9','Storage']]},
+  d5:{n:'4.05',t:'Fix it in the editor',d:'In the editor, the words that do not fit are red and the length bar turns red.',h:[
+    [8,69,40,40,'d4','Close'],[322,67,63,44,'d4','Save'],[256,468,44,44,'d6','Delete text']]},
+  d6:{n:'4.06',t:'Delete text',d:'The trash button asks “Are you sure?”: delete for good, or move the text to Temp Storage.',h:[
+    [351,618,40,40,'d5','Close'],[24,746,345,40,'d3','Delete'],[24,790,345,40,'d7','Move to Temp Storage']]},
+  d7:{n:'4.07',t:'Moved to storage',d:'Choosing Move to Temp Storage clears the editor and shows a toast.',h:[
+    [8,69,40,40,'a1','Close'],[24,58,353,84,'d9','Open storage (tap the toast)']]},
+  d8:{n:'4.08',t:'Storage: no texts yet',d:'Storage, Text tab, empty: “No saved texts yet” and what the tab is for.',h:[
+    [351,604,40,40,'d4','Close'],[24,652,172,40,'c6','Photos tab'],[24,788,345,44,'d2','Add Text']]},
+  d9:{n:'4.09',t:'Storage: saved texts',d:'Saved texts with their title and first line. “Add Text” puts the chosen one back on the page.',h:[
+    [351,456,40,40,'d4','Close'],[24,504,172,40,'c6','Photos tab'],[24,552,345,216,'d10','Swipe a saved text'],[24,788,345,44,'a3','Add Text']]},
+  d10:{n:'4.10',t:'Swipe to delete',d:'Swiping a saved text left shows a red delete button.',h:[
+    [351,456,40,40,'d4','Close'],[24,552,276,48,'d9','Swipe it back'],[300,552,74,48,'d8','Delete']]}
+};
+const START = 'a1';
+const $ = id => document.getElementById(id);
+const phone = $('phone'), spots = $('spots'), imgA = $('imgA'), imgB = $('imgB'), toast = $('toast');
+let cur = null, hist = [], autoT = null, toastT = null, flashT = null;
+const src = id => 'screens/' + id + '.png';
+
+function fit(){
+  const narrow = window.innerWidth <= 800;
+  const availH = window.innerHeight - (narrow ? 32 : 48);
+  const availW = narrow ? window.innerWidth - 32 : 393;
+  const s = Math.max(.45, Math.min(1, availW / 393, narrow ? 1 : availH / 852));
+  document.documentElement.style.setProperty('--s', s.toFixed(4));
+}
+function say(msg){
+  toast.textContent = msg; toast.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 1400);
+}
+function flash(){
+  phone.classList.add('flash'); clearTimeout(flashT);
+  flashT = setTimeout(() => phone.classList.remove('flash'), 600);
+}
+function go(id, opts){
+  opts = opts || {};
+  if(!S[id]) id = START;
+  clearTimeout(autoT);
+  if(cur && !opts.noHist && cur !== id) hist.push(cur);
+  const first = cur === null;
+  cur = id;
+  // crossfade: B shows the previous screen on top and fades out over A
+  if(!first){ imgB.src = imgA.src; imgB.style.transition = 'none'; imgB.classList.remove('out'); void imgB.offsetWidth; imgB.style.transition = ''; }
+  imgA.src = src(id);
+  $('live').hidden = !S[id].live;
+  if(!S[id].live) closeSheet();
+  const reveal = () => { void imgB.offsetWidth; imgB.classList.add('out'); };
+  imgA.onload = reveal; if(imgA.complete) reveal();
+  render();
+  if(location.hash.slice(1) !== id){ try{ history.replaceState(null, '', '#' + id); }catch(e){ location.hash = id; } }
+  const sc = S[id];
+  if(sc.auto) autoT = setTimeout(() => go(sc.auto[1], {noHist:true}), sc.auto[0]);
+}
+function render(){
+  const sc = S[cur];
+  const sec = SECTIONS.find(x => x[0] === cur[0]);
+  $('eyebrow').textContent = 'LUPA ALBUM EDITOR · ' + sc.n + ' · ' + sec[1].toUpperCase();
+  $('title').textContent = sc.t;
+  $('desc').textContent = sc.d;
+  imgA.alt = sc.t + ' screen';
+  spots.textContent = ''; const list = $('targets'); list.textContent = '';
+  (sc.h || []).forEach(h => {
+    const [x,y,w,ht,to,label,o] = h; const hold = o && o.hold;
+    const act = () => typeof to === 'function' ? to() : go(to);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hs' + (w >= 393 && ht >= 852 ? ' full' : '');
+    b.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${ht}px`;
+    b.setAttribute('aria-label', label);
+    if(hold){
+      let t = null, done = false;
+      const cancel = () => { if(t){ clearTimeout(t); t = null; b.classList.remove('holding'); if(!done) say('Keep holding to lift it'); } };
+      b.addEventListener('pointerdown', e => { done = false; b.classList.add('holding'); t = setTimeout(() => { done = true; t = null; go(to); }, 450); });
+      b.addEventListener('pointerup', cancel); b.addEventListener('pointerleave', cancel); b.addEventListener('pointercancel', cancel);
+      b.addEventListener('contextmenu', e => e.preventDefault());
+      b.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(to); } });
+    } else {
+      b.addEventListener('click', () => go(to));
+    }
+    if(!sc.live) spots.appendChild(b);
+    const li = document.createElement('li'); const c = document.createElement('button');
+    c.type = 'button'; c.className = 'chip'; c.textContent = label; c.addEventListener('click', act);
+    li.appendChild(c); list.appendChild(li);
+  });
+  $('auto').hidden = !sc.auto;
+  $('back').disabled = hist.length === 0;
+  document.querySelectorAll('#nav a').forEach(a => {
+    const on = a.dataset.id === cur;
+    if(on){ a.setAttribute('aria-current','page'); a.closest('details').open = true; } else a.removeAttribute('aria-current');
+  });
+}
+function buildNav(){
+  const nav = $('nav');
+  SECTIONS.forEach(([k,name], i) => {
+    const ids = Object.keys(S).filter(id => id[0] === k);
+    const d = document.createElement('details');
+    const sm = document.createElement('summary'); sm.textContent = (i+1) + '. ' + name;
+    const cnt = document.createElement('span'); cnt.textContent = ids.length + ' screens'; sm.appendChild(cnt);
+    const ol = document.createElement('ol');
+    ids.forEach(id => {
+      const li = document.createElement('li'); const a = document.createElement('a');
+      a.href = '#' + id; a.dataset.id = id;
+      const n = document.createElement('i'); n.textContent = S[id].n; a.appendChild(n);
+      a.appendChild(document.createTextNode(S[id].t));
+      a.addEventListener('click', e => { e.preventDefault(); go(id); });
+      li.appendChild(a); ol.appendChild(li);
+    });
+    d.appendChild(sm); d.appendChild(ol); nav.appendChild(d);
+  });
+}
+// a tap that hits no target shows where the targets are
+phone.addEventListener('click', e => { if(!e.target.closest('.hs') && !S[cur].live) flash(); });
+$('back').addEventListener('click', () => { const p = hist.pop(); if(p) go(p, {noHist:true}); });
+$('restart').addEventListener('click', () => { hist = []; cur = null; imgB.classList.add('out'); go(START); });
+$('showHs').addEventListener('change', e => phone.classList.toggle('show', e.target.checked));
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if(S[id] && id !== cur) go(id); });
+window.addEventListener('resize', fit);
+
+/* ---------- live editor engine (screen a1) ---------- */
+// photos: [file, focal x %, focal y %]
+const P = {};
+[[50,60],[50,55],[50,60],[40,60],[50,50],[40,60],[45,55],[50,60],[50,45],[45,55],[45,50],[50,50],[55,40],[55,70],[40,50],[35,50],[50,45],[50,35],[55,45],[50,60]]
+  .forEach((f, i) => { const n = String(i + 1).padStart(2, '0'); P['f' + n] = ['photos/' + n + '.jpg', f[0], f[1]]; });
+// slots inside the 268px page card: [x, y, w, h] is a photo, a 5th value marks a text box and its style
+const LAY = {
+  A:[[10,10,248,115],[10,143,115,115],[143,143,115,115]],
+  B:[[10,10,115,115],[143,10,115,115],[10,143,115,115],[143,143,115,115]],
+  C:[[10,10,248,248]],
+  D:[[10,10,115,248],[143,10,115,115],[143,143,115,115]],
+  E:[[10,10,248,76],[10,96,248,76],[10,182,248,76]],
+  T1:[[10,10,115,115],[10,143,115,115],[143,10,115,248,'body']],
+  T2:[[10,10,248,160],[10,180,248,78,'caption']],
+  T3:[[10,10,115,115],[143,10,115,115],[10,143,248,115,'caption']],
+  T4:[[10,10,248,248,'title']]
+};
+const PITCH = 340;
+let pagesData = [
+  {key:'k1', layout:'A', slots:['f01','f05','f09']},
+  {key:'k2', layout:'T1', slots:['f10','f15'], text:['Wyoming', 'We crossed the state line just after breakfast and pulled over for the sign, like everyone does. The road emptied out, the hills went green, and the van finally found its pace. By the afternoon the Tetons were filling the windshield.']},
+  {key:'k3', layout:'C', slots:['f07']},
+  {key:'k4', layout:'B', slots:['f03','f13','f17','f19']},
+  {key:'k5', layout:'T2', slots:['f11'], text:['A stop by the lake', 'Nobody wanted to get back in the car, so we stayed until the light changed.']},
+  {key:'k6', layout:'D', slots:['f08','f02','f04']},
+  {key:'k7', layout:'E', slots:['f12','f20','f06']},
+  {key:'k8', layout:'T3', slots:['f18',null], text:['Good company', 'The best part of a long drive is who ends up in the seat next to you.']},
+  {key:'k9', layout:'T4', slots:[], text:['The long way home', 'Summer road trip']}
+];
+let storage = ['f16'], reserve = ['f14'];
+let pend = null, pdrag = null, gdrag = null, scrollT = null, lastPtr = null, ltoastT = null, saveT = [];
+const ADD_SVG = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5h6M19 2v6M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8"/><path d="M21 15l-3.100-3.100a2 2 0 0 0-2.800 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>';
+
+function paint(el, pid){
+  const [file, fx, fy] = P[pid];
+  el.style.backgroundImage = 'url(' + file + ')'; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = fx + '% ' + fy + '%';
+}
+function ptr(e){ const r = phone.getBoundingClientRect(); const s = r.width / 393; return {x:(e.clientX - r.left) / s, y:(e.clientY - r.top) / s, cx:e.clientX, cy:e.clientY}; }
+function rel(el){ const r = phone.getBoundingClientRect(), b = el.getBoundingClientRect(); const s = r.width / 393; return {x:(b.left - r.left) / s, y:(b.top - r.top) / s, w:b.width / s, h:b.height / s}; }
+const liveEl = () => $('live');
+
+function renderPages(popKeys){
+  const host = $('pages'); host.textContent = '';
+  pagesData.forEach((pg, pi) => {
+    const el = document.createElement('div'); el.className = 'page'; el.dataset.i = pi;
+    const lab = document.createElement('div'); lab.className = 'plabel'; lab.textContent = 'Page ' + (pi + 1);
+    lab.addEventListener('pointerdown', e => arm(e, {kind:'page', pi, el}));
+    const tools = document.createElement('div'); tools.className = 'ptools crop';
+    [['Page text',0,'d1'],['Page layout',80,'b4'],['Page menu',120,'b5']].forEach(([l,x,to]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'hs'; b.style.cssText = 'left:' + x + 'px;top:0;width:32px;height:32px;border-radius:16px';
+      b.setAttribute('aria-label', l + ', page ' + (pi + 1)); b.addEventListener('click', () => go(to)); tools.appendChild(b);
+    });
+    const card = document.createElement('div'); card.className = 'card';
+    let sn = -1;
+    LAY[pg.layout].forEach(r => {
+      if(r[4]){
+        const tx = document.createElement('button'); tx.type = 'button'; tx.className = 'tslot ' + r[4];
+        tx.style.cssText = 'left:' + r[0] + 'px;top:' + r[1] + 'px;width:' + r[2] + 'px;height:' + r[3] + 'px';
+        const b = document.createElement('b'); b.textContent = pg.text[0]; const sp = document.createElement('span'); sp.textContent = pg.text[1];
+        tx.append(b, sp); tx.setAttribute('aria-label', 'Text on page ' + (pi + 1) + ', edit'); tx.addEventListener('click', () => go('d3'));
+        card.appendChild(tx); return;
+      }
+      const si = ++sn; const pid = pg.slots[si]; const sl = document.createElement('button'); sl.type = 'button';
+      sl.className = 'slot' + (pid ? '' : ' empty'); sl.dataset.pi = pi; sl.dataset.si = si;
+      sl.style.cssText = 'left:' + r[0] + 'px;top:' + r[1] + 'px;width:' + r[2] + 'px;height:' + r[3] + 'px';
+      if(pid){
+        const ph = document.createElement('div'); ph.className = 'ph'; paint(ph, pid, r[2], r[3]); sl.appendChild(ph);
+        sl.setAttribute('aria-label', 'Photo on page ' + (pi + 1) + ', drag to move');
+        sl.addEventListener('pointerdown', e => arm(e, {kind:'photo', from:'slot', pi, si, el:sl, pid}));
+        if(popKeys && popKeys.includes(pg.key + ':' + si)) sl.classList.add('pop');
+      } else {
+        sl.innerHTML = ADD_SVG; sl.setAttribute('aria-label', 'Empty slot on page ' + (pi + 1) + ', open storage');
+        sl.addEventListener('click', () => openSheet());
+      }
+      card.appendChild(sl);
+    });
+    const hd = document.createElement('button'); hd.type = 'button'; hd.className = 'handle'; hd.setAttribute('aria-label', 'Drag to reorder page ' + (pi + 1));
+    hd.addEventListener('pointerdown', e => { if(e.button > 0) return; e.preventDefault(); startPage({kind:'page', pi, el}, ptr(e)); });
+    hd.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0; if(!d) return; e.preventDefault();
+      const j = pi + d; if(j < 0 || j >= pagesData.length) return;
+      pagesData.splice(j, 0, pagesData.splice(pi, 1)[0]); renderPages(); edited();
+      const h2 = $('pages').children[j].querySelector('.handle'); h2.focus(); h2.scrollIntoView({block:'center'});
+    });
+    el.append(lab, tools, card, hd); host.appendChild(el);
+  });
+}
+function renderSheet(){
+  const g = $('sheetGridEl'); g.textContent = ''; const two = g.classList.contains('two'); const sz = two ? 170 : 112;
+  storage.forEach((pid, i) => {
+    const t = document.createElement('button'); t.type = 'button'; t.className = 'thumb'; paint(t, pid, sz, sz);
+    t.setAttribute('aria-label', 'Stored photo ' + (i + 1) + ', drag onto a page');
+    t.addEventListener('pointerdown', e => arm(e, {kind:'photo', from:'store', i, el:t, pid}));
+    g.appendChild(t);
+  });
+  const none = storage.length === 0;
+  $('sheetEmpty').hidden = !none; g.hidden = none; $('sheetHint').hidden = none; $('sheetDel').hidden = none; $('sheetGrid').hidden = none;
+}
+function openSheet(){ if(cur !== 'a1') go('a1'); renderSheet(); liveEl().classList.add('sheet-open'); }
+function closeSheet(){ liveEl().classList.remove('sheet-open'); }
+function ltoast(t, d){
+  $('ltoastT').textContent = t; $('ltoastD').textContent = d; $('ltoast').classList.add('on');
+  clearTimeout(ltoastT); ltoastT = setTimeout(() => $('ltoast').classList.remove('on'), 2600);
+}
+// after any change the header shows the saving states: green cloud, then "Saved", then idle
+function edited(){
+  saveT.forEach(clearTimeout); const h = $('lhead');
+  h.style.backgroundImage = 'url(screens/a3.png)';
+  saveT = [setTimeout(() => h.style.backgroundImage = 'url(screens/a4.png)', 1100), setTimeout(() => h.style.backgroundImage = '', 2700)];
+}
+
+/* press: mouse starts dragging after a few px, touch after a short hold (a quick swipe still scrolls) */
+function arm(e, what){
+  if(e.button > 0 || pdrag || gdrag) return;
+  const p = ptr(e); const touch = e.pointerType !== 'mouse';
+  pend = {what, p, touch, timer: touch ? setTimeout(() => begin(p), 260) : null};
+}
+function begin(p){ const w = pend.what; clearTimeout(pend.timer); pend = null; if(w.kind === 'photo') startPhoto(w, p); else startPage(w, p); }
+function autoScroll(dir){
+  if(scrollT && scrollT.dir === dir) return; stopScroll(); if(!dir) return;
+  scrollT = {dir, id:setInterval(() => { $('scroller').scrollTop += dir * 7; if(gdrag && lastPtr) movePage(lastPtr); }, 16)};
+}
+function stopScroll(){ if(scrollT){ clearInterval(scrollT.id); scrollT = null; } }
+
+/* ----- photos ----- */
+function startPhoto(w, p){
+  const r = rel(w.el); const fromStore = w.from === 'store';
+  const off = {x:Math.max(-40, Math.min(40, r.x + r.w / 2 - p.x)), y:Math.max(-40, Math.min(40, r.y + r.h / 2 - p.y))};
+  const d = document.createElement('div'); d.className = 'dragph';
+  const inn = document.createElement('div'); inn.className = 'in'; const ph = document.createElement('div'); ph.className = 'ph'; paint(ph, w.pid, 116, 116);
+  inn.appendChild(ph); d.appendChild(inn);
+  d.style.transform = 'translate(' + (r.x + r.w / 2 - 63) + 'px,' + (r.y + r.h / 2 - 63) + 'px)';
+  inn.style.transform = 'scale(' + (r.w / 126) + ',' + (r.h / 126) + ')';
+  liveEl().appendChild(d);
+  pdrag = {w, d, inn, off, target:null, hot:null};
+  if(fromStore) closeSheet(); else w.el.classList.add('ghost');
+  liveEl().classList.add('dragging');
+  ['pillUp','pillStore','pillDown'].forEach(id => $(id).classList.add('on'));
+  void d.offsetWidth;
+  d.style.transition = 'transform .16s cubic-bezier(.2,.8,.2,1)';
+  inn.style.transform = 'rotate(-9deg)';
+  setTimeout(() => { if(pdrag && pdrag.d === d) d.style.transition = 'none'; }, 170);
+  movePhoto(p);
+}
+const inside = (p, id) => { const r = rel($(id)); return p.x >= r.x - 6 && p.x <= r.x + r.w + 6 && p.y >= r.y - 6 && p.y <= r.y + r.h + 6; };
+function movePhoto(p){
+  const g = pdrag; g.d.style.transform = 'translate(' + (p.x + g.off.x - 63) + 'px,' + (p.y + g.off.y - 63) + 'px)';
+  let hot = inside(p, 'pillStore') ? 'store' : inside(p, 'pillUp') ? 'up' : inside(p, 'pillDown') ? 'down' : null;
+  if(hot !== g.hot){
+    g.hot = hot;
+    $('pillStore').classList.toggle('hot', hot === 'store'); $('pillUp').classList.toggle('hot', hot === 'up'); $('pillDown').classList.toggle('hot', hot === 'down');
+    $('pillStoreTxt').textContent = hot === 'store' ? 'Release to storage' : 'Temp storage';
+    autoScroll(hot === 'up' ? -1 : hot === 'down' ? 1 : 0);
+  }
+  let t = null;
+  if(!hot){ const els = document.elementsFromPoint(p.cx, p.cy); t = els.find(e => e.classList && e.classList.contains('slot')) || null; if(t && t === g.w.el) t = null; }
+  if(t !== g.target){
+    if(g.target) g.target.classList.remove('target'); g.target = t; const sh = $('swaphint');
+    if(t){ t.classList.add('target'); const r = rel(t); sh.style.transform = 'translate(' + (r.x + r.w / 2) + 'px,' + (r.y + r.h / 2) + 'px)';
+      $('swaptxt').textContent = t.classList.contains('empty') ? 'Release to place photo' : 'Release to swap photos'; sh.classList.add('on'); }
+    else sh.classList.remove('on');
+  } else if(t){ const r = rel(t); $('swaphint').style.transform = 'translate(' + (r.x + r.w / 2) + 'px,' + (r.y + r.h / 2) + 'px)'; }
+}
+function dropPhoto(){
+  const g = pdrag; pdrag = null; stopScroll(); const w = g.w; let fly = null, pop = null, shrink = false;
+  if(g.hot === 'store'){
+    if(w.from === 'slot'){ pagesData[w.pi].slots[w.si] = null; storage.push(w.pid); ltoast('Moved to Temp Storage', 'The photo that was on the page moved to Temp Storage'); edited(); }
+    fly = rel($('pillStore')); shrink = true;
+  } else if(g.target){
+    const pi = +g.target.dataset.pi, si = +g.target.dataset.si; const other = pagesData[pi].slots[si];
+    pagesData[pi].slots[si] = w.pid;
+    if(w.from === 'slot'){ pagesData[w.pi].slots[w.si] = other; pop = [pagesData[w.pi].key + ':' + w.si]; }
+    else { if(other) storage[w.i] = other; else storage.splice(w.i, 1); if(other) ltoast('Moved to Temp Storage', 'The photo that was on the page moved to Temp Storage'); }
+    fly = rel(g.target); edited();
+  } else if(w.from === 'slot'){ fly = rel(w.el); }
+  else { fly = rel($('pillStore')); shrink = true; }
+  $('swaphint').classList.remove('on'); if(g.target) g.target.classList.remove('target');
+  ['pillUp','pillStore','pillDown'].forEach(id => $(id).classList.remove('on', 'hot')); $('pillStoreTxt').textContent = 'Temp storage';
+  liveEl().classList.remove('dragging');
+  g.d.style.transition = 'transform .24s cubic-bezier(.2,.8,.2,1)';
+  g.d.style.transform = 'translate(' + (fly.x + fly.w / 2 - 63) + 'px,' + (fly.y + fly.h / 2 - 63) + 'px)';
+  g.inn.style.transition = 'transform .24s cubic-bezier(.2,.8,.2,1), opacity .24s';
+  g.inn.style.transform = shrink ? 'scale(.25)' : 'scale(' + (fly.w / 126) + ',' + (fly.h / 126) + ')';
+  if(shrink) g.inn.style.opacity = '0';
+  setTimeout(() => { g.d.remove(); renderPages(pop); renderSheet(); }, 240);
+}
+
+/* ----- pages ----- */
+function startPage(w, p){
+  pend = null; const sc = $('scroller');
+  gdrag = {i:w.pi, el:w.el, y0:p.y, s0:sc.scrollTop, idx:w.pi, n:pagesData.length};
+  [...$('pages').children].forEach(c => c.classList.add(c === w.el ? 'lift' : 'anim'));
+  liveEl().classList.add('dragging'); movePage(p);
+}
+function movePage(p){
+  const g = gdrag; lastPtr = p; const sc = $('scroller');
+  let dy = p.y - g.y0 + sc.scrollTop - g.s0;
+  dy = Math.max(-g.i * PITCH - 30, Math.min((g.n - 1 - g.i) * PITCH + 30, dy));
+  g.el.style.transform = 'translateY(' + dy + 'px) scale(1.02)';
+  const idx = Math.max(0, Math.min(g.n - 1, g.i + Math.round(dy / PITCH))); g.idx = idx;
+  [...$('pages').children].forEach((c, j) => {
+    if(c === g.el) return;
+    c.style.transform = (g.i < j && j <= idx) ? 'translateY(' + (-PITCH) + 'px)' : (idx <= j && j < g.i) ? 'translateY(' + PITCH + 'px)' : '';
+  });
+  autoScroll(p.y < 190 ? -1 : p.y > 700 ? 1 : 0);
+}
+function dropPage(){
+  const g = gdrag; gdrag = null; stopScroll(); lastPtr = null;
+  g.el.classList.remove('lift'); g.el.classList.add('settle');
+  g.el.style.transform = 'translateY(' + ((g.idx - g.i) * PITCH) + 'px)';
+  liveEl().classList.remove('dragging');
+  setTimeout(() => {
+    if(g.idx !== g.i){ pagesData.splice(g.idx, 0, pagesData.splice(g.i, 1)[0]); edited(); }
+    renderPages();
+  }, 250);
+}
+
+function initLive(){
+  renderPages(); renderSheet();
+  window.addEventListener('pointermove', e => {
+    if(pend){ const p = ptr(e); const d = Math.hypot(p.x - pend.p.x, p.y - pend.p.y);
+      if(!pend.touch && d > 4) begin(p); else if(pend.touch && d > 9){ clearTimeout(pend.timer); pend = null; } return; }
+    if(pdrag) movePhoto(ptr(e)); else if(gdrag) movePage(ptr(e));
+  });
+  const end = () => { if(pend){ clearTimeout(pend.timer); pend = null; } if(pdrag) dropPhoto(); else if(gdrag) dropPage(); };
+  window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+  // while something is held, the finger must move the item, not scroll the page
+  phone.addEventListener('touchmove', e => { if(pdrag || gdrag) e.preventDefault(); }, {passive:false});
+  phone.addEventListener('contextmenu', e => e.preventDefault());
+  phone.addEventListener('dragstart', e => e.preventDefault());
+  $('live').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+  $('tabStore').addEventListener('click', openSheet);
+  $('scrim').addEventListener('click', closeSheet);
+  $('sheetDel').addEventListener('click', () => { reserve = reserve.concat(storage); storage = []; renderSheet(); });
+  $('sheetGrid').addEventListener('click', () => { $('sheetGridEl').classList.toggle('two'); renderSheet(); });
+  $('sheetAdd').addEventListener('click', () => {
+    if(!reserve.length){ say('No more photos in this demo'); return; }
+    const n = reserve.length; storage = storage.concat(reserve); reserve = []; renderSheet();
+    ltoast(n === 1 ? '1 photo added' : n + ' photos added', 'New photos wait in Temp Storage until you place them');
+  });
+  ['a3','a4'].forEach(id => { const i = new Image(); i.src = src(id); });
+}
+
+fit(); buildNav(); initLive();
+go(S[location.hash.slice(1)] ? location.hash.slice(1) : START);
+// warm the cache so later screens swap without a flicker
+window.addEventListener('load', () => Object.keys(S).forEach(id => { const i = new Image(); i.src = src(id); }));
+</script>
+<script>
+// ?embed: scale the 393x852 screen to whatever size the frame gives it
+if (document.documentElement.classList.contains('embed')) {
+  const fitEmbed = () => document.documentElement.style.setProperty('--s', Math.min(innerWidth / 393, innerHeight / 852).toFixed(4));
+  addEventListener('resize', fitEmbed);
+  fitEmbed();
+}
+</script>
+</body>
+</html>
